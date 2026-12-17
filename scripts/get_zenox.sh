@@ -1,32 +1,44 @@
 #!/bin/sh
-# Verify the pinned release before extraction.
-set -eu
-install_zenox() (
+# Supports an extracted archive, an offline complete bundle and curl | sh.
+zenox_setup() (
+    set -eu
     case "$(uname -s)-$(uname -m)" in
-        Linux-x86_64) platform=linux-x64; hash='c3627da543356ff2ae0fbda543eab63c46095aedf8ef49204d7f5af9ad59381d' ;;
-        Darwin-arm64|Darwin-x86_64) platform=macos-universal; hash='da751b51fe7394477e98b2576f840fc27841473ced97167a144e158a6d797899' ;;
-        *) echo "Use Linux x86-64 or macOS on Apple Silicon or Intel." >&2; exit 1 ;;
+        Linux-x86_64) platform=linux-x64;;
+        Darwin-arm64|Darwin-x86_64) platform=macos-universal;;
+        *) echo 'Supported systems are Linux x86-64 and macOS on Apple Silicon or Intel.' >&2; exit 1;;
     esac
     repo=ExnonArch/Zenox
-    tag=v0.3.0
-    archive="zenox-$platform.tar.gz"
-    dir=$(mktemp -d)
-    trap 'rm -rf -- "$dir"' EXIT
-    if command -v gh >/dev/null 2>&1 && gh release download "$tag" --repo "$repo" --pattern "$archive" --dir "$dir"; then
-        :
-    else
-        curl --proto '=https' --proto-redir '=https' -fsSL "https://github.com/$repo/releases/download/$tag/$archive" -o "$dir/$archive" || {
-            echo 'For private access, sign in with gh auth login first.' >&2
-            exit 1
-        }
+    name=zenox-$platform.tar.gz
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    case "$0" in
+        *get_zenox.sh) src=$(CDPATH='' cd -P "$(dirname "$0")" && pwd);;
+        *) src=$tmp;;
+    esac
+    if [ -s "$src/bin/zenox" ] && [ -s "$src/install.sh" ]; then
+        sh "$src/install.sh" --yes "$@"
+        exit
     fi
-    if command -v sha256sum >/dev/null 2>&1; then
-        actual=$(sha256sum "$dir/$archive")
-    else
-        actual=$(shasum -a 256 "$dir/$archive")
+    if [ -f "$src/../dist/$name" ]; then src=$src/../dist; fi
+    if [ ! -f "$src/$name" ]; then
+        if command -v gh >/dev/null && gh release download --repo "$repo" --dir "$tmp" -p "$name" -p SHA3-256.txt; then :
+        else
+            for item in "$name" SHA3-256.txt; do
+                curl -fsSL --proto '=https' --proto-redir '=https' "https://github.com/$repo/releases/latest/download/$item" -o "$tmp/$item" || {
+                    echo 'Private release unavailable. Sign in using gh auth login.' >&2; exit 1; }
+            done
+        fi
+        src=$tmp
     fi
-    [ "$(echo "$actual" | cut -d ' ' -f1)" = "$hash" ] || { echo "Zenox checksum mismatch" >&2; exit 1; }
-    tar -xzf "$dir/$archive" -C "$dir"
-    sh "$dir/get_zenox.sh" "$@"
+    expected=$(awk -v n="$name" '$2==n {print $1}' "$src/SHA3-256.txt")
+    if hex=$(openssl dgst -sha3-256 "$src/$name" 2>/dev/null); then actual=$(printf '%s\n' "$hex" | awk '{print $NF}')
+    elif command -v python3 >/dev/null; then
+        actual=$(python3 -c 'import hashlib,sys;print(hashlib.sha3_256(open(sys.argv[1],"rb").read()).hexdigest())' "$src/$name")
+    else echo 'A SHA3-capable OpenSSL or Python 3 is required.' >&2; exit 1; fi
+    if [ "$(printf %s "$expected" | wc -c)" -ne 64 ] || [ "$actual" != "$expected" ]; then echo 'SHA3-256 mismatch. Installation cancelled.' >&2; exit 1; fi
+    mkdir "$tmp/release"
+    tar -xzf "$src/$name" -C "$tmp/release"
+    test -s "$tmp/release/share/zenox/playground/playground.bundle.js"
+    sh "$tmp/release/install.sh" --yes "$@"
 )
-install_zenox "$@"
+zenox_setup "$@"
