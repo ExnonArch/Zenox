@@ -1,10 +1,15 @@
 # Zenox
 > Indentation-sensitive .znx programming with typed agents, scoped capabilities and offline tools.
 
-- [Complete Markdown reference](docs/ZENOX_COMPLETE_GUIDE.md)
-- [Offline color guide](docs/ZENOX_COMPLETE_GUIDE.html)
+- [Complete Markdown reference](ZENOX_COMPLETE_GUIDE.md)
+- [Offline color guide](ZENOX_COMPLETE_GUIDE.html)
 - [Full text for coding assistants](llms-full.txt)
 - [Training notebook](examples/training.znxnb)
+
+Installation and maintenance • Run zenox upgrade --check or zenox upgrade --version v0.3.0. zenox --version checks a daily cache. Use Installed Apps on Windows, zenox-uninstall for archives, apt remove zenox for Debian or sudo /usr/local/bin/zenox-uninstall for macOS packages. See section 18 for authenticated private downloads.
+Windows public installation • irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex
+Linux and macOS public installation • curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
+Tooling • zenox mcp serve FILE, zenox report FILE, zenox bug and zenox telemetry status. Review drafts before sharing.
 
 The first lesson starts with printing a value. Work through it before selecting a domain below.
 ## Lesson 0 • Absolute basics
@@ -260,27 +265,30 @@ Use four spaces and run zenox check before execution. Ask the owner before chang
 Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program milliseconds. For a section, set start_ms = std.time.now_ms() and call std.time.elapsed_ms(start_ms).
 
 ## Topics
-- [Lesson 0 • Absolute basics](docs/ZENOX_COMPLETE_GUIDE.html#s1)
-- [01 • Start in five minutes](docs/ZENOX_COMPLETE_GUIDE.html#s2)
-- [02 • Desktop and offline workflows](docs/ZENOX_COMPLETE_GUIDE.html#s3)
-- [03 • Syntax, control flow and values](docs/ZENOX_COMPLETE_GUIDE.html#s4)
-- [04 • Functions, records and contracts](docs/ZENOX_COMPLETE_GUIDE.html#s5)
-- [05 • Built-ins at a glance](docs/ZENOX_COMPLETE_GUIDE.html#s6)
-- [06 • Trust, resources and keys](docs/ZENOX_COMPLETE_GUIDE.html#s7)
-- [07 • Typed agents, tools and models](docs/ZENOX_COMPLETE_GUIDE.html#s8)
-- [08 • The seven AGI primitives](docs/ZENOX_COMPLETE_GUIDE.html#s9)
-- [09 • std.math, std.decimal and std.bytes](docs/ZENOX_COMPLETE_GUIDE.html#s10)
-- [10 • std.json, std.text, std.net and std.fs](docs/ZENOX_COMPLETE_GUIDE.html#s11)
-- [11 • std.env, std.sys and std.time](docs/ZENOX_COMPLETE_GUIDE.html#s12)
-- [12 • std.tensor and training](docs/ZENOX_COMPLETE_GUIDE.html#s13)
-- [13 • znx.edge, znx.db, znx.rag and znx.eval](docs/ZENOX_COMPLETE_GUIDE.html#s14)
-- [14 • Plugins, bridges and distributed tools](docs/ZENOX_COMPLETE_GUIDE.html#s15)
-- [15 • Test, debug, sign and ship](docs/ZENOX_COMPLETE_GUIDE.html#s16)
-- [Workshop 1 • Exact checkout arithmetic](docs/ZENOX_COMPLETE_GUIDE.html#s17)
-- [Workshop 2 • Answer questions from SQLite](docs/ZENOX_COMPLETE_GUIDE.html#s18)
-- [Workshop 3 • Fit a line and check an unseen input](docs/ZENOX_COMPLETE_GUIDE.html#s19)
-- [Workshop 4 • Review a purchase with three agents](docs/ZENOX_COMPLETE_GUIDE.html#s20)
-- [Workshop 5 • Publish a signed .znxpkg](docs/ZENOX_COMPLETE_GUIDE.html#s21)
-- [Language comparison • Build the same help desk four ways](docs/ZENOX_COMPLETE_GUIDE.html#s22)
-- [16 • Choosing a language for a workload](docs/ZENOX_COMPLETE_GUIDE.html#s23)
-- [17 • Practice projects](docs/ZENOX_COMPLETE_GUIDE.html#s24)
+- [Lesson 0 • Absolute basics](ZENOX_COMPLETE_GUIDE.html#s1)
+- [01 • Start in five minutes](ZENOX_COMPLETE_GUIDE.html#s2)
+- [02 • Desktop and offline workflows](ZENOX_COMPLETE_GUIDE.html#s3)
+- [03 • Syntax, control flow and values](ZENOX_COMPLETE_GUIDE.html#s4)
+- [04 • Functions, records and contracts](ZENOX_COMPLETE_GUIDE.html#s5)
+- [05 • Built-ins at a glance](ZENOX_COMPLETE_GUIDE.html#s6)
+- [06 • Trust, resources and keys](ZENOX_COMPLETE_GUIDE.html#s7)
+- [07 • Typed agents, tools and models](ZENOX_COMPLETE_GUIDE.html#s8)
+- [08 • The seven AGI primitives](ZENOX_COMPLETE_GUIDE.html#s9)
+- [09 • std.math, std.decimal and std.bytes](ZENOX_COMPLETE_GUIDE.html#s10)
+- [10 • std.json, std.text, std.net and std.fs](ZENOX_COMPLETE_GUIDE.html#s11)
+- [11 • std.env, std.sys and std.time](ZENOX_COMPLETE_GUIDE.html#s12)
+- [12 • std.tensor and training](ZENOX_COMPLETE_GUIDE.html#s13)
+- [13 • znx.edge, znx.db, znx.rag and znx.eval](ZENOX_COMPLETE_GUIDE.html#s14)
+- [14 • Plugins, bridges and distributed tools](ZENOX_COMPLETE_GUIDE.html#s15)
+- [15 • Test, debug, sign and ship](ZENOX_COMPLETE_GUIDE.html#s16)
+- [Workshop 1 • Exact checkout arithmetic](ZENOX_COMPLETE_GUIDE.html#s17)
+- [Workshop 2 • Answer questions from SQLite](ZENOX_COMPLETE_GUIDE.html#s18)
+- [Workshop 3 • Fit a line and check an unseen input](ZENOX_COMPLETE_GUIDE.html#s19)
+- [Workshop 4 • Review a purchase with three agents](ZENOX_COMPLETE_GUIDE.html#s20)
+- [Workshop 5 • Publish a signed .znxpkg](ZENOX_COMPLETE_GUIDE.html#s21)
+- [Language comparison • Build the same help desk four ways](ZENOX_COMPLETE_GUIDE.html#s22)
+- [16 • Choosing a language for a workload](ZENOX_COMPLETE_GUIDE.html#s23)
+- [17 • Practice projects](ZENOX_COMPLETE_GUIDE.html#s24)
+- [18 • Install, update and remove the desktop suite](ZENOX_COMPLETE_GUIDE.html#s25)
+- [19 • Connect a tool or notebook](ZENOX_COMPLETE_GUIDE.html#s26)
+- [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)

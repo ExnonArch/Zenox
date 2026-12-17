@@ -4,7 +4,12 @@
 - [Complete Markdown reference](ZENOX_COMPLETE_GUIDE.md)
 - [Offline color guide](ZENOX_COMPLETE_GUIDE.html)
 - [Full text for coding assistants](llms-full.txt)
-- [Training notebook](../examples/training.znxnb)
+- [Training notebook](examples/training.znxnb)
+
+Installation and maintenance • Run zenox upgrade --check or zenox upgrade --version v0.3.0. zenox --version checks a daily cache. Use Installed Apps on Windows, zenox-uninstall for archives, apt remove zenox for Debian or sudo /usr/local/bin/zenox-uninstall for macOS packages. See section 18 for authenticated private downloads.
+Windows public installation • irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex
+Linux and macOS public installation • curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
+Tooling • zenox mcp serve FILE, zenox report FILE, zenox bug and zenox telemetry status. Review drafts before sharing.
 
 The first lesson starts with printing a value. Work through it before selecting a domain below.
 ## Lesson 0 • Absolute basics
@@ -284,3 +289,6 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [Language comparison • Build the same help desk four ways](ZENOX_COMPLETE_GUIDE.html#s22)
 - [16 • Choosing a language for a workload](ZENOX_COMPLETE_GUIDE.html#s23)
 - [17 • Practice projects](ZENOX_COMPLETE_GUIDE.html#s24)
+- [18 • Install, update and remove the desktop suite](ZENOX_COMPLETE_GUIDE.html#s25)
+- [19 • Connect a tool or notebook](ZENOX_COMPLETE_GUIDE.html#s26)
+- [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)

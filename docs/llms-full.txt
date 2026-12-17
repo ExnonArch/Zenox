@@ -602,6 +602,75 @@ Zenox can reduce integration work when one application needs typed model output,
 
 Beginner • Replace the invoice list with a JSON order. Add a failing test for negative quantities. Intermediate • Index a local manual in an in-memory database and inspect the three nearest passages. Advanced • Run a simulation with a fixed budget, retain provenance and compare two models against the same answer key. Release • Sign a package, import it in an empty project, inspect a failed policy check, and reproduce the build from a clean folder.
 
+## 18 • Install, update and remove the desktop suite
+
+The suite version is 0.3.0. The language engine reports 0.2.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+
+**Windows x64** in PowerShell
+
+```powershell
+(gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.ps1 | Out-String) | iex
+```
+
+For anonymous access use `irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex`.
+
+**Linux x64 and macOS on Intel or Apple Silicon** in a shell
+
+```sh
+gh api -H 'Accept: application/vnd.github.raw+json' repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
+```
+
+For anonymous access use `curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh`. The bootstrap checks the platform archive against SHA3-256.txt. On Unix this requires OpenSSL with SHA3 or Python 3. Restart your shell after installation. An extracted portable archive can also run directly.
+
+Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/data/`. The installation directory holds the binaries, desktop suite, Playground and handbook. Choose one installation method per machine.
+
+| Installation | Upgrade | Clean removal |
+| Windows setup | Run the wizard again. It uses the registered location. | Settings → Apps → Installed apps → Zenox → Uninstall. Use the original account and elevation. |
+| Linux or macOS archive | Run the installer again using the same account. | Run `~/.local/bin/zenox-uninstall`. |
+| Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
+| macOS package | Install the next .pkg. The receipt is `dev.zenox.pkg.suite`. | Run `sudo /usr/local/bin/zenox-uninstall`. |
+
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.3.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.3.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+
+## 19 • Connect a tool or notebook
+
+Save the following as `math.znx`. Start the server with `zenox mcp serve math.znx`. Only JSON-RPC messages travel over standard input and output. The server publishes declared tools and skips unrelated top-level actions.
+
+```znx
+tool total(a: int, b: int) -> int:
+    return a + b
+```
+
+For HTTP use `zenox mcp serve math.znx --transport http --port 8765`. The loopback endpoint is `http://127.0.0.1:8765/mcp`. Use a fresh bearer token for the session. For a native client configure matching host variables `ZENOX_MCP_URL` and `ZENOX_MCP_TOKEN`. The server prints a temporary token to stderr when none is configured. Keep it private. Cross-origin browser requests are refused.
+
+For stdio, declare a trusted binding in the client project's leakage.fing. Use absolute paths for the worker and tool file. A worker runs as a separate host process and must be trusted. Review its own vault too.
+
+```toml
+[vault]
+allow_mcp = ["math = /opt/zenox/bin/zenox mcp serve /projects/tools/math.znx"]
+```
+
+```znx
+@require(mcp=["math"])
+server = znx.mcp.connect("math")
+trace:
+    answer = server.call_tool("total", {"a": 8, "b": 13})
+    print(answer)
+    proof = why(answer)
+```
+
+The answer is 21. The manifest also accepts `allowed_mcp`. Use just one spelling. A URL binding additionally requires network permission for its destination. Methods include `list_tools()`, `call_tool(name, args)`, `read_resource("zenox://vault")` and `get_prompt("review")`. With a trusted notebook, use `zenox mcp serve examples/training.znxnb` and call `run_notebook` to run the saved cells in order in a fresh session. The server accepts no arbitrary source or file paths over RPC.
+
+## 20 • Report a problem privately
+
+Run `zenox report app.znx "Unexpected type error" --out issue.json` to inspect code without executing it. The local report uses a redacted statement, diagnostic category, location and version information. Keep names and secrets out of the description. Read the file before sharing it. Add `--open` to prepare a GitHub draft. You decide whether to send it.
+
+After an internal compiler panic, use `zenox bug` to inspect the local crash report and `zenox bug --open` to open a draft. Report vulnerabilities privately. Error counting is off by default. Use `zenox telemetry on`, `zenox telemetry status` and `zenox telemetry off`. Counts stay in `~/.zenox/data/error-counts.json`.
+
+From a developer checkout with Python dependencies installed and Stage-2 beside the CLI, run `zenox fuzz --differential rust/fuzz`. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.
+
 
 
 
@@ -696,3 +765,46 @@ For TLS set the host variable `ZENOX_TLS_HOME` to an absolute directory outside 
 ## Current boundaries
 
 The local actor runtime and mTLS job dispatcher have distinct APIs. Actors do not migrate between machines. Views currently render HTML and spatial transforms are data only. No headset runtime, hardware snapshot restoration, sub-millisecond startup guarantee or arbitrary language translation is included. The Python driver environment, device backends, server certificates and container runtime are optional host installations and are not embedded in the installers.
+
+### Goals, search and trace checks
+
+A goal is callable with one argument named `state`. Its score is the sum of a numeric utility and an optional reward that defaults to zero. Pass an agent's structured result to the goal, call it from a swarm task, or pass it as the utility callback to a planner. Inspect a bound score with `why(score_name)` to see the two contributions.
+
+    goal Progress:
+        utility state * 2
+        reward 1
+    result = simulate(branches=2, depth=3):
+        always(step < 3)
+        eventually(step == 2)
+        until(step < 2, step == 2)
+        score(Progress(step + branch), step + branch)
+    print(result)
+
+This prints `3`. Direct temporal statements observe each branch after each step. Indices start at zero. The first false invariant or broken hold fails immediately. The target of `eventually` and strong `until` must occur by the final step. A true target releases the hold on that same step.
+
+Search callbacks run in isolated worlds under the caller's budget. They cannot use files, network, environment variables, shell, foreign bridges or MCP. Keep external effects for a separately authorized action after planning.
+
+- `std.plan.astar(start_state, goal_fn, neighbors_fn, heuristic_fn)` returns the state path including the start, or an empty list for an unreachable goal. Use a nonnegative admissible heuristic with zero at the goal. Neighbors are unit-cost states or records like `{"state":"port","cost":3}`. Use a zero heuristic for Dijkstra search.
+- `std.plan.mcts(root_state, actions_fn, step_fn, utility_fn, rollouts)` returns the most visited root action, or `None` when no action is possible. Supply legal actions for each state and an empty list for a terminal state. The transition receives state and action. Search uses UCB1 selection and reproducible rollouts up to 32 transitions. To look ahead from a saved world, call `cv_cong('1MB', "initial")` after setting `position`, then use `{"snapshot":"initial","key":"position"}` as the root. The initial read needs project read access. Rollouts restore private copies, leaving the live world unchanged.
+- `std.plan.htn(["travel"], {"travel":["walk","walk"]}, 0)` validates the full ordered decomposition before applying each declared tool to the preceding state. Declare `tool walk(s: int) -> int:` with body `return s+1`. The result contains `actions` and final `state` (2 here).
+
+### Bounded program search
+
+Use `trial = znx.synth.verify_candidate("x*x", [[3,9],[4,16]])` and inspect `trial.passed`, `trial.score`, `trial.valid`, `trial.error` and `why(trial)`. Validity means the program could be evaluated. A correct solution also has score 1. A case can instead be `{"args":[2,3],"expected":5}` for a two-parameter function. The grammar accepts a pure expression over `x`, one expression assignment or a function with one return expression. Arithmetic, comparisons, conditional expressions, `abs`, `sqrt` and `len` are allowed. Imports, effects and arbitrary calls are rejected even in dead branches.
+
+`znx.synth.evolve(["x+1"], [[3,5],[4,6]], 2)` searches single-operator and digit mutations, returning the best candidate with a history. Every trial is parsed, audited and metered separately. Limits include 2,048 bytes, 32 lines, 50,000 work units per candidate, 1,024 cases and 64 seeds or generations. Enclosing budgets may stop the search earlier. Nothing is installed or written back as code.
+
+### Numeric and symbolic reference
+
+- `std.complex.new(re, im)` returns a record with `.re` and `.im`. Use `add`, `sub`, `mul`, `div`, `conj`, `abs`, `arg`, `exp`, `log` and `pow`. `zeta(s, terms)` uses an Euler–Maclaurin tail for real part above −3, excluding the pole at 1. `l_series(coeffs,s)` evaluates a finite sum with indices starting at 1.
+- `std.numtheory` also exposes its operations on `std.math`. Use `gcd`, `lcm`, `mod_pow`, `mod_inv`, `is_prime`, `next_prime`, `factorize`, `totient`, `mobius`, `von_mangoldt`, `prime_pi`, `legendre_symbol` and `bernoulli`. Fractions are exact strings. For educational short Weierstrass curves use `elliptic_add(P,Q,a,p)`, `elliptic_mul(k,P,a,p)` and `elliptic_order_mod_p(a,b,p)`. Points are pairs, infinity is `None` and modulus 0 selects rational coordinates for addition and multiplication. Point counting enumerates small fields.
+- `std.linalg` takes real row matrices. Use `det`, `trace`, `inv`, `solve_linear(A,b)`, `rank`, `nullspace`, `eigenvalues`, `svd` (fields `u,s,vt`), `expm` and entrywise `norm(values,p=2)`. Compare floating results with a tolerance.
+- `std.calculus` offers `diff_num(f,x,h)`, `integrate(f,a,b,steps)`, `grad`, `div`, `curl` and `laplacian` on vector arguments, `fft` and `ifft` on complex samples, and `ode_rk4(f,y0,t0,t1,steps)` returning the final state for a derivative `f(t,y)`. `ricci_step(metric_mat,dt)` uses a discrete Forman–Ricci step on symmetric edge weights with a zero diagonal.
+- `std.graph.new(directed=false)` creates a graph. `add_edge(g,u,v,weight=1)` updates a named graph and returns it. Use `shortest_path`, `connected_components` (weak connectivity), `is_bipartite`, `chromatic_bound` (greedy upper bound), `euler_char` and `betti_numbers` over GF(2) on a list of simplices.
+- `std.sym.expand`, `factor` (rational roots), `poly_gcd` and `resultant` use exact univariate polynomials. `std.sat.unsat_core` returns a deletion-minimal conflicting clause subset or an empty list. `all_solutions(clauses,limit)` enumerates distinct Boolean assignments up to the requested limit. Signed nonzero integers represent literals.
+
+## Confidential computing and audit evidence
+
+The native software provider requires both `[vault].allow_tee = true` and `@require(tee=True)`. Check `znx.tee.status().hardware_backed` before relying on hardware isolation. This version always returns `False`. `znx.tee.attest(nonce)` signs a software quote with ML-DSA-65. Pin the provider's public key independently, verify the original decoded payload, check the executable and vault fingerprints, then consume the nonce once. `znx.tee.seal(value)` and `znx.tee.unseal(blob)` use AES-256-GCM and an account secret distinct from the vault owner's signing key. A new policy or key can make old data inaccessible.
+
+Use `zenox run app.znx --provenance provenance.json` to export redacted event metadata, then `zenox audit-report --standard ai-safety --out review.html`. The `soc2` and `iso27001` profiles and JSON reports are also available. Reports describe local evidence and gaps. Independent reviewers must establish provenance authenticity, policy appropriateness and compliance. The source project includes detailed verification instructions in `docs/CERTIFICATION.md` and a reproducible comparison in `benchmarks/`.
