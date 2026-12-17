@@ -1,10 +1,25 @@
-# Zenox 0.3.0
+# Zenox 0.3.0 for macOS Universal
 
 ## Quick install
 
 Zenox is a language and desktop suite for building typed agents, local data tools and interactive notebooks. Start with the installer for your system or extract a portable ZIP and keep its folders together.
 
 **Private access** · Sign in with `gh auth login` using a GitHub account that can read this repository. The first command in each section uses that session. The second command works when anonymous access is available. Review the [installation scripts](scripts/) before piping them to a shell. Each script checks the downloaded file against a pinned SHA-256 digest.
+
+### macOS Universal
+
+```sh
+gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
+```
+
+<details><summary>One-line install for public access</summary>
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
+```
+</details>
+
+[zenox-0.3.0-macos-universal.pkg](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-0.3.0-macos-universal.pkg) · [zenox-macos-universal.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-macos-universal.tar.gz) · [zenox-macos-universal-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-macos-universal-portable.zip)
 
 ### Windows x64 · PowerShell
 
@@ -35,21 +50,6 @@ curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_ze
 </details>
 
 [zenox_0.3.0_amd64.deb](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox_0.3.0_amd64.deb) · [zenox-linux-x64.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-linux-x64.tar.gz) · [zenox-linux-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-linux-x64-portable.zip)
-
-### macOS Universal
-
-```sh
-gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
-```
-
-<details><summary>One-line install for public access</summary>
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
-```
-</details>
-
-[zenox-0.3.0-macos-universal.pkg](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-0.3.0-macos-universal.pkg) · [zenox-macos-universal.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-macos-universal.tar.gz) · [zenox-macos-universal-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-macos-universal-portable.zip)
 
 [zenox-complete-bundle.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/zenox-complete-bundle.zip) · [vscode-zenox-0.3.0.vsix](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/vscode-zenox-0.3.0.vsix) · [SHA3-256.txt](https://github.com/ExnonArch/Zenox/releases/download/v0.3.0/SHA3-256.txt)
 
