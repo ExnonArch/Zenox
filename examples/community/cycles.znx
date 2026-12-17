@@ -1,0 +1,2 @@
+jobs = [3, 5, 7]
+print(sum(jobs))
