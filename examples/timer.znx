@@ -1,0 +1,3 @@
+started = std.time.now_ms()
+print("Elapsed", std.time.elapsed_ms(started), "ms")
+print("Uptime", std.time.uptime_ms(), "ms")

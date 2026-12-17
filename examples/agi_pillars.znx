@@ -1,0 +1,24 @@
+@require(net=false, shell=false, fs="none")
+concept Sensor
+fact Reporting("garden", confidence=0.95)
+rule available(place):
+    if Reporting(place) -> infer Available(place)
+report = query Available("garden")
+
+cause Rain -> WetGround (strength=0.8)
+risk = intervene(Rain=True) -> query WetGround
+with budget(ms=2000, tokens=400, ram='32MB'):
+    best = simulate(branches=4, depth=2):
+        score(branch + step)
+    swarm Vote(workers=4):
+        task: worker % 2
+        consensus: weighted_vote(min_confidence=0.5)
+
+trace:
+    confidence = report * risk
+    explanation = why(confidence)
+belief Ready = sync(observation(confidence > 0.5, report), refresh_ms=100, min_confidence=0.9)
+verify Ready else print("Replan")
+cv_cong('1MB', "garden_demo")
+cv_load("garden_demo")
+print(best, Vote, risk, confidence)

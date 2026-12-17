@@ -1,0 +1,8 @@
+@require(net=false, fs="none", shell=false)
+def square(n: int) -> int:
+    return n * n
+
+with restrict(ram='128MB'):
+    result = square(6) + 6
+    verify result == 42 else print("Unexpected value")
+    print("Zenox", result)

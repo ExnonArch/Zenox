@@ -1,0 +1,286 @@
+# Zenox
+> Indentation-sensitive .znx programming with typed agents, scoped capabilities and offline tools.
+
+- [Complete Markdown reference](docs/ZENOX_COMPLETE_GUIDE.md)
+- [Offline color guide](docs/ZENOX_COMPLETE_GUIDE.html)
+- [Full text for coding assistants](llms-full.txt)
+- [Training notebook](examples/training.znxnb)
+
+The first lesson starts with printing a value. Work through it before selecting a domain below.
+## Lesson 0 • Absolute basics
+
+Open Zenox Studio, choose New, and save the file as `main.znx` in an empty folder. Press F6. You can also run `zenox run main.znx` in that folder. A printed line appears between two dividers. The examples show just the lines between them.
+
+### 0.1 • Your first payslip
+
+A line starting with `#` is a note to the reader. `print()` displays a blank line. Put text inside quotes and numbers outside. The equals sign gives a value a name. Multiplication happens before printing.
+
+```znx
+print("Hello, Zenox!")
+name = "Mina"
+hours = 3
+rate = 12
+print(name, "earned", hours * rate)
+```
+
+```output
+Hello, Zenox!
+Mina earned 36
+```
+
+Change hours to 4. The second line becomes `Mina earned 48`. Try changing `3` to `"3"`. The second form is text. Convert numeric input with `int` before calculating.
+
+### 0.2 • Read an answer
+
+Run this example in Studio or a terminal. Type Mina, press Enter, type 4 and press Enter. Each call to input reads one line. Quoted prompts below end with a space.
+
+```zenox
+name = input("Name? ")
+hours = int(input("Hours? "))
+print(name, "earned", hours * 12)
+```
+
+The interactive transcript includes your two answers.
+
+```console
+Name? Mina
+Hours? 4
+Mina earned 48
+```
+
+A blank number cannot be converted. Try entering an empty line, read the caret in the error, then rerun with a whole number. To recover inside a program, wrap conversion in `try` and handle the error with `catch err`.
+
+### 0.3 • Process a day of orders
+
+A list preserves order. Its first item is at index zero. A dictionary looks up values by key. A function names a reusable calculation and `return` sends its answer back to the caller. The annotations here identify an integer input and a text result.
+
+The colon starts a block. Indent its lines by four spaces. A conditional tests branches in order and executes only the first matching one. A for loop visits every item. A while loop checks its condition before each pass.
+
+```znx
+def category(n: int) -> str:
+    if n < 0:
+        return "refund"
+    elif n == 0:
+        return "free"
+    else:
+        return "sale"
+
+orders = [12, 0, -2]
+totals = {"balance": 0}
+for amount in orders:
+    print(category(amount), amount)
+    totals["balance"] = totals["balance"] + amount
+i = 2
+while i > 0:
+    print("Closing in", i)
+    i = i - 1
+print("Balance", totals["balance"])
+```
+
+```output
+sale 12
+free 0
+refund -2
+Closing in 2
+Closing in 1
+Balance 10
+```
+
+Trace the balance by hand. It goes from 0 to 12, stays at 12, then falls to 10. The loop subtracts one from i so it eventually stops. Add a sale of 7 and predict the new balance before pressing F6. Change `==` only when you mean to compare two values.
+
+### 0.4 • Practice without a template
+
+Write a function that returns the larger of two values. Call it on the first and last items of `[4, 1, 9]`. Print the result and check that it is 9. Then try an empty list. Decide what the function should do when the input has no items, and check `len(items)` before indexing.
+
+## Workshop 1 • Exact checkout arithmetic
+
+A shop charges 5% tax on an entire order. Enter all prices as decimal strings and round the tax once at the invoice boundary. Choose the rounding policy required by your business before deploying. This exercise uses fictional rates.
+
+```znx
+def checkout(prices):
+    total = std.decimal.new("0")
+    for price in prices:
+        total = std.decimal.add(total, std.decimal.new(price))
+    tax = std.decimal.round(std.decimal.mul(total, std.decimal.new("0.05")), 2)
+    print("Subtotal", std.decimal.to_str(total))
+    print("Tax", std.decimal.to_str(tax))
+    print("Due", std.decimal.to_str(std.decimal.add(total, tax)))
+
+checkout(["19.95", "3.05", "2.00"])
+```
+
+```output
+Subtotal 25
+Tax 1.25
+Due 26.25
+```
+
+To make this a terminal application, replace the last line with `checkout(split(input("Prices separated by spaces? ")))`. Enter `19.95 3.05 2.00`. The three printed totals stay the same. Try a zero-price item. The subtotal should stay unchanged. A production checkout should reject malformed or unauthorized negative entries before charging anything.
+
+## Workshop 2 • Answer questions from SQLite
+
+Build a tiny returns desk. Store two articles by key, then index each article in one retrieval collection. Ask a short question and keep the winning document ID alongside the answer. In-memory SQLite keeps this exercise local.
+
+```znx
+@require(net=false, fs="read_only")
+db = znx.db.open(":memory:")
+db.put("returns", "Returns are accepted within 30 days.")
+db.put("delivery", "Delivery takes two days.")
+for key in ["returns", "delivery"]:
+    znx.rag.index(db, "help", key, db.get(key))
+question = "Returns accepted within"
+matches = znx.rag.search(db, "help", question, top_k=1)
+answer = db.get(matches[0].doc_id)
+print("Source", matches[0].doc_id)
+print(answer)
+print("Grounding", znx.eval.score_faithfulness(answer, [answer]))
+```
+
+```output
+Source returns
+Returns are accepted within 30 days.
+Grounding 1.0
+```
+
+The answer is an extract from the retrieved article. The score measures word overlap with the supplied evidence. It cannot tell whether an outdated article is true. Change the query to `Delivery`, confirm the source switches, then add a real policy check for low scores. For persistence, choose a project database and request write access only when the project owner permits it.
+
+## Workshop 3 • Fit a line and check an unseen input
+
+Fit y = 2x + 1 with three input rows and one output column. A weight controls the slope and a bias controls the intercept. Start both at zero. Each update returns new parameters and the loss measured before the update.
+
+```znx
+inputs = [[0], [1], [2]]
+targets = [[1], [3], [5]]
+w = std.tensor.zeros([1, 1])
+b = std.tensor.zeros([1])
+losses = []
+repeat 30 as epoch:
+    step = std.tensor.train_step(w, b, inputs, targets, lr=0.15)
+    w = step.weights
+    b = step.bias
+    append(losses, step.loss)
+print("Updates", len(losses))
+print("Loss fell", losses[-1] < losses[0])
+print("Prediction for 3", round(3 * w[0][0] + b[0], 1))
+```
+
+```output
+Updates 30
+Loss fell True
+Prediction for 3 7.0
+```
+
+The prediction at 3 is a holdout check. Repeat with a learning rate of 0.03. Inspect the unrounded error as well as the printed prediction. In Zenox Notebooks, put `losses` alone in a final cell, hover over points and export the chart as SVG. Restart the kernel between experiments to avoid carrying old weights forward.
+
+## Workshop 4 • Review a purchase with three agents
+
+Give each worker a different amount. The offline model returns a typed result. A 60% vote needs agreement from at least two of three workers. Record how the final decision was assigned inside a trace block.
+
+```znx
+@require(net=false, fs="none")
+schema Review: approved: bool
+agent Reviewer(amount: int) -> Review:
+    model = "local:default"
+    prompt = "Review a purchase"
+with budget(tokens=2000):
+    swarm Panel(workers=3):
+        task: Reviewer(20 + worker).approved
+        consensus: weighted_vote(min_confidence=0.6)
+trace:
+    decision = Panel
+    evidence = why(decision)
+print("Consensus", decision)
+print("Traced", bool(evidence))
+```
+
+```output
+Consensus False
+Traced True
+```
+
+The built-in reviewer supplies deterministic test values. It has no real purchasing expertise. Inspect `evidence` in a notebook or pause after the trace and type `.why decision`. A successful trace shows how the value was produced. It cannot certify a purchase. Test the voting rule separately by using `task: worker < 2`.
+
+## Workshop 5 • Publish a signed .znxpkg
+
+Use an empty, private workspace. Create a subfolder named fees. In it, save this first file as `lib.znx`. The CLI supplies a minimal policy if the package has no manifest.
+
+```zenox
+def total(price: int, count: int) -> int:
+    return price * count
+```
+
+In the parent workspace create `shop.znx`. Run this file after installation.
+
+```zenox
+import fees
+print("Invoice", fees.total(9, 4))
+```
+
+Run the following commands from that parent workspace. Key generation creates local owner files. Keep the secret key private and out of source control. For a third-party package, obtain the trusted public key over an independent channel.
+
+```shell
+zenox vault keygen
+zenox vault sign
+zenox publish fees --out fees.znxpkg
+zenox add fees.znxpkg --trusted-key vault_owner.pk
+zenox run shop.znx
+```
+
+The native CLI prints these messages in sequence. The last line appears inside the program dividers.
+
+```output
+Vault keys ready in ./vault_owner.pk
+Signed [vault] in leakage.fing
+Published fees.znxpkg
+Verified and installed fees
+Invoice 36
+```
+
+Inspect the pinned SHA3-256 digest in the dependency table. Run `zenox vault verify` after installation. If verification fails, obtain a clean archive and verify the owner's key before trying again. Never re-sign a stranger's changed policy simply to clear a diagnostic.
+
+## Language comparison • Build the same help desk four ways
+
+Compare the work needed to deploy Workshop 2 with signed policy, a typed response and a trace. Zenox combines indentation and direct calls with a Rust runtime and native numerical kernels. Executing a Zenox loop still has interpreter overhead. A compiled Rust or C++ loop may run faster. The advantage here is the number of separate integrations the team must maintain.
+
+| Choice | Concrete implementation | Where Zenox saves work | When to prefer the other language |
+|---|---|---|---|
+| Python | sqlite3, an embedding package, validation models, a policy wrapper and tracing hooks | Use znx.db, znx.rag, schema and trace in one program with a verified manifest | Research with an existing Python ML stack |
+| Rust | A SQLite crate, a search index, Serde types, signature verification and explicit access checks | Reuse the Rust kernels and express the pipeline in a short script | Predictable low-level latency and compile-time ownership guarantees |
+| C++ | SQLite bindings, typed response parsing, a signing library and resource management | Managed values and checked operations reduce manual lifetime work | Existing device libraries and carefully optimized native loops |
+| JavaScript | A browser or Node runtime, a storage adapter, schema library and policy enforcement | One project policy for the native CLI, notebooks and agents | Rich browser interfaces and existing web applications |
+
+For an offline document reader, declare `@require(net=false, fs="read_only")` and sign a matching [vault]. Both layers must allow an effect. Narrow permissions further for untrusted steps. ML-DSA-65 authenticates the signed policy against a trusted key. It does not make the documents accurate. A separately permitted native worker remains a separate trust boundary.
+
+To evaluate speed fairly, give each version the same documents, queries, data types and output checks. Record toolchain versions, cold startup, median and tail latency over repeated warm runs, and peak memory. Separate index building from search. Compare failures too, including a denied write and a changed manifest. No universal speed ranking follows from a language name.
+
+
+Use four spaces and run zenox check before execution. Ask the owner before changing a capability.
+
+## Execution clock
+Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program milliseconds. For a section, set start_ms = std.time.now_ms() and call std.time.elapsed_ms(start_ms).
+
+## Topics
+- [Lesson 0 • Absolute basics](docs/ZENOX_COMPLETE_GUIDE.html#s1)
+- [01 • Start in five minutes](docs/ZENOX_COMPLETE_GUIDE.html#s2)
+- [02 • Desktop and offline workflows](docs/ZENOX_COMPLETE_GUIDE.html#s3)
+- [03 • Syntax, control flow and values](docs/ZENOX_COMPLETE_GUIDE.html#s4)
+- [04 • Functions, records and contracts](docs/ZENOX_COMPLETE_GUIDE.html#s5)
+- [05 • Built-ins at a glance](docs/ZENOX_COMPLETE_GUIDE.html#s6)
+- [06 • Trust, resources and keys](docs/ZENOX_COMPLETE_GUIDE.html#s7)
+- [07 • Typed agents, tools and models](docs/ZENOX_COMPLETE_GUIDE.html#s8)
+- [08 • The seven AGI primitives](docs/ZENOX_COMPLETE_GUIDE.html#s9)
+- [09 • std.math, std.decimal and std.bytes](docs/ZENOX_COMPLETE_GUIDE.html#s10)
+- [10 • std.json, std.text, std.net and std.fs](docs/ZENOX_COMPLETE_GUIDE.html#s11)
+- [11 • std.env, std.sys and std.time](docs/ZENOX_COMPLETE_GUIDE.html#s12)
+- [12 • std.tensor and training](docs/ZENOX_COMPLETE_GUIDE.html#s13)
+- [13 • znx.edge, znx.db, znx.rag and znx.eval](docs/ZENOX_COMPLETE_GUIDE.html#s14)
+- [14 • Plugins, bridges and distributed tools](docs/ZENOX_COMPLETE_GUIDE.html#s15)
+- [15 • Test, debug, sign and ship](docs/ZENOX_COMPLETE_GUIDE.html#s16)
+- [Workshop 1 • Exact checkout arithmetic](docs/ZENOX_COMPLETE_GUIDE.html#s17)
+- [Workshop 2 • Answer questions from SQLite](docs/ZENOX_COMPLETE_GUIDE.html#s18)
+- [Workshop 3 • Fit a line and check an unseen input](docs/ZENOX_COMPLETE_GUIDE.html#s19)
+- [Workshop 4 • Review a purchase with three agents](docs/ZENOX_COMPLETE_GUIDE.html#s20)
+- [Workshop 5 • Publish a signed .znxpkg](docs/ZENOX_COMPLETE_GUIDE.html#s21)
+- [Language comparison • Build the same help desk four ways](docs/ZENOX_COMPLETE_GUIDE.html#s22)
+- [16 • Choosing a language for a workload](docs/ZENOX_COMPLETE_GUIDE.html#s23)
+- [17 • Practice projects](docs/ZENOX_COMPLETE_GUIDE.html#s24)

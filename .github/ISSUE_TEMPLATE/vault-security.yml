@@ -1,0 +1,25 @@
+name: "Vault configuration"
+description: "Only non-sensitive questions. Use SECURITY.md for vulnerabilities."
+title: "[Vault configuration] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include private data, credentials, keys or vulnerability details."
+  - type: input
+    id: version
+    attributes:
+      label: Zenox version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using harmless sample data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

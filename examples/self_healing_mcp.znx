@@ -1,0 +1,16 @@
+@require(net=false, mcp=["weather-server"], fs="none")
+schema Weather:
+    temp: float
+    alert: bool
+
+agent Forecaster(city: str) -> Weather:
+    model = "mock:repair"
+    retries = 2
+    tools = [mcp("weather-server")]
+    budget = budget(ms=2000, tokens=100, ram='32MB')
+    prompt = "Get weather for {city}."
+
+trace:
+    result = Forecaster("London")
+    audit = why(result)
+print(result.temp, result.alert)

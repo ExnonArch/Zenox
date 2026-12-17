@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cells": [
+    {
+      "kind": "markdown",
+      "source": "# Train a single neuron\nFit **y = 2x + 1** from three observations. Choose **Run all** once, then revisit each step. Everything stays in this session, including the experiment log.\n\n## 1. Set up the experiment\nEach input has one feature. The neuron computes `x × w + b`. Starting both parameters at zero makes the first prediction zero for every row. The learning rate controls the size of each update."
+    },
+    {
+      "kind": "code",
+      "source": "inputs = [[0], [1], [2]]\ntargets = [[1], [3], [5]]\nw = std.tensor.zeros([1, 1])\nb = std.tensor.zeros([1])\nrate = 0.15\ndb = znx.db.open(\":memory:\")\nprint(\"Ready to train on\", len(inputs), \"samples\")"
+    },
+    {
+      "kind": "markdown",
+      "source": "## 2. Watch the error fall\nEach call to `train_step` measures mean squared error and takes one gradient step. We record the loss before the update and the parameters after it. The last expression returns 30 numbers for a loss curve.\n\nTry changing `rate` to **0.03** in the first cell and run all cells again. How much error remains after 30 steps?"
+    },
+    {
+      "kind": "code",
+      "source": "losses = []\nrepeat 30 as epoch:\n    step = std.tensor.train_step(w, b, inputs, targets, lr=rate)\n    w = step.weights\n    b = step.bias\n    append(losses, step.loss)\n    db.put(\"epoch_\" + str(epoch + 1), {\"epoch\": epoch + 1, \"slope\": w[0][0], \"intercept\": b[0], \"loss\": step.loss})\nlosses"
+    },
+    {
+      "kind": "markdown",
+      "source": "## 3. Compare checkpoints\nRead three saved rows, newest first. The native kernel stores the documents in **in-memory SQLite** via `znx.db`. The browser uses an in-memory document store with the same interface. Restarting the kernel clears the log.\n\nLook for a slope near **2**, an intercept near **1** and a loss below **0.001**."
+    },
+    {
+      "kind": "code",
+      "source": "latest = db.get(\"epoch_30\")\nmiddle = db.get(\"epoch_15\")\ninitial = db.get(\"epoch_1\")\n[latest, middle, initial]"
+    },
+    {
+      "kind": "markdown",
+      "source": "## 4. Check the prediction and explain the decision\nFor the unseen input **3** we expect **7**. A symbolic rule makes a logged run eligible for review. A separate causal model asks what happens to review when the evidence is available. The link represents a workflow assumption, not a causal relationship learned from these samples.\n\nThe final decision also checks the measured loss and prediction. Expand **Why** to inspect its inputs. If you changed the learning rate, try restoring **0.15**."
+    },
+    {
+      "kind": "code",
+      "source": "concept Experiment\nfact Logged(\"line\", confidence=1.0)\nrule reviewable(run):\n    if Logged(run) -> infer Reviewable(run)\neligible = query Reviewable(\"line\")\ncause Evidence -> Review (strength=1.0)\nreview = intervene(Evidence=True) -> query Review\ntrace:\n    prediction = latest.slope * 3 + latest.intercept\n    passed = latest.loss < 0.001 and abs(prediction - 7) < 0.05 and eligible > 0.9 and review > 0.9\nverify passed else print(\"Try more steps or restore rate = 0.15\")\nprint(\"Prediction\", prediction, \"Verified\", passed)\nwhy(passed)"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Zenox Playground</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./playground.bundle.js"></script>
+  </head>
+  <body>
+    <header>
+      <svg class="brand" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M9 3h26L11 28h20l-5 5H0L24 8H4z" />
+        <path fill="currentColor" d="M4 12h10L4 22zm27 12H21l10-10z" />
+      </svg>
+      <strong>Zenox</strong><span class="slash">/</span><span class="page-title">Playground</span>
+      <div class="spacer"></div>
+      <a class="local" href="../ZENOX_COMPLETE_GUIDE.html" target="_blank" rel="noopener">Guide</a>
+      <span class="local"><i></i> Local runtime</span>
+      <button id="notebook-toggle" aria-pressed="false">Notebook</button>
+      <button id="run" type="button" title="Run code (Ctrl or Command + Enter)">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 3 14Z" />
+        </svg>
+        Run <kbd>Ctrl ↵</kbd>
+      </button>
+    </header>
+    <main id="script-view">
+      <div class="work">
+        <section class="editor">
+          <div class="file-strip">
+            <nav aria-label="Open files" id="examples"></nav>
+            <div class="file-actions">
+              <button id="new-file" title="New file" aria-label="New File">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New File</span>
+              </button>
+              <button id="delete-file" title="Delete current file" aria-label="Delete File">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="pane">
+            <div class="numbers" aria-hidden="true"><pre id="numbers"></pre></div>
+            <div class="code">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea
+                id="source"
+                wrap="off"
+                autocapitalize="off"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Zenox source code"
+              ></textarea>
+            </div>
+          </div>
+          <div class="status">
+            <button id="reset" title="Restore this example" disabled>
+              <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" /></svg>Reset
+            </button>
+            <div class="spacer"></div>
+            <span id="cursor">Ln 1, Col 1</span><span>Spaces: 4</span
+            ><span class="language">Zenox v6</span>
+          </div>
+        </section>
+        <section class="console">
+          <div class="heading">
+            <svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h8" /></svg>
+            <h2>Output</h2>
+            <span id="result" class="badge"></span>
+            <div class="spacer"></div>
+            <small id="duration"></small>
+            <button id="clear" title="Clear output" aria-label="Clear output">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7" /></svg>
+            </button>
+          </div>
+          <div id="output" role="log" aria-live="polite" aria-relevant="additions"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="policy">
+          <div class="heading">
+            <svg viewBox="0 0 24 24">
+              <path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zm-4 9 3 3 5-5" />
+            </svg>
+            <h2>Permissions</h2>
+            <div class="spacer"></div>
+            <span class="badge" id="verdict"></span>
+            <button id="edit-vault" aria-controls="toggles" aria-expanded="false">Edit vault</button>
+          </div>
+          <table id="inspector">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th id="ceiling">[vault]</th>
+                <th>Requested</th>
+              </tr>
+            </thead>
+            <tbody id="permissions"></tbody>
+          </table>
+          <div id="notice" role="status"></div>
+          <div id="toggles" hidden>
+            <div class="wide vault-title"><code id="vault-file"></code><button id="reset-vault">Reset vault</button></div>
+            <label class="wide choice"><input type="checkbox" id="solo" />Use Solo Mode defaults</label>
+            <label>allow_net<select id="network">
+              <option value="off">Off</option><option value="domains">Allowlist</option><option value="all">Any domain</option>
+            </select></label>
+            <label>allow_fs<select id="filesystem">
+              <option value="none">None</option><option value="read_only">Read only</option><option value="read_write">Read &amp; write</option>
+            </select></label>
+            <label id="domain-row" class="wide">Allowed domains<input id="domains" placeholder="weather.com, example.org" spellcheck="false"/></label>
+            <label>max_ram<input id="max-ram" placeholder="Unlimited or 64MB" spellcheck="false"/></label>
+            <label>max_tokens<input id="max-tokens" type="text" spellcheck="false" aria-describedby="tokens-hint"/></label>
+            <small id="tokens-hint" class="wide">Solo defaults to Unlimited. Set a RAM size (e.g. 64MB) or token count. Use 0 or unlimited to clear either limit.</small>
+            <label class="choice"><input type="checkbox" id="shell"/>allow_shell</label>
+            <label class="wide">Environment · one KEY=value per line
+              <textarea id="environment" rows="2" autocomplete="off" placeholder="No variables · use demo values only"></textarea>
+            </label>
+            <label class="choice"><input type="checkbox" id="mcp"/>weather-server</label>
+            <label class="wide">Static grants<textarea id="grants" rows="2" placeholder='gain_access(fs="read_only")' spellcheck="false"></textarea></label>
+            <small class="wide">Changes apply to this tab only. Files stay in memory. Virtual shell supports echo, pwd, ls and cat. Environment entries are local demo values only. Only Run can send requests.</small>
+          </div>
+        </section>
+        <section class="proof">
+          <div class="heading">
+            <svg viewBox="0 0 24 24">
+              <circle cx="6" cy="5" r="2.7" />
+              <circle cx="6" cy="19" r="2.7" />
+              <circle cx="18" cy="6" r="2.7" />
+              <path d="M6 8v8m0-1c0-5 12 0 12-6" />
+            </svg>
+            <h2>Provenance</h2>
+            <span id="count"></span>
+            <div class="spacer"></div>
+            <button id="expand">Expand all</button>
+          </div>
+          <div id="events"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="file-dialog" aria-labelledby="file-title">
+      <form id="file-form">
+        <h2 id="file-title">New File</h2>
+        <label id="name-row">Filename<input id="file-name" maxlength="68" placeholder="untitled.znx" autocomplete="off" spellcheck="false"/></label>
+        <p id="file-hint"></p>
+        <div id="file-error" role="alert"></div>
+        <div class="file-buttons"><button type="button" id="file-cancel">Cancel</button><button type="submit" id="file-submit">Create</button></div>
+      </form>
+    </dialog>
+    <div id="notebook-view" hidden>
+      <div class="nb-tools">
+        <input id="nb-name" value="training.znxnb" aria-label="Notebook filename" />
+        <button id="nb-new">New</button>
+        <button id="nb-open">Open</button>
+        <input id="nb-file" hidden type="file" accept=".znxnb" />
+        <button id="nb-save">Save</button>
+        <div class="spacer"></div>
+        <label class="nb-live" title="Restart and run all cells after code edits">
+          <input type="checkbox" id="nb-live" /> Run on edit
+        </label>
+        <button id="nb-restart" title="Clear all variables and outputs">Restart</button>
+        <button id="nb-all" title="Restart and run all cells">▶ Run all</button>
+      </div>
+      <div id="nb-scroll">
+        <div id="nb-content">
+          <div id="nb-status" role="status"></div>
+          <div id="nb-cells"></div>
+          <button id="nb-code">+ Code</button>
+          <button id="nb-markdown">+ Markdown</button>
+        </div>
+      </div>
+    </div>
+  <!-- QuickJS
+QuickJS Javascript Engine
+
+Copyright (c) 2017-2021 Fabrice Bellard
+Copyright (c) 2017-2021 Charlie Gordon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+  </body>
+</html>

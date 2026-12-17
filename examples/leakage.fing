@@ -1,0 +1,9 @@
+# Offline examples. Review the capabilities before signing a copy.
+[vault]
+allow_net = false
+allow_fs = "read_only"
+allow_shell = false
+allow_env = []
+allowed_mcp = ["weather-server = mock:weather"]
+max_tokens = 200000
+max_ram = "512MB"
