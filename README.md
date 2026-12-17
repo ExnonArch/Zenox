@@ -1,4 +1,4 @@
-# Zenox 0.3.0
+# Zenox 0.3.0 for Windows x64
 
 ## Quick install
 
