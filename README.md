@@ -196,3 +196,23 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 `zenox --version` reports `Zenox 0.3.0 (native-rust)`. Stage-2 reports `Zenox 0.3.0 (stage2)`. MCP advertises version 0.3.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
+
+## Try a program before you create a file
+
+Run `zenox start` in the project directory. Enter each line below. A simple statement runs immediately. A blank line after a block, or `.run` on a line by itself, submits the block. The session remembers definitions and values without replaying previous output.
+
+```znx
+def shipping(total: int) -> str:
+    if total >= 50:
+        return "free"
+    else if total >= 20:
+        return "standard"
+    else:
+        return "small order"
+
+print(shipping(25))
+```
+
+The result is `standard`. Replace `else if` with `elif` for exactly the same behavior. Enter `.history` to review your code, then `.save shipping.znx` to write the program as UTF-8 without prompts, results or shell commands. Use `.clear` to reset the session and `.quit` or `.exit` to leave. Run the saved file with `zenox run shipping.znx`. For a single calculation, try `zenox run -e "print(std.math.sqrt(81))"`. The long option is `--eval`. Inline code follows the current project's vault rules.
+
+Top-level `defer` runs at script exit. Function-scoped `defer` runs on function exit. Each scope runs cleanups last-in, first-out, including on a cooperative Ctrl+C interrupt. Scripts and notebooks accept UTF-8, UTF-8 BOM and Windows-1252.

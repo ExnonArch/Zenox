@@ -263,6 +263,10 @@ To evaluate speed fairly, give each version the same documents, queries, data ty
 
 Use four spaces and run zenox check before execution. Ask the owner before changing a capability.
 
+## Interactive programs
+
+Use `zenox start` and submit blocks with a blank line or `.run`. Keep the session with `.save name.znx`, inspect `.history`, reset with `.clear`, or leave with `.exit`. Use `zenox run -e "print(42)"` for one command. Use either `else if` or `elif`. Top-level `defer` runs at script exit and function-local `defer` at function exit, both in reverse order.
+
 ## Execution clock
 Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program milliseconds. For a section, set start_ms = std.time.now_ms() and call std.time.elapsed_ms(start_ms).
 
@@ -295,3 +299,4 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [19 • Connect a tool or notebook](ZENOX_COMPLETE_GUIDE.html#s26)
 - [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)
 - [21 • Exact amounts and everyday helpers in 0.3.0](ZENOX_COMPLETE_GUIDE.html#s28)
+- [22 • Try a program before you create a file](ZENOX_COMPLETE_GUIDE.html#s29)
