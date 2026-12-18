@@ -267,6 +267,11 @@ Use four spaces and run zenox check before execution. Ask the owner before chang
 
 Use `zenox start` and submit blocks with a blank line or `.run`. Keep the session with `.save name.znx`, inspect `.history`, reset with `.clear`, or leave with `.exit`. Use `zenox run -e "print(42)"` for one command. Use either `else if` or `elif`. Top-level `defer` runs at script exit and function-local `defer` at function exit, both in reverse order.
 
+## Formatting, operators and interactive sessions
+Use `zenox run -e "print(6 * 7)"` or `zenox run --eval "print(6 * 7)"` for a one-line program. For a longer session, launch `zenox start`, enter a block with four spaces per level and submit a blank line or `.run`. Save the successful statements and definitions with `.save demo.znx`. Run `.budget` to see your limits. Solo sessions and notebook kernels default to `Tokens: Unlimited | RAM: Unlimited`. A project vault or explicit Solo settings take precedence.
+
+Both `f"number:{name}"` and `f'sum={a + b}'` evaluate Zenox expressions. Use `{{` and `}}` for literal braces and `{value:.2f}` for two decimal places. Schema operators accept a matching record or a numeric right operand. Use `__div__` or its alias `__truediv__` for division. An empty HTN expansion such as `"pack": []` records a leaf action. Only a declared tool can execute it.
+
 ## Execution clock
 Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program milliseconds. For a section, set start_ms = std.time.now_ms() and call std.time.elapsed_ms(start_ms).
 
@@ -300,3 +305,4 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)
 - [21 • Exact amounts and everyday helpers in 0.3.0](ZENOX_COMPLETE_GUIDE.html#s28)
 - [22 • Try a program before you create a file](ZENOX_COMPLETE_GUIDE.html#s29)
+- [23 • Formatting, operators and interactive sessions](ZENOX_COMPLETE_GUIDE.html#s30)
