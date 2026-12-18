@@ -95,7 +95,7 @@ Zenox software is licensed under [Apache 2.0](LICENSE-APACHE). The sample progra
 
 ## Install, update and remove the desktop suite
 
-The suite version is 0.3.0. The language engine reports 0.2.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+The suite version is 0.3.0. The language engine reports 0.3.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
 
 **Windows x64** in PowerShell
 
@@ -159,3 +159,40 @@ The answer is 21. The manifest also accepts `allowed_mcp`. Use just one spelling
 Run `zenox report app.znx "Unexpected type error" --out issue.json` to inspect code without executing it. The local report uses a redacted statement, diagnostic category, location and version information. Keep names and secrets out of the description. Read the file before sharing it. Add `--open` to prepare a GitHub draft. You decide whether to send it.
 
 After an internal compiler panic, use `zenox bug` to inspect the local crash report and `zenox bug --open` to open a draft. Report vulnerabilities privately. Error counting is off by default. Use `zenox telemetry on`, `zenox telemetry status` and `zenox telemetry off`. Counts stay in `~/.zenox/data/error-counts.json`.
+
+## Numeric and CLI updates in 0.3.0
+
+Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
+
+```znx
+unit = std.decimal.new("0.10")
+shipping = std.decimal.new("0.20")
+total = 3 * unit + shipping
+print(total, total == std.decimal.new("0.50"), 1 - total)
+print(std.text.upper(strip("  paid  ")))
+```
+
+```text
+0.5 True 0.5
+PAID
+```
+
+Decimals support `+`, `-`, `*`, `/`, `==`, `!=`, `<`, `<=`, `>`, and `>=`. Division rounds to 34 decimal places, with ties to even. Use `std.decimal.div(a, b, precision)` for another precision. Convert text explicitly with `std.decimal.new`. Mixing a decimal with a binary float raises an error.
+
+A schema can define `__add__`, `__sub__`, `__mul__`, `__div__`, and `__eq__`. Use two operands of the same schema, local intermediate values, deterministic math and decimal operations, and a final return. I/O, network requests, and random sampling are forbidden. Interface checks follow chains of type aliases. A declaration like `goal "deliver":` names the same goal as `goal deliver:`. Pass either `"deliver"` or `["deliver"]` to `std.plan.htn`. Every leaf must name a declared tool. Read the ordered tool names from `result["actions"]`.
+
+| Call | Result |
+| --- | --- |
+| `std.fixed.new(value, scale)` | A Q32.32 value. Optional scale rounds the input to 0–26 decimal places before conversion. |
+| `std.prob.normal(mean, std_dev)` | One normal sample. A zero deviation returns the mean. |
+| `std.neuro.lif_step(v, i, threshold, decay)` | A record with `spike` and `potential`. A spike resets the potential to zero. |
+| `std.bio.gc_content(seq)` | Fraction of G or C characters in a nonempty nucleotide string. |
+| `std.spatial.distance_3d(p1, p2)` | Euclidean distance between two three-element coordinate lists. |
+
+Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`, `replace`, `split`, `join`, `startswith`, `endswith`, and `find`. For example, `std.text.join(std.text.split("A/B", "/"), ",")` returns `"A,B"`.
+
+### Check and build from any folder
+
+`zenox --version` reports `Zenox 0.3.0 (native-rust)`. Stage-2 reports `Zenox 0.3.0 (stage2)`. MCP advertises version 0.3.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+
+`zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.

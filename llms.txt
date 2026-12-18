@@ -6,6 +6,8 @@
 - [Full text for coding assistants](llms-full.txt)
 - [Training notebook](examples/training.znxnb)
 
+Zenox 0.3.0 supports decimal operators with integers, pure schema multiplication and division, strip and std.text helpers, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. Use zenox upgrade --check --release-dir DIR for offline verification and zenox fuzz --differential DIR to compare engines. See section 21.
+
 Installation and maintenance • Run zenox upgrade --check or zenox upgrade --version v0.3.0. zenox --version checks a daily cache. Use Installed Apps on Windows, zenox-uninstall for archives, apt remove zenox for Debian or sudo /usr/local/bin/zenox-uninstall for macOS packages. See section 18 for authenticated private downloads.
 Windows public installation • irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex
 Linux and macOS public installation • curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
@@ -292,3 +294,4 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [18 • Install, update and remove the desktop suite](ZENOX_COMPLETE_GUIDE.html#s25)
 - [19 • Connect a tool or notebook](ZENOX_COMPLETE_GUIDE.html#s26)
 - [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)
+- [21 • Exact amounts and everyday helpers in 0.3.0](ZENOX_COMPLETE_GUIDE.html#s28)
