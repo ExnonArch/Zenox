@@ -199,7 +199,7 @@ match Ok(42):
 Approved 42
 ```
 
-Use `raise ValueError("message")` for a failed expectation. Use try, catch err (or except err) and finally for recovery and cleanup. A SecurityViolation escapes untrusted handlers. Use defer inside a function for last-in-first-out cleanup. A postfix ? propagates a failing result to the caller. Use `parallel:` for independent assignments, then consume the results in source order.
+Use `raise ValueError("message")` for a failed expectation. Use try, catch err (or except err) and finally for recovery and cleanup. A SecurityViolation escapes untrusted handlers. Use defer at script or function scope for last-in-first-out cleanup. A postfix ? propagates a failing result to the caller. Use `parallel:` for independent assignments, then consume the results in source order.
 
 ## 05 • Built-ins at a glance
 
@@ -709,3 +709,43 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
 Closed scalar functions with arithmetic, branches, and self-calls use indexed slots. A cached subtree still consumes the full token and depth allowance. Debugging, tracing, and unsupported operations use the regular evaluator. For direct Rust lowering use a matching Rust toolchain and a built Zenox core, then run `zenox build fib.znx --target native --emit-rust fib.rs -o fib-app`. Set `ZENOX_NATIVE_SDK` to the matching Cargo profile directory if it is outside the checkout. The optional source path must be a new file. Without the SDK, a normal native build uses the standalone guarded runtime and its slot evaluator.
+
+## 22 • Try a program before you create a file
+
+Run `zenox start` in the project directory. Enter each line below. A simple statement runs immediately. A blank line after a block, or `.run` on a line by itself, submits the block. The session remembers definitions and values without replaying previous output.
+
+```znx
+def shipping(total: int) -> str:
+    if total >= 50:
+        return "free"
+    else if total >= 20:
+        return "standard"
+    else:
+        return "small order"
+
+print(shipping(25))
+```
+
+The result is `standard`. Replace `else if` with `elif` for exactly the same behavior. Enter `.history` to review your code, then `.save shipping.znx` to write the program as UTF-8 without prompts, results or shell commands. Use `.clear` to reset the session and `.quit` or `.exit` to leave. Run the saved file with `zenox run shipping.znx`. For a single calculation, try `zenox run -e "print(std.math.sqrt(81))"`. The long option is `--eval`. Inline code follows the current project's vault rules.
+
+### Cleanup in a script and in a function
+
+```znx
+defer print("closed")
+def check():
+    defer print("finished check")
+    print("checking")
+check()
+defer print("saved")
+```
+
+```text
+checking
+finished check
+saved
+closed
+```
+
+A function drains its own cleanup stack on exit. Top-level `defer` waits for script exit. Each stack runs in reverse registration order, including during a handled Ctrl+C interruption. Cleanup retains the permissions under which it was registered.
+
+Save new scripts and notebooks as UTF-8. The loaders also accept a UTF-8 BOM and fall back to Windows-1252 for legacy files. In the desktop Zenox Shell, use the pinned Run button or Ctrl+Enter. The output pane shows results and diagnostics. The Solo Mode badge reads Unlimited when no project limit applies.
