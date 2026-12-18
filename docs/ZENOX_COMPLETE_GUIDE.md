@@ -1,6 +1,6 @@
 # Zenox | From first expression to a signed application
 
-Desktop Suite 0.3.0 · Zenox language v6 · Core 0.3.0 · VS Code extension 0.3.0
+Desktop Suite 0.4.0 · Zenox language v6 · Core 0.4.0 · VS Code extension 0.4.0
 
 Start by predicting the output of each example. Change one input, run it again, then explain the change with a test or a trace. The examples below show the exact program output inside the CLI dividers.
 
@@ -116,9 +116,11 @@ Change 6 to 7 inside square's call. The verification now prints its fallback. Th
 
 ## 02 • Desktop and offline workflows
 
+Find the six installed apps through Windows Start, the Linux applications menu or macOS Spotlight. Setup and upgrades leave your Desktop clear. Windows uninstall removes older shortcuts that point to this installation.
+
 | Action | How to use it |
 |---|---|
-| Zenox Shell | Launch the desktop shortcut or use zenox repl --gui. Evaluate code with Ctrl+Enter. Select an earlier entry to reuse it. |
+| Zenox Shell | Find Zenox Shell in application search or use zenox repl --gui. Evaluate code with Ctrl+Enter. Select an earlier entry to reuse it. |
 | Zenox Studio | Use zenox studio file.znx. F9 toggles a breakpoint on the current line. F5 launches or continues. F10 steps over a call. F11 steps in. |
 | Notebooks | Choose Zenox Notebooks or run zenox notebook examples/training.znxnb. Run all from the beginning, then edit a cell and run just that cell. Restart to drop the session. |
 | Zenox Docs | Open zenox docs or search the guide from a terminal with zenox docs std.tensor. |
@@ -604,7 +606,7 @@ Beginner • Replace the invoice list with a JSON order. Add a failing test for 
 
 ## 18 • Install, update and remove the desktop suite
 
-The suite version is 0.3.0. The language engine reports 0.3.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+The suite version is 0.4.0. The language engine reports 0.4.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
 
 **Windows x64** in PowerShell
 
@@ -630,9 +632,9 @@ Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/d
 | Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
 | macOS package | Install the next .pkg. The receipt is `dev.zenox.pkg.suite`. | Run `sudo /usr/local/bin/zenox-uninstall`. |
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.3.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.4.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.3.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.4.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## 19 • Connect a tool or notebook
 
@@ -645,7 +647,9 @@ tool total(a: int, b: int) -> int:
 
 For HTTP use `zenox mcp serve math.znx --transport http --port 8765`. The loopback endpoint is `http://127.0.0.1:8765/mcp`. Use a fresh bearer token for the session. For a native client configure matching host variables `ZENOX_MCP_URL` and `ZENOX_MCP_TOKEN`. The server prints a temporary token to stderr when none is configured. Keep it private. Cross-origin browser requests are refused.
 
-For stdio, declare a trusted binding in the client project's leakage.fing. Use absolute paths for the worker and tool file. A worker runs as a separate host process and must be trusted. Review its own vault too.
+For stdio, declare a trusted binding in the client project's leakage.fing. Use an absolute path for the worker. A local Zenox server can also take a tool file relative to the client project root. To test an explicitly unsigned development vault, run the client with --allow-unsigned-vault. It passes that option to a local Zenox stdio server only. HTTP and unrelated workers receive no additional flag. Signed policies and pinned owner keys still undergo verification.
+
+The static checker, LSP and VS Code provide diagnostics and signatures for znx.mcp.connect and the znx.tee methods status, attest, seal and unseal. Both the source and the vault must authorize the capability. A worker runs as a separate host process and must be trusted. Review its own vault too.
 
 ```toml
 [vault]
@@ -671,7 +675,7 @@ After an internal compiler panic, use `zenox bug` to inspect the local crash rep
 
 With the Python wheel or a developer checkout and Stage-2 beside the CLI, run `zenox fuzz --differential rust/fuzz`. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.
 
-## 21 • Exact amounts and everyday helpers in 0.3.0
+## 21 • Exact amounts and everyday helpers in 0.4.0
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -704,7 +708,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 0.3.0 (native-rust)`. Stage-2 reports `Zenox 0.3.0 (stage2)`. MCP advertises version 0.3.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 0.4.0 (native-rust)`. Stage-2 reports `Zenox 0.4.0 (stage2)`. MCP advertises version 0.4.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -751,6 +755,21 @@ A function drains its own cleanup stack on exit. Top-level `defer` waits for scr
 Save new scripts and notebooks as UTF-8. The loaders also accept a UTF-8 BOM and fall back to Windows-1252 for legacy files. In the desktop Zenox Shell, use the pinned Run button or Ctrl+Enter. The output pane shows results and diagnostics. The Solo Mode badge reads Unlimited when no project limit applies.
 
 ## 23 • Formatting, operators and interactive sessions
+
+For a list of measurements, `std.stats.std(values)` and `std.stats.stdev(values)` both return the population standard deviation. They divide the sum of squared deviations by the number of observations. A single observation has zero deviation. An empty list is an error.
+
+```znx
+readings = [2, 4, 4, 4, 5, 5, 7, 9]
+print(std.stats.std(readings))
+print(std.stats.std(values=readings) == std.stats.stdev(readings))
+```
+
+```text
+2.0
+True
+```
+
+When timing a loop, put `start = std.time.now_ms()` directly before it and `print(std.time.elapsed_ms(start))` after it. Keep printing outside the loop. Native Zenox resolves supported pure calls once per loop and tracks the same token and RAM limits as ordinary execution. Debugging and tracing use the regular interpreter.
 
 Use `zenox run -e "print(6 * 7)"` or `zenox run --eval "print(6 * 7)"` for a one-line program. For a longer session, launch `zenox start`, enter a block with four spaces per level and submit a blank line or `.run`. Save the successful statements and definitions with `.save demo.znx`. Run `.budget` to see your limits. Solo sessions and notebook kernels default to `Tokens: Unlimited | RAM: Unlimited`. A project vault or explicit Solo settings take precedence.
 
