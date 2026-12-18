@@ -750,6 +750,38 @@ A function drains its own cleanup stack on exit. Top-level `defer` waits for scr
 
 Save new scripts and notebooks as UTF-8. The loaders also accept a UTF-8 BOM and fall back to Windows-1252 for legacy files. In the desktop Zenox Shell, use the pinned Run button or Ctrl+Enter. The output pane shows results and diagnostics. The Solo Mode badge reads Unlimited when no project limit applies.
 
+## 23 • Formatting, operators and interactive sessions
+
+Use `zenox run -e "print(6 * 7)"` or `zenox run --eval "print(6 * 7)"` for a one-line program. For a longer session, launch `zenox start`, enter a block with four spaces per level and submit a blank line or `.run`. Save the successful statements and definitions with `.save demo.znx`. Run `.budget` to see your limits. Solo sessions and notebook kernels default to `Tokens: Unlimited | RAM: Unlimited`. A project vault or explicit Solo settings take precedence.
+
+Both `f"number:{name}"` and `f'sum={a + b}'` evaluate Zenox expressions. Use `{{` and `}}` for literal braces and `{value:.2f}` for two decimal places. Schema operators accept a matching record or a numeric right operand. Use `__div__` or its alias `__truediv__` for division. An empty HTN expansion such as `"pack": []` records a leaf action. Only a declared tool can execute it.
+
+```znx
+schema Money:
+    amount: str
+    def __mul__(self, units):
+        price = std.decimal.new(self.amount)
+        total = std.decimal.mul(price, units)
+        return Money(std.decimal.to_str(total))
+    def __truediv__(self, people):
+        share = std.decimal.div(self.amount, people)
+        return Money(std.decimal.to_str(share))
+bill = Money("25.00") * 4
+share = bill / 2
+print(f"Each pays {std.decimal.new(share.amount):.2f}")
+plan = std.plan.htn("deliver", {"deliver": ["pack", "ship"], "pack": [], "ship": []}, {})
+print(f'Next: {plan.actions[0]}')
+```
+
+```text
+Each pays 50.00
+Next: pack
+```
+
+In a schema operator, bind local values and return one result. Keep the method deterministic. Use pure decimal or math operations and keep file, network and random operations outside. The right operand reaches the method unchanged. Choose a numeric field for floating-point arithmetic and decimal values for exact amounts. Division and multiplication can be chained.
+
+Interpolation runs with the same permissions as the surrounding code. The supported formatting options include alignment, zero padding, integer bases and fixed decimal precision. Width is bounded at 4096 characters and precision at 100 decimal places. Try `f"{42:04d}"` for `0042`. Enter a block manually or paste it into the terminal. Use `.history` to check what you recorded, then replay the saved file with `zenox run demo.znx`.
+
 
 
 
