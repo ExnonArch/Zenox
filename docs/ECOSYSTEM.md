@@ -382,3 +382,18 @@ Use `trial = znx.synth.verify_candidate("x*x", [[3,9],[4,16]])` and inspect `tri
 The native software provider requires both `[vault].allow_tee = true` and `@require(tee=True)`. Check `znx.tee.status().hardware_backed` before relying on hardware isolation. This version always returns `False`. `znx.tee.attest(nonce)` signs a software quote with ML-DSA-65. Pin the provider's public key independently, verify the original decoded payload, check the executable and vault fingerprints, then consume the nonce once. `znx.tee.seal(value)` and `znx.tee.unseal(blob)` use AES-256-GCM and an account secret distinct from the vault owner's signing key. A new policy or key can make old data inaccessible.
 
 Use `zenox run app.znx --provenance provenance.json` to export redacted event metadata, then `zenox audit-report --standard ai-safety --out review.html`. The `soc2` and `iso27001` profiles and JSON reports are also available. Reports describe local evidence and gaps. Independent reviewers must establish provenance authenticity, policy appropriateness and compliance. The source project includes detailed verification instructions in `docs/CERTIFICATION.md` and a reproducible comparison in `benchmarks/`.
+
+## Handling runtime limits
+
+Ordinary calls default to 1,000 frames. A `with budget(call_depth=64):` block limits nested calls to 64 frames. The accepted range is 1 through 1,024. Direct tail recursion reuses its frame, so give long-running loops a time or token budget too.
+
+Use `try` and `catch err:` to inspect `err.type` and `err.message`. For example, after `q = channel(1)`, calling `q.recv()` in a single-threaded script raises `ChannelDeadlockError` because no sender can wake the receiver. A stalled worker with a time budget reports `BudgetExceededError`. Send before receiving in a single-threaded program. In a worker group, provide a matching peer and a deadline.
+
+| Error | Recovery |
+| --- | --- |
+| `RecursionLimitError` | Check the base case or use an iterative algorithm. |
+| `CyclicReferenceError` | Store a separate value or identifier instead of inserting an ancestor into its child. |
+| `NumericDomainError` | Check divisors, logarithm inputs and the scale of training values. |
+| `RegexComplexityError` | Simplify nested repetitions, reduce chunk overlap or process smaller inputs. |
+
+Press Ctrl+C during a terminal loop to request cancellation. Keep deferred cleanup short. Deferred statements run in reverse order, and open SQLite transaction scopes roll back. The Playground uses cooperative cancellation in browsers with WebAssembly promise integration.
