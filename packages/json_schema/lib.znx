@@ -1,0 +1,16 @@
+# Small shape checks for already decoded JSON objects.
+def required(obj, names):
+    if type(obj) != "dict":
+        return False
+    for field in names:
+        if not (field in obj):
+            return False
+    return True
+
+def validate(obj, types):
+    if not required(obj, keys(types)):
+        return False
+    for field in keys(types):
+        if type(obj[field]) != types[field]:
+            return False
+    return True

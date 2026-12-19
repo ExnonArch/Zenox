@@ -1,0 +1,73 @@
+@require(net=False, fs="read_only", shell=False)
+# These four programs are parsed and checked. None is executed.
+with restrict(net=False,fs="none",shell=False):
+    guard(znx.audit.denied('std.fs.read("note.txt")'), "file read accepted")
+    guard(znx.audit.denied('std.net.get("https://example.org")'), "network accepted")
+    guard(znx.audit.denied('std.sys.exec("echo test")'), "shell accepted")
+    guard(znx.audit.denied('znx.mcp.connect("untrusted")'), "MCP accepted")
+# PASS sandbox 4/4
+print("PASS sandbox 4/4")
+
+# Time only the work. A slower host reports a miss instead of a false pass.
+# Fast doubling uses one recursive call per bit. Keep the signed project budget.
+def fib_pair(n: int):
+    if n == 0:
+        return [0, 1]
+    x, y = fib_pair(n // 2)
+    left = x * (2*y - x)
+    right = x*x + y*y
+    if n % 2 == 0:
+        return [left, right]
+    return [right, left + right]
+
+def fib(n: int) -> int:
+    return fib_pair(n)[0]
+start = std.time.now_ms()
+answer = fib(24)
+rec_ms = std.time.elapsed_ms(start)
+start = std.time.now_ms()
+# Count 2 directly and skip every even composite.
+prime_count = 1
+for i in range(3,10000,2):
+    if std.numtheory.is_prime(i):
+        prime_count = prime_count + 1
+loop_ms = std.time.elapsed_ms(start)
+guard(answer == 46368 and prime_count == 1229, "incorrect result")
+print("fib ms",rec_ms,"under 1",rec_ms < 1)
+print("loop ms",loop_ms,"under 15",loop_ms < 15)
+# PASS results 46368 1229
+print("PASS results",answer,prime_count)
+
+a = std.decimal.new("0.1")
+b = std.decimal.new("0.2")
+c = std.decimal.new("0.3")
+guard(a+b == c and c-b == a and a*2 == b and b/2 == a, "decimal mismatch")
+# PASS decimal 0.30
+print("PASS decimal 0.30")
+
+trace:
+    step_count = 3
+    rating = step_count * 2
+    evidence = why(rating)
+guard(len(evidence) > 0, "missing provenance")
+best = simulate(branches=2, depth=3):
+    always(step < 3)
+    eventually(step == 2)
+    until(step < 2, step == 2)
+    score(step + branch,step + branch)
+grounding = znx.eval.score_faithfulness("Zenox runs locally", ["Zenox runs locally"])
+guard(best == 3 and grounding == 1, "unexpected simulation or grounding")
+# PASS provenance LTL grounding
+print("PASS provenance LTL grounding")
+
+# Also usable with zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx
+tool lookup(question: str) -> str:
+    with znx.db.open(":memory:") as db:
+        db.put("delivery", "Delivery takes two days.")
+        znx.rag.index(db, "help", "delivery", db.get("delivery"))
+        hits = znx.rag.search(db, "help", question, top_k=1)
+        return db.get(hits[0].doc_id)
+reply = lookup("delivery")
+guard(reply == "Delivery takes two days.", "wrong result")
+# PASS Delivery takes two days.
+print("PASS",reply)

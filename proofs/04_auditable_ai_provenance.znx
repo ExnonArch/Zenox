@@ -1,0 +1,15 @@
+@require(net=False, fs="read_only", shell=False)
+trace:
+    step_count = 3
+    rating = step_count * 2
+    evidence = why(rating)
+guard(len(evidence) > 0, "missing provenance")
+best = simulate(branches=2, depth=3):
+    always(step < 3)
+    eventually(step == 2)
+    until(step < 2, step == 2)
+    score(step + branch,step + branch)
+grounding = znx.eval.score_faithfulness("Zenox runs locally", ["Zenox runs locally"])
+guard(best == 3 and grounding == 1, "unexpected simulation or grounding")
+# PASS provenance LTL grounding
+print("PASS provenance LTL grounding")

@@ -1,0 +1,26 @@
+# Parse one CSV record. Double a quote to escape it inside quoted text.
+def row(line: str):
+    result = []
+    value = ""
+    quoted = False
+    i = 0
+    while i < len(line):
+        c = line[i]
+        if c == '"':
+            if quoted and i+1 < len(line) and line[i+1] == '"':
+                value = value + c
+                i = i + 1
+            else:
+                quoted = not quoted
+        elif c == "," and not quoted:
+            append(result, value)
+            value = ""
+        else:
+            value = value + c
+        i = i + 1
+    guard(not quoted, "Unclosed CSV field")
+    append(result, value)
+    return result
+
+def header(line: str):
+    return [trim(s) for s in row(line)]
