@@ -207,7 +207,7 @@ Top-level `defer` runs at script exit. Function-scoped `defer` runs on function 
 
 ## Zenox 0.6.2
 
-Run `zenox --version` for the clean Zenox 0.6.2 banner. With no active project vault, the terminal and desktop shell start with unlimited tokens and RAM. Parent vaults, explicit budgets and operating system limits still apply. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
+Run `zenox --version` for the clean Zenox 0.6.2 banner. The terminal (`zenox start`), Zenox Shell and notebook kernel show `Tokens: Unlimited | RAM: Unlimited` by default, including in local workspaces with only file or network rules. Each explicit budget still applies independently. Signed vault ceilings, project permissions and operating system limits remain in force. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
 
 Open [verified examples and the module index](docs/ZENOX_COMPLETE_GUIDE.md) at sections 24–26. Follow the ID alias through a schema, compare named and quoted goals, then try flat and alternative std.plan.htn delivery plans. The examples cover std.fixed.new with both scales, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. [Certification checks](docs/CERTIFICATION.md) distinguish a local Debian guest from the separate Mac runner.
 
