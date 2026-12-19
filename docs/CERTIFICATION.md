@@ -106,15 +106,15 @@ Run `python benchmarks/compare.py --zenox dist/native/zenox.exe --runs 5 --itera
 
 Zenox project metadata continues to declare [Apache-2.0](../LICENSE-APACHE). [LICENSE-MIT](../LICENSE-MIT) contains the MIT text for components offered under those terms. Check the applicable component's license and preserve its notices. The presence of both reference texts alone does not relicense third-party code. See the [Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0) and [OSI MIT text](https://opensource.org/license/mit). Neither license certifies security, operational controls or fitness for a regulated workload.
 
-## 7. Verify the 1.1.1 packages
+## 7. Verify the 1.1.2 packages
 
-Record the package checksum, guest or host OS, architecture, command, output and exit status together. Look for the exact banner Zenox 1.1.1. Check a hello program, the signed project vault, the compiler fixed point and the six launchers separately. Reinstall over the same prefix, count registrations and uninstall with a disposable home containing sentinel user files.
+Record the package checksum, guest or host OS, architecture, command, output and exit status together. Look for the exact banner Zenox 1.1.2. Check a hello program, the signed project vault, the compiler fixed point and the six launchers separately. Reinstall over the same prefix, count registrations and uninstall with a disposable home containing sentinel user files.
 
 The Windows release host has no running WSL distribution or Docker engine. Its local Linux test uses a Debian x86-64 guest with a real Linux kernel under QEMU software emulation. This exercises the Debian package and the tar installer, including the GUI smoke tests under Xvfb. Timing measurements under emulation do not predict native performance.
 
 The macOS job uses a separate Apple Silicon Mac. Record whether an Intel slice ran through translation or was only inspected. A universal binary header alone says nothing about runtime behavior. A successful local installation does not establish Apple notarization or external certification.
 
-## 24 • Verified field exercises for Zenox 1.1.1
+## 24 • Verified field exercises for Zenox 1.1.2
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -390,7 +390,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.1`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.2`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -524,7 +524,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 1.1.1`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.1.2`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -762,7 +762,7 @@ print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes
 True b 200
 ```
 
-## 29 • Zenox 1.1.1 at work
+## 29 • Zenox 1.1.2 at work
 
 Start in an empty directory. Save one example at a time as `main.znx` and run `zenox check main.znx` followed by `zenox run main.znx`. Each output below shows the program text inside the terminal dividers. Applications that handle real approvals need a signed project. Use the installed command line for those exercises.
 
@@ -1073,3 +1073,114 @@ print(int(std.signal.fir_filter([2,3],[1,1])[1]), len(std.signal.stft([0,1,0,-1,
 3 1
 5 2
 ```
+
+## 32 • Migration fields, optional values and SQLite in Zenox 1.1.2
+
+When you add a column or change a record shape, each right-hand side in `migrate` reads from the original record. Use a short field name or `self.field`. Earlier programs using `old.field` still work. The left side names the destination. Define each destination field exactly once. These names stay local to the migration.
+
+```znx
+schema Original: id: int, weight_kg: int
+schema Copy: id: int, weight_kg: int
+migrate Original -> Copy:
+    id = id
+    weight_kg = self.weight_kg
+schema Latest: id: int, weight_kg: int
+migrate Copy -> Latest:
+    id = self.id
+    weight_kg = weight_kg
+first = Original(7, 12)
+second = std.schema.migrate(first, Copy)
+last = std.schema.migrate(second, Latest)
+print(last.id, last.weight_kg)
+```
+
+```output
+7 12
+```
+
+A question mark after a type accepts either a value of that type or `None`. Use `??` to supply a fallback. Passing a number to `check_user` still fails. A question mark after a call, as in `fetch()?`, propagates an error instead.
+
+```znx
+def check_user(name: str?) -> str:
+    return name ?? "guest"
+x: int? = None
+print(check_user(None), check_user("Lee"), x == None)
+```
+
+```output
+guest Lee True
+```
+
+The same spelling works on a record field and a function result. Both construction and subsequent assignments check the field.
+
+```znx
+schema Contact: name: str?
+def nickname(c: Contact) -> str?:
+    return c.name
+c = Contact(None)
+print(nickname(c) ?? "guest")
+c.name = "Sam"
+print(nickname(c))
+```
+
+```output
+guest
+Sam
+```
+
+Assign the result of a `match` to a variable. Zenox evaluates the subject once and computes the value of the first matching arm whose guard succeeds. Include an unguarded arm for every variant of a known enum or finish with `case _`. For an uncovered dynamic input, the expression raises `MatchError`. Existing statement blocks still run statements.
+
+```znx
+enum BatchState: Done(n: int), Idle
+st = BatchState.Done(8)
+status_msg = match (st):
+    case BatchState.Done(n) if n > 5: f"done:{n}"
+    case BatchState.Done(n): "small"
+    case BatchState.Idle: "waiting"
+print(status_msg)
+```
+
+```output
+done:8
+```
+
+A short case can stay on one line. You can also indent one value under a case or return a match from a function.
+
+```znx
+x = match 3: case _: "ok"
+def label(n):
+    return match n:
+        case 3:
+            "three"
+        case _: "other"
+print(x, label(3), label(7))
+```
+
+```output
+ok three other
+```
+
+Use `db.exec` and `db.execute` interchangeably. The module forms take the open handle first. Keep values in the parameter list and use `query` for rows. These aliases observe the same vault and transaction checks. This example uses a fresh in-memory database.
+
+```znx
+db = znx.db.open(":memory:")
+db.exec("CREATE TABLE jobs(n INTEGER)")
+db.execute("INSERT INTO jobs VALUES (?)", [1])
+znx.db.exec(db, "INSERT INTO jobs VALUES (?)", [2])
+znx.db.execute(db, "INSERT INTO jobs VALUES (3)")
+print(db.query("SELECT sum(n) AS total FROM jobs")[0]["total"])
+```
+
+```output
+6
+```
+
+### Check a session budget
+
+Start `zenox start` in an empty folder, enter `a=9`, then enter `.budget`. The resource line reads
+
+```output
+Tokens: Unlimited | RAM: Unlimited
+```
+
+Zenox Shell displays `DESKTOP / 1.1.2` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
