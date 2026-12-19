@@ -398,7 +398,7 @@ Use `try` and `catch err:` to inspect `err.type` and `err.message`. For example,
 
 Press Ctrl+C during a terminal loop to request cancellation. Keep deferred cleanup short. Deferred statements run in reverse order, and open SQLite transaction scopes roll back. The Playground uses cooperative cancellation in browsers with WebAssembly promise integration.
 
-## 24 • Verified field exercises for Zenox 0.7.0
+## 24 • Verified field exercises for Zenox 1.1.1
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -674,7 +674,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 0.7.0`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.1`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -808,7 +808,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 0.7.0`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.1.1`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -1044,4 +1044,316 @@ print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes
 
 ```output
 True b 200
+```
+
+## 29 • Zenox 1.1.1 at work
+
+Start in an empty directory. Save one example at a time as `main.znx` and run `zenox check main.znx` followed by `zenox run main.znx`. Each output below shows the program text inside the terminal dividers. Applications that handle real approvals need a signed project. Use the installed command line for those exercises.
+
+### Protect a customer record
+
+Mark a field `sensitive` or `@sensitive` to hide its value when a record or a container of records reaches `print`, `str`, f-string formatting or `std.json.stringify`. Zenox conservatively masks the same field name in other objects during the session. The field remains readable by program logic. A developer who prints an extracted scalar can still disclose it. Use the information-flow qualifiers in section 28 when values must stay out of a sink.
+
+```znx
+schema Customer: name: str, sensitive card_token: str
+customer = Customer("Jo", "unused-demo-value")
+print(std.json.stringify(customer))
+print(customer.name, customer.card_token == "unused-demo-value")
+```
+
+```output
+{"card_token":"[REDACTED]","name":"Jo"}
+Jo True
+```
+
+### Enforce the order of operations
+
+Start with one named initial state. Every transition lists its source and destination. An unlisted jump raises `InvalidTransitionError`. The checker can reject a literal jump in a straight-line sequence. Dynamic targets still pass through the same test when the program runs.
+
+```znx
+machine OrderFlow:
+    states: [Pending, Paid, Shipped]
+    initial: Pending
+    transition Pending -> Paid:
+    transition Paid -> Shipped:
+order = OrderFlow()
+order.transition("Paid")
+print(order.state)
+```
+
+```output
+Paid
+```
+
+### Make decisions traceable
+
+A policy evaluates its rules in order, returns the first match and denies by default. Within a `trace:` block, `why(decision)` includes the policy name, result and source line, such as `ExportCompliance.review@3`. Rules can depend on fields of `ctx`.
+
+```znx
+policy ExportCompliance:
+    deny when ctx.blocked:
+    review when ctx.amount > 10:
+    allow when True:
+decision=ExportCompliance({"blocked":False,"amount":11})
+print(decision)
+```
+
+```output
+review
+```
+
+### Bound scheduled work and failure recovery
+
+`on event` handlers run in declaration order when the program emits a payload. A schedule uses a finite count and millisecond deadlines. This is cooperative scheduling. A handler completes before its next invocation, and the enclosing budget still applies.
+
+```znx
+on event("topic"):
+    print(payload)
+schedule every(1, count=2):
+    emit("topic", 42)
+```
+
+```output
+42
+42
+```
+
+A `supervisor` restarts failed calls in order with bounded backoff. Separate calls directly inside the native block are independent workers. A block that also contains assignments forms one retry unit. The example deliberately fails on the first attempt. Inspect `worker_crash` events through the recorder. Permission denials, cancellation and exhausted budgets are terminal. Use transaction IDs when a worker performs external effects.
+
+```znx
+attempts=0
+supervisor(strategy="one_for_one", max_restarts=2, backoff_ms=1):
+    attempts=attempts+1
+    guard(attempts>1,"retry")
+print(attempts)
+```
+
+```output
+2
+```
+
+### Scope scratch storage
+
+An `arena:` bounds the lifetime of temporary bindings. The native evaluator stores temporary collection slots together in a byte buffer with offsets and drops the buffer as one region. Encoding, reading and scope restoration still have costs. Keep a result outside the block by changing the program design, since references to its local values cannot escape.
+
+```znx
+arena:
+    xs=[1,2,3]
+    print(sum(xs))
+```
+
+```output
+6
+```
+
+### Stream one record at a time
+
+The next exercise writes a local file named `rows.jsonl`. Use an empty scratch directory with read and write access. The invalid third record is deliberately left unread. `std.stream.lines` returns strings, `std.stream.csv` yields records keyed by the header and `std.stream.jsonl` parses one JSON value per line. Place `take` before `collect` for large inputs. Use `fold` to keep a running result. Parsing and the returned values consume memory even though the reader reuses its input buffer.
+
+```text
+@require(fs="read_write")
+std.fs.write("rows.jsonl", "{\"v\":1}\n{\"v\":3}\ninvalid")
+print(std.stream.jsonl("rows.jsonl").filter(fn(r) => r.v > 1).map(fn(r) => r.v).take(1).fold(0, fn(a,b) => a+b))
+```
+
+```output
+3
+```
+
+### Simulate equipment safely
+
+Place `allow_edge = ["sim://line"]` under `[vault]` in a disposable project. Sign it with `zenox vault keygen` and `zenox vault sign`. The simulator responds locally with consecutive register values starting at the requested address. It performs no physical action.
+
+```text
+@require(edge=["sim://line"])
+print(znx.edge.mqtt_publish("sim://line", "speed", 8), len(znx.edge.modbus_read("sim://line", 0, 3)))
+```
+
+```output
+True 3
+```
+
+The installed runtime additionally supports explicit numeric-IP `mqtt://` and `modbus://` endpoints with ports. A live endpoint needs a signed vault plus both network and edge permissions in the program and vault. MQTT uses a QoS 1 publish and checks the acknowledgement. Modbus reads 1–125 holding registers. These transports are plaintext. Use the simulator for learning and keep real deployments on an isolated, trusted link. The Playground only accepts allowed simulators.
+
+### Review a signed agreement
+
+`zenox explain trade.znx` checks the source and summarizes permissions, external calls, declared protections, clauses, states and approvals without executing settlement. This example uses integer cents. The settlement runs only after both signers have approved the program and the same ordered arguments.
+
+```text
+book = znx.ledger.open(":memory:")
+@quorum(required=2, signers=["ops", "finance"])
+contract Release:
+    clause "Release on clearance"
+    require ctx.ready
+    book.post("T1", [{"account":"bank","debit":ctx.amount}, {"account":"sales","credit":ctx.amount}])
+    return book.balance("bank")
+print(Release({"ready":True,"amount":25}))
+```
+
+Each signer generates a distinct ML-DSA-65 key pair in their own directory. The project owner sets `quorum_keys` to an array of `name=pqc_pk:BASE64` strings in the signed vault. Encode the public key file bytes as standard Base64. Keep private keys outside the project and distribute only detached approval files. Each reviewer inspects the exact source before signing. For example, in a POSIX shell the operations reviewer runs
+
+```sh
+zenox explain trade.znx
+zenox approve trade.znx --function Release --args '[{"ready":true,"amount":25}]' --signer ops --key /secure/ops/vault_owner.sk
+```
+
+Finance uses its own name and key. Combine the resulting files under `.zenox/approvals/` and run the program. Missing or invalid signatures produce `SecurityViolation`. Reusing approvals for an unchanged request is possible. Include a unique operation ID and enforce uniqueness in the ledger for one-time operations. Terms require human review. Zenox checks the programmed conditions and signatures only.
+
+```output
+25
+```
+
+### Wait for a person
+
+Inside a workflow or agent, `await approval` looks for an authenticated decision. The example runs with no trusted signers or test variable, so it returns false. The installed runtime polls for the detached approval within its deadline. Use `zenox approve main.znx --function @approval --args '["Proceed?"]' --signer owner --key /secure/owner/vault_owner.sk` for a configured owner. The optional CI switch accepts exactly `ZENOX_AUTO_APPROVE=1` when the environment policy permits reading it. Omit the switch in production. The browser cannot grant an authenticated approval.
+
+```text
+workflow confirm():
+    approved = await approval("Proceed?", approver="owner", auto_test_env="ZENOX_AUTO_APPROVE")
+    return approved
+print(confirm())
+```
+
+```output
+False
+```
+
+## 30 • Replication, proofs and encrypted records
+
+### Merge disconnected work
+
+Give each independent writer a unique ID. A G-counter only increases. A PN-counter adds `decrement`. A last-writer-wins map uses `put`, `get` and `delete` with logical time and writer ID as the tie-breaker. An observed-remove set uses `add`, `remove` and `contains`. Unseen concurrent additions survive a removal. Repeating a merge leaves the value unchanged.
+
+```znx
+a=std.crdt.g_counter("A")
+b=std.crdt.g_counter("B")
+a.increment(2)
+b.increment(3)
+a.merge(b)
+a.merge(b)
+print(a.value())
+```
+
+```output
+5
+```
+
+Use `std.crdt.pn_counter`, `std.crdt.lww_map` or `std.crdt.or_set` for the other three types. Save `replica.to_json()` or `replica.to_bytes()` and restore with `std.crdt.restore(saved, "new-writer")`. Distribute state only through authenticated channels. Remove tombstones only when all replicas have observed them.
+
+### Verify before execution
+
+`prove` checks linear arithmetic with integer coefficients over rational variables, using exact elimination. The assumptions and the negated assertion must have no shared solution. The checker rejects nonlinear terms and formulas beyond its work limits. Change the conclusion to `balance - amount > 0` to see a concrete counterexample where the two amounts are equal.
+
+```znx
+prove(amount > 0 and balance >= amount):
+    assert balance - amount >= 0
+print("verified")
+```
+
+```output
+verified
+```
+
+### Demonstrate a private claim
+
+Range proofs check two linked nonnegative differences with 64-bit Bulletproofs and fresh randomness. Both endpoints are inclusive. The salt provides context for the random blinding and does not authenticate the prover. A successful check alone does not associate the hidden value with an external record.
+
+Membership uses a public list of commitments, its SHA3-256 root and a proof of knowledge of one opening. Pin the list independently. Low-entropy names in this toy example are guessable. Use random high-entropy credentials for a real evaluation. Creating a list does not authorize it. These protocols and the envelope below have no independent Zenox security certification.
+
+```text
+p=znx.zk.prove_range(23,18,65,"employee")
+print(znx.zk.verify_range(p,18,65), znx.zk.verify_range(p,19,65))
+root=znx.zk.commitments(["amy","pat","joy"])
+m=znx.zk.prove_membership("pat",root)
+print(znx.zk.verify_membership(m,root))
+```
+
+```output
+True False
+True
+```
+
+### Seal a record
+
+The local envelope combines ML-KEM-768 and X25519 with HKDF-SHA256 and ChaCha20-Poly1305. Authenticate the recipient public key separately. An incorrect recipient or altered envelope fails to open. Keep the secret key out of logs and backups unless they are separately protected. Avoid print statements for any secret scalar.
+
+```text
+pair=znx.pq.keygen()
+envelope=znx.pq.seal("hello",pair.pk)
+print(znx.pq.open(envelope,pair.sk))
+```
+
+```output
+hello
+```
+
+### Balance an append-only journal
+
+The journal accepts positive integer debits and credits in one minor unit per book. Postings must balance and transaction IDs must be unique. An account balance is debits minus credits. The installed runtime can reopen a project-relative `.ledger` or `.db` file with filesystem permission. The browser supports memory journals. A hash chain detects inconsistent entries. Detecting full database replacement or rollback requires independently anchoring the tip.
+
+```znx
+l=znx.ledger.open(":memory:")
+l.post("TX",[{"account":"bank","debit":25},{"account":"sales","credit":25}])
+print(l.balance("bank"),l.balance("sales"),l.verify_chain())
+```
+
+```output
+25 -25 True
+```
+
+## 31 • Measurements and local signal analysis
+
+### Control a bounded actuator model
+
+`pid_step` updates the controller history. Supply the elapsed time in seconds and choose limits suitable for the model. `kalman_1d` returns estimate, error and gain. `low_pass` uses a weight between zero and one. The sample truncates three results for display. This software does not promise hard real-time deadlines or device safety certification.
+
+```znx
+pid=std.control.pid_new(2,0,0,-4,4)
+print(int(std.control.pid_step(pid,10,2,1)),int(std.control.low_pass(4,10,0.5)),int(std.control.kalman_1d(0,1,10,1,0).estimate))
+```
+
+```output
+4 7 5
+```
+
+### Check distances and geofences
+
+Latitude and longitude are degrees. Vertices are latitude-longitude pairs. The spherical distance is in kilometres. A bounding box can cross the international date line, in which case west exceeds east. Geohash precision ranges from 1 to 12 characters.
+
+```znx
+print(int(std.geo.haversine_km(0,0,0,1)), std.geo.point_in_polygon(1,1,[[0,0],[0,3],[3,0]]))
+print(std.geo.geohash_encode(42.6,-5.6,5),std.geo.bounding_box(0,0,1).north>0)
+```
+
+```output
+111 True
+ezs42 True
+```
+
+### Look for unusual measurements
+
+EWMA smooths a series. Z-score detection reports zero-based indices using the population deviation. Holt forecasting projects a level and trend. Rolling windows yield mean, variance and standard deviation for each complete window.
+
+```znx
+print(int(std.timeseries.ewma([0,10],0.5)[1]),std.timeseries.zscore_anomalies([0,0,0,9],1.5)[0])
+print(int(std.timeseries.holt_forecast([1,2,3],0.5,0.5,1)[0]),int(std.timeseries.rolling_stats([1,2,3],2)[0].mean))
+```
+
+```output
+5 3
+4 1
+```
+
+### Inspect a waveform
+
+RMS measures signal energy in amplitude units. Peak detection checks local maxima against a minimum height. FIR output uses causal coefficients. STFT returns one-sided arrays of real and imaginary pairs for each complete periodic Hann window. The final output counts frames.
+
+```znx
+print(int(std.signal.rms([3,-3])), std.signal.peak_detect([0,4,1],3)[0])
+print(int(std.signal.fir_filter([2,3],[1,1])[1]), len(std.signal.stft([0,1,0,-1,0,1],4,2)))
+```
+
+```output
+3 1
+5 2
 ```
