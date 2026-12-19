@@ -1,4 +1,4 @@
-# Zenox 0.5.0
+# Zenox 0.6.2
 
 ## Quick install
 
@@ -19,7 +19,7 @@ irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1
 ```
 </details>
 
-[zenox-setup-windows-x64.exe](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-setup-windows-x64.exe) · [zenox-windows-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-windows-x64-portable.zip)
+[zenox-setup-windows-x64.exe](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-setup-windows-x64.exe) · [zenox-windows-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-windows-x64-portable.zip)
 
 ### Linux x64
 
@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_ze
 ```
 </details>
 
-[zenox_0.5.0_amd64.deb](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox_0.5.0_amd64.deb) · [zenox-linux-x64.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-linux-x64.tar.gz) · [zenox-linux-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-linux-x64-portable.zip)
+[zenox_0.6.2_amd64.deb](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox_0.6.2_amd64.deb) · [zenox-linux-x64.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64.tar.gz) · [zenox-linux-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64-portable.zip)
 
 ### macOS Universal
 
@@ -49,9 +49,9 @@ curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_ze
 ```
 </details>
 
-[zenox-0.5.0-macos-universal.pkg](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-0.5.0-macos-universal.pkg) · [zenox-macos-universal.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-macos-universal.tar.gz) · [zenox-macos-universal-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-macos-universal-portable.zip)
+[zenox-0.6.2-macos-universal.pkg](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-0.6.2-macos-universal.pkg) · [zenox-macos-universal.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal.tar.gz) · [zenox-macos-universal-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal-portable.zip)
 
-[zenox-complete-bundle.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/zenox-complete-bundle.zip) · [vscode-zenox-0.5.0.vsix](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/vscode-zenox-0.5.0.vsix) · [SHA3-256.txt](https://github.com/ExnonArch/Zenox/releases/download/v0.5.0/SHA3-256.txt)
+[zenox-complete-bundle.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-complete-bundle.zip) · [vscode-zenox-0.6.2.vsix](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/vscode-zenox-0.6.2.vsix) · [SHA3-256.txt](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.txt)
 
 The macOS application uses ad-hoc signing. The package is not Apple-notarized. Check the release digest and follow your organization's software policy. The ZIPs include an offline handbook and Playground. Use the extension bundled with your operating system.
 
@@ -95,7 +95,7 @@ Zenox software is licensed under [Apache 2.0](LICENSE-APACHE). The sample progra
 
 ## Install, update and remove the desktop suite
 
-The suite version is 0.5.0. The language engine reports 0.5.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+The suite version is 0.6.2. The language engine reports 0.6.2. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
 
 **Windows x64** in PowerShell
 
@@ -121,9 +121,9 @@ Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/d
 | Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
 | macOS package | Install the next .pkg. The receipt is `dev.zenox.pkg.suite`. | Run `sudo /usr/local/bin/zenox-uninstall`. |
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.5.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.6.2` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.5.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.6.2 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## Connect a tool or notebook
 
@@ -160,7 +160,7 @@ Run `zenox report app.znx "Unexpected type error" --out issue.json` to inspect c
 
 After an internal compiler panic, use `zenox bug` to inspect the local crash report and `zenox bug --open` to open a draft. Report vulnerabilities privately. Error counting is off by default. Use `zenox telemetry on`, `zenox telemetry status` and `zenox telemetry off`. Counts stay in `~/.zenox/data/error-counts.json`.
 
-## Numeric and CLI updates in 0.5.0
+## Numeric and CLI updates in 0.6.2
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -193,7 +193,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 0.5.0 (native-rust)`. Stage-2 reports `Zenox 0.5.0 (stage2)`. MCP advertises version 0.5.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 0.6.2`. Stage-2 reports `Zenox 0.6.2`. MCP advertises version 0.6.2. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -217,7 +217,13 @@ The result is `standard`. Replace `else if` with `elif` for exactly the same beh
 
 Top-level `defer` runs at script exit. Function-scoped `defer` runs on function exit. Each scope runs cleanups last-in, first-out, including on a cooperative Ctrl+C interrupt. Scripts and notebooks accept UTF-8, UTF-8 BOM and Windows-1252.
 
-## Local tools in 0.5.0
+## Zenox 0.6.2
+
+Run `zenox --version` for the clean Zenox 0.6.2 banner. With no active project vault, the terminal and desktop shell start with unlimited tokens and RAM. Parent vaults, explicit budgets and operating system limits still apply. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
+
+Open [verified examples and the module index](docs/ZENOX_COMPLETE_GUIDE.md) at sections 24–26. Follow the ID alias through a schema, compare named and quoted goals, then try flat and alternative std.plan.htn delivery plans. The examples cover std.fixed.new with both scales, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. [Certification checks](docs/CERTIFICATION.md) distinguish a local Debian guest from the separate Mac runner.
+
+## Local tools in 0.6.2
 
 **Check the installation.** Run `zenox doctor` from the project you want to inspect. It checks PATH, all six launchers, the Stage-2 host and its SHA3-256 payload, the handbook, the offline Playground, the active vault and its dependencies, the default HTTPS browser, editor associations and the GitHub release channel. It never starts the inspected compiler or opens a URL in a browser.
 

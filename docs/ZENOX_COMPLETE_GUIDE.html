@@ -7,8 +7,8 @@ main{margin-left:292px;padding:5vw;max-width:1370px}header{border-left:7px solid
 code{color:#693a98;background:#ebe9fa;font:14px monospace;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}pre{overflow:auto;font:15px/1.7 Consolas,monospace;background:#132137;color:white;padding:20px 26px;border-radius:12px;margin-bottom:8px}pre b{display:block;font:12px system-ui;letter-spacing:2px;color:#acd0fd;margin-bottom:12px}.kw{color:#d4a5ff}.str{color:#71e3b4}.num{color:#ffbf6b}.fn{color:#7dcbff}.note{color:#b7c6d5}.name{color:#e3eaff}.output{margin-top:0;background:#103a3d;color:#a5f5d9}.output b{color:#8dd6cb}aside{padding:18px;border-left:4px solid #fa9e21;background:#fff3d7;color:#68401b}
 .table{overflow:auto}table{border-collapse:collapse;font-size:14px;background:white;width:100%}th,td{text-align:left;padding:12px;border-bottom:1px solid #dde4ed;vertical-align:top;min-width:130px}td:first-child{color:#135475;font-weight:600}th{background:#214167;color:white}tr:nth-child(2n){background:#edf2f7}
 @media(max-width:850px){nav{position:static;width:auto;max-height:260px}main{margin:0}}@media print{nav{display:none}main{margin:0;padding:0}pre,table{break-inside:avoid}*{print-color-adjust:exact}}
-</style><nav><strong>ZENOX</strong>Developer handbook<input type=search aria-label="Search handbook" placeholder="Find a module or keyword"><a href="#s1">Lesson 0 • Absolute basics</a><a href="#s2">01 • Start in five minutes</a><a href="#s3">02 • Desktop and offline workflows</a><a href="#s4">03 • Syntax, control flow and values</a><a href="#s5">04 • Functions, records and contracts</a><a href="#s6">05 • Built-ins at a glance</a><a href="#s7">06 • Trust, resources and keys</a><a href="#s8">07 • Typed agents, tools and models</a><a href="#s9">08 • The seven AGI primitives</a><a href="#s10">09 • std.math, std.decimal and std.bytes</a><a href="#s11">10 • std.json, std.text, std.net and std.fs</a><a href="#s12">11 • std.env, std.sys and std.time</a><a href="#s13">12 • std.tensor and training</a><a href="#s14">13 • znx.edge, znx.db, znx.rag and znx.eval</a><a href="#s15">14 • Plugins, bridges and distributed tools</a><a href="#s16">15 • Test, debug, sign and ship</a><a href="#s17">Workshop 1 • Exact checkout arithmetic</a><a href="#s18">Workshop 2 • Answer questions from SQLite</a><a href="#s19">Workshop 3 • Fit a line and check an unseen input</a><a href="#s20">Workshop 4 • Review a purchase with three agents</a><a href="#s21">Workshop 5 • Publish a signed .znxpkg</a><a href="#s22">Language comparison • Build the same help desk four ways</a><a href="#s23">16 • Choosing a language for a workload</a><a href="#s24">17 • Practice projects</a><a href="#s25">18 • Install, update and remove the desktop suite</a><a href="#s26">19 • Connect a tool or notebook</a><a href="#s27">20 • Report a problem privately</a><a href="#s28">21 • Exact amounts and everyday helpers in 0.5.0</a><a href="#s29">22 • Try a program before you create a file</a><a href="#s30">23 • Formatting, operators and interactive sessions</a></nav>
-<main><header><small>FIELD GUIDE &nbsp; / &nbsp; 0.5.0</small><h1>From first expression to a signed application</h1><p>Desktop Suite 0.5.0 · Zenox language v6 · Core 0.5.0 · VS Code extension 0.5.0</p>
+</style><nav><strong>ZENOX</strong>Developer handbook<input type=search aria-label="Search handbook" placeholder="Find a module or keyword"><a href="#s1">Lesson 0 • Absolute basics</a><a href="#s2">01 • Start in five minutes</a><a href="#s3">02 • Desktop and offline workflows</a><a href="#s4">03 • Syntax, control flow and values</a><a href="#s5">04 • Functions, records and contracts</a><a href="#s6">05 • Built-ins at a glance</a><a href="#s7">06 • Trust, resources and keys</a><a href="#s8">07 • Typed agents, tools and models</a><a href="#s9">08 • The seven AGI primitives</a><a href="#s10">09 • std.math, std.decimal and std.bytes</a><a href="#s11">10 • std.json, std.text, std.net and std.fs</a><a href="#s12">11 • std.env, std.sys and std.time</a><a href="#s13">12 • std.tensor and training</a><a href="#s14">13 • znx.edge, znx.db, znx.rag and znx.eval</a><a href="#s15">14 • Plugins, bridges and distributed tools</a><a href="#s16">15 • Test, debug, sign and ship</a><a href="#s17">Workshop 1 • Exact checkout arithmetic</a><a href="#s18">Workshop 2 • Answer questions from SQLite</a><a href="#s19">Workshop 3 • Fit a line and check an unseen input</a><a href="#s20">Workshop 4 • Review a purchase with three agents</a><a href="#s21">Workshop 5 • Publish a signed .znxpkg</a><a href="#s22">Language comparison • Build the same help desk four ways</a><a href="#s23">16 • Choosing a language for a workload</a><a href="#s24">17 • Practice projects</a><a href="#s25">18 • Install, update and remove the desktop suite</a><a href="#s26">19 • Connect a tool or notebook</a><a href="#s27">20 • Report a problem privately</a><a href="#s28">21 • Exact amounts and everyday helpers in 0.6.2</a><a href="#s29">22 • Try a program before you create a file</a><a href="#s30">23 • Formatting, operators and interactive sessions</a><a href="#s31">24 • Verified field exercises for Zenox 0.6.2</a><a href="#s32">25 • Operations checklist</a><a href="#s33">26 • Quick reference by task</a></nav>
+<main><header><small>FIELD GUIDE &nbsp; / &nbsp; 0.6.2</small><h1>From first expression to a signed application</h1><p>Desktop Suite 0.6.2 · Zenox language v6 · Core 0.6.2 · VS Code extension 0.6.2</p>
 <p>Start by predicting the output of each example. Change one input, run it again, then explain the change with a test or a trace. The examples below show the exact program output inside the CLI dividers.</p></header><section id="s1"><h2>Lesson 0 • Absolute basics</h2><p>Open Zenox Studio, choose New, and save the file as <code>main.znx</code> in an empty folder. Press F6. You can also run <code>zenox run main.znx</code> in that folder. A printed line appears between two dividers. The examples show just the lines between them.</p>
 <h3>0.1 • Your first payslip</h3>
 <p>A line starting with <code>#</code> is a note to the reader. <code>print()</code> displays a blank line. Put text inside quotes and numbers outside. The equals sign gives a value a name. Multiplication happens before printing.</p>
@@ -337,7 +337,7 @@ Invoice 36</pre>
 <tr><td>Local delivery</td><td>Native runtime and embedded program</td><td>Environment or frozen app</td><td>Compiled native executable</td><td>Compiled native executable</td><td>Browser or bundled runtime</td></tr>
 <tr><td>Strong fit</td><td>Auditable, bounded agent workflows</td><td>Research, scientific libraries</td><td>Systems code and explicit ownership</td><td>Low-level engines and existing native assets</td><td>Interactive web applications</td></tr>
 </table></div>
-<p>Zenox can reduce integration work when one application needs typed model output, policy checks, provenance and a bounded simulation. For a fair performance study, hold the data, model, hardware and accuracy target constant. Record cold starts, warm medians, tail latency and peak memory. Use an optimized native baseline before claiming a speed advantage.</p></section><section id="s24"><h2>17 • Practice projects</h2><p>Beginner • Replace the invoice list with a JSON order. Add a failing test for negative quantities. Intermediate • Index a local manual in an in-memory database and inspect the three nearest passages. Advanced • Run a simulation with a fixed budget, retain provenance and compare two models against the same answer key. Release • Sign a package, import it in an empty project, inspect a failed policy check, and reproduce the build from a clean folder.</p></section><section id="s25"><h2>18 • Install, update and remove the desktop suite</h2><p>The suite version is 0.5.0. The language engine reports 0.5.0. Review the installer before running it. While the repository is private, sign in with <code>gh auth login</code> and use the authenticated command for your platform. Anonymous downloads require a public release.</p>
+<p>Zenox can reduce integration work when one application needs typed model output, policy checks, provenance and a bounded simulation. For a fair performance study, hold the data, model, hardware and accuracy target constant. Record cold starts, warm medians, tail latency and peak memory. Use an optimized native baseline before claiming a speed advantage.</p></section><section id="s24"><h2>17 • Practice projects</h2><p>Beginner • Replace the invoice list with a JSON order. Add a failing test for negative quantities. Intermediate • Index a local manual in an in-memory database and inspect the three nearest passages. Advanced • Run a simulation with a fixed budget, retain provenance and compare two models against the same answer key. Release • Sign a package, import it in an empty project, inspect a failed policy check, and reproduce the build from a clean folder.</p></section><section id="s25"><h2>18 • Install, update and remove the desktop suite</h2><p>The suite version is 0.6.2. The language engine reports 0.6.2. Review the installer before running it. While the repository is private, sign in with <code>gh auth login</code> and use the authenticated command for your platform. Anonymous downloads require a public release.</p>
 <p>**Windows x64** in PowerShell</p>
 <pre class="powershell"><b>POWERSHELL</b>(<span class="name">gh</span> <span class="name">api</span> -<span class="name">H</span> <span class="str">&quot;Accept: application/vnd.github.raw+json&quot;</span> <span class="name">repos</span>/<span class="name">ExnonArch</span>/<span class="name">Zenox</span>/<span class="name">contents</span>/<span class="name">scripts</span>/<span class="name">get_zenox.ps1</span> | <span class="name">Out</span>-<span class="name">String</span>) | <span class="name">iex</span></pre>
 <p>For anonymous access use <code>irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex</code>.</p>
@@ -355,8 +355,8 @@ Invoice 36</pre>
 <p>**Check the installation.** Run <code>zenox doctor</code> from the project you want to inspect. It checks PATH, all six launchers, the Stage-2 host and its SHA3-256 payload, the handbook, the offline Playground, the active vault and its dependencies, the default HTTPS browser, editor associations and the GitHub release channel. It never starts the inspected compiler or opens a URL in a browser.</p>
 <p>Use <code>zenox doctor --offline</code> to skip GitHub. Use <code>zenox doctor --offline --json</code> in CI and inspect <code>healthy</code> and the individual <code>checks</code>. A missing component, damaged compiler or invalid signature exits with status 1. A PATH conflict, missing optional association, unsigned local vault or inaccessible channel gives a warning. Solo mode skips vault validation. Use <code>--manifest FILE --trusted-key FILE</code> to pin the expected owner. For release authenticity, verify the signed inventory with <code>zenox upgrade --check --release-dir DIR</code>.</p>
 <p>**Check an invoice.** <code>std.decimal.new(&quot;12.50&quot;) * 4 + std.decimal.new(&quot;18.25&quot;) * 2 == std.decimal.new(&quot;86.50&quot;)</code> evaluates to <code>True</code>. The operators <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and numeric comparisons accept a decimal or an integer on either side. Construct decimal amounts from strings. A schema can implement <code>__add__</code>, <code>__sub__</code>, <code>__mul__</code>, <code>__div__</code> (or <code>__truediv__</code>) and <code>__eq__</code>. Use local bindings and deterministic <code>std.math</code> or <code>std.decimal</code> calls. File reads, network calls and random draws are rejected.</p>
-<p><code>zenox --version</code>, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set <code>ZENOX_NO_UPDATE_CHECK=1</code> to disable notifications. Run <code>zenox upgrade --check</code> to compare suite versions. Use <code>zenox upgrade</code> for the latest release or <code>zenox upgrade --version v0.5.0</code> to select a stable tag. For private downloads supply a read-only token through <code>ZENOX_GITHUB_TOKEN</code> on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.</p>
-<p>Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run <code>zenox upgrade --version v0.5.0 --release-dir DIR --check</code>. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate <code>--manifest-url</code> option retains the single-binary signed update format.</p></section><section id="s26"><h2>19 • Connect a tool or notebook</h2><p>Save the following as <code>math.znx</code>. Start the server with <code>zenox mcp serve math.znx</code>. Only JSON-RPC messages travel over standard input and output. The server publishes declared tools and skips unrelated top-level actions.</p>
+<p><code>zenox --version</code>, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set <code>ZENOX_NO_UPDATE_CHECK=1</code> to disable notifications. Run <code>zenox upgrade --check</code> to compare suite versions. Use <code>zenox upgrade</code> for the latest release or <code>zenox upgrade --version v0.6.2</code> to select a stable tag. For private downloads supply a read-only token through <code>ZENOX_GITHUB_TOKEN</code> on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.</p>
+<p>Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run <code>zenox upgrade --version v0.6.2 --release-dir DIR --check</code>. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate <code>--manifest-url</code> option retains the single-binary signed update format.</p></section><section id="s26"><h2>19 • Connect a tool or notebook</h2><p>Save the following as <code>math.znx</code>. Start the server with <code>zenox mcp serve math.znx</code>. Only JSON-RPC messages travel over standard input and output. The server publishes declared tools and skips unrelated top-level actions.</p>
 <pre class="znx"><b>ZNX</b><span class="kw">tool</span> <span class="fn">total</span>(<span class="name">a</span>: <span class="name">int</span>, <span class="name">b</span>: <span class="name">int</span>) -&gt; <span class="name">int</span>:
     <span class="kw">return</span> <span class="name">a</span> + <span class="name">b</span></pre>
 <p>For HTTP use <code>zenox mcp serve math.znx --transport http --port 8765</code>. The loopback endpoint is <code>http://127.0.0.1:8765/mcp</code>. Use a fresh bearer token for the session. For a native client configure matching host variables <code>ZENOX_MCP_URL</code> and <code>ZENOX_MCP_TOKEN</code>. The server prints a temporary token to stderr when none is configured. Keep it private. Cross-origin browser requests are refused.</p>
@@ -372,7 +372,7 @@ Invoice 36</pre>
     <span class="name">proof</span> = <span class="fn">why</span>(<span class="name">answer</span>)</pre>
 <p>The answer is 21. The manifest also accepts <code>allowed_mcp</code>. Use just one spelling. A URL binding additionally requires network permission for its destination. Methods include <code>list_tools()</code>, <code>call_tool(name, args)</code>, <code>read_resource(&quot;zenox://vault&quot;)</code> and <code>get_prompt(&quot;review&quot;)</code>. With a trusted notebook, use <code>zenox mcp serve examples/training.znxnb</code> and call <code>run_notebook</code> to run the saved cells in order in a fresh session. The server accepts no arbitrary source or file paths over RPC.</p></section><section id="s27"><h2>20 • Report a problem privately</h2><p>Run <code>zenox report app.znx &quot;Unexpected type error&quot; --out issue.json</code> to inspect code without executing it. The local report uses a redacted statement, diagnostic category, location and version information. Keep names and secrets out of the description. Read the file before sharing it. Add <code>--open</code> to prepare a GitHub draft. You decide whether to send it.</p>
 <p>With <code>--open</code>, the report pre-fills the compiler issue form. Check the redacted details and submit it yourself. After an internal compiler panic, use <code>zenox bug</code> to inspect the local crash report and <code>zenox bug --open</code> to open a draft. Report vulnerabilities privately. Error counting is off by default. Use <code>zenox telemetry on</code>, <code>zenox telemetry status</code> and <code>zenox telemetry off</code>. Counts stay in <code>~/.zenox/data/error-counts.json</code>.</p>
-<p>With the Python wheel or a developer checkout and Stage-2 beside the CLI, run <code>zenox fuzz --differential rust/fuzz</code>. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.</p></section><section id="s28"><h2>21 • Exact amounts and everyday helpers in 0.5.0</h2><p>Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.</p>
+<p>With the Python wheel or a developer checkout and Stage-2 beside the CLI, run <code>zenox fuzz --differential rust/fuzz</code>. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.</p></section><section id="s28"><h2>21 • Exact amounts and everyday helpers in 0.6.2</h2><p>Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.</p>
 <pre class="znx"><b>ZNX</b><span class="name">unit</span> = <span class="fn">std.decimal.new</span>(<span class="str">&quot;0.10&quot;</span>)
 <span class="name">shipping</span> = <span class="fn">std.decimal.new</span>(<span class="str">&quot;0.20&quot;</span>)
 <span class="name">total</span> = <span class="num">3</span> * <span class="name">unit</span> + <span class="name">shipping</span>
@@ -393,7 +393,7 @@ Invoice 36</pre>
 </table></div>
 <p>Both top-level and <code>std.text.</code> forms work for <code>trim</code>, <code>strip</code>, <code>upper</code>, <code>lower</code>, <code>replace</code>, <code>split</code>, <code>join</code>, <code>startswith</code>, <code>endswith</code>, and <code>find</code>. For example, <code>std.text.join(std.text.split(&quot;A/B&quot;, &quot;/&quot;), &quot;,&quot;)</code> returns <code>&quot;A,B&quot;</code>.</p>
 <h3>Check and build from any folder</h3>
-<p><code>zenox --version</code> reports <code>Zenox 0.5.0 (native-rust)</code>. Stage-2 reports <code>Zenox 0.5.0 (stage2)</code>. MCP advertises version 0.5.0. Use <code>zenox upgrade --check --release-dir DIR</code> to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set <code>ZENOX_GITHUB_TOKEN</code> for an authenticated online check.</p>
+<p><code>zenox --version</code> reports <code>Zenox 0.6.2</code>. Stage-2 reports <code>Zenox 0.6.2</code>. MCP advertises version 0.6.2. Use <code>zenox upgrade --check --release-dir DIR</code> to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set <code>ZENOX_GITHUB_TOKEN</code> for an authenticated online check.</p>
 <p><code>zenox fuzz --differential DIR</code> needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use <code>ZENOX_ROOT</code> for the checkout and <code>ZENOX_PYTHON</code> to select the interpreter. The command runs the generated cases in a temporary sandbox.</p>
 <p>Closed scalar functions with arithmetic, branches, and self-calls use indexed slots. A cached subtree still consumes the full token and depth allowance. Debugging, tracing, and unsupported operations use the regular evaluator. For direct Rust lowering use a matching Rust toolchain and a built Zenox core, then run <code>zenox build fib.znx --target native --emit-rust fib.rs -o fib-app</code>. Set <code>ZENOX_NATIVE_SDK</code> to the matching Cargo profile directory if it is outside the checkout. The optional source path must be a new file. Without the SDK, a normal native build uses the standalone guarded runtime and its slot evaluator.</p></section><section id="s29"><h2>22 • Try a program before you create a file</h2><p>Run <code>zenox start</code> in the project directory. Enter each line below. A simple statement runs immediately. A blank line after a block, or <code>.run</code> on a line by itself, submits the block. The session remembers definitions and values without replaying previous output.</p>
 <pre class="znx"><b>ZNX</b><span class="kw">def</span> <span class="fn">shipping</span>(<span class="name">total</span>: <span class="name">int</span>) -&gt; <span class="name">str</span>:
@@ -444,5 +444,260 @@ Invoice 36</pre>
 <pre class="text"><b>TEXT</b><span class="name">Each</span> <span class="name">pays</span> <span class="num">50.00</span>
 <span class="name">Next</span>: <span class="name">pack</span></pre>
 <p>In a schema operator, bind local values and return one result. Keep the method deterministic. Use pure decimal or math operations and keep file, network and random operations outside. The right operand reaches the method unchanged. Choose a numeric field for floating-point arithmetic and decimal values for exact amounts. Division and multiplication can be chained.</p>
-<p>Interpolation runs with the same permissions as the surrounding code. The supported formatting options include alignment, zero padding, integer bases and fixed decimal precision. Width is bounded at 4096 characters and precision at 100 decimal places. Try <code>f&quot;{42:04d}&quot;</code> for <code>0042</code>. Enter a block manually or paste it into the terminal. Use <code>.history</code> to check what you recorded, then replay the saved file with <code>zenox run demo.znx</code>.</p></section></main>
+<p>Interpolation runs with the same permissions as the surrounding code. The supported formatting options include alignment, zero padding, integer bases and fixed decimal precision. Width is bounded at 4096 characters and precision at 100 decimal places. Try <code>f&quot;{42:04d}&quot;</code> for <code>0042</code>. Enter a block manually or paste it into the terminal. Use <code>.history</code> to check what you recorded, then replay the saved file with <code>zenox run demo.znx</code>.</p></section><section id="s31"><h2>24 • Verified field exercises for Zenox 0.6.2</h2><p>Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run <code>zenox run demo.znx</code>. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.</p>
+<h3>Read a small order</h3>
+<p>A variable names a value. <code>type</code> identifies the value and an f-string embeds an expression. The two conditional spellings can share a chain. <code>map</code> calls the lambda once per item.</p>
+<pre class="znx"><b>ZNX</b><span class="name">city</span> = <span class="str">&quot;Lahore&quot;</span>
+<span class="name">prices</span> = <span class="fn">map</span>([<span class="num">4</span>, <span class="num">6</span>], <span class="fn">fn</span>(<span class="name">n</span>) =&gt; <span class="name">n</span> * <span class="num">2</span>)
+<span class="kw">for</span> <span class="name">price</span> <span class="kw">in</span> <span class="name">prices</span>:
+    <span class="kw">if</span> <span class="name">price</span> &lt; <span class="num">5</span>:
+        <span class="name">band</span> = <span class="str">&quot;small&quot;</span>
+    <span class="kw">elif</span> <span class="name">price</span> &lt; <span class="num">10</span>:
+        <span class="name">band</span> = <span class="str">&quot;medium&quot;</span>
+    <span class="kw">else</span> <span class="kw">if</span> <span class="name">price</span> &lt; <span class="num">20</span>:
+        <span class="name">band</span> = <span class="str">&quot;large&quot;</span>
+    <span class="kw">else</span>:
+        <span class="name">band</span> = <span class="str">&quot;bulk&quot;</span>
+    <span class="fn">print</span>(<span class="name">f</span><span class="str">&quot;{city} {price} ({type(price)}) {band}&quot;</span>)</pre>
+<pre class="output"><b>OUTPUT</b>Lahore 8 (int) medium
+Lahore 12 (int) large</pre>
+<h3>Decide when to release resources</h3>
+<p>Each scope has its own cleanup stack. A function runs deferred actions on exit and the script runs its actions last, in reverse registration order.</p>
+<pre class="znx"><b>ZNX</b><span class="name">defer</span> <span class="fn">print</span>(<span class="str">&quot;close&quot;</span>)
+<span class="kw">def</span> <span class="fn">work</span>():
+    <span class="name">defer</span> <span class="fn">print</span>(<span class="str">&quot;release&quot;</span>)
+    <span class="fn">print</span>(<span class="str">&quot;process&quot;</span>)
+<span class="fn">work</span>()
+<span class="name">defer</span> <span class="fn">print</span>(<span class="str">&quot;flush&quot;</span>)</pre>
+<pre class="output"><b>OUTPUT</b>process
+release
+flush
+close</pre>
+<h3>Name an ID once</h3>
+<p>An interface sets a contract. <code>Key</code> resolves through <code>ItemId</code> to <code>int</code>, so the record satisfies it. Quoted and unquoted goal names use the same scoring rules. Reward adds to utility.</p>
+<pre class="znx"><b>ZNX</b><span class="name">type</span> <span class="name">ItemId</span> = <span class="name">int</span>
+<span class="name">type</span> <span class="name">Key</span> = <span class="name">ItemId</span>
+<span class="name">interface</span> <span class="name">Measurable</span>:
+    <span class="name">node_id</span>: <span class="name">int</span>
+<span class="kw">schema</span> <span class="fn">SensorNode</span>(<span class="name">Measurable</span>):
+    <span class="name">node_id</span>: <span class="name">Key</span>
+<span class="name">goal</span> <span class="name">maximize_efficiency</span>:
+    <span class="name">utility</span> <span class="name">state</span> + <span class="num">1</span>
+<span class="name">goal</span> <span class="str">&quot;quoted_goal&quot;</span>:
+    <span class="name">utility</span> <span class="name">state</span> + <span class="num">1</span>
+<span class="fn">print</span>(<span class="fn">SensorNode</span>(<span class="num">42</span>).<span class="name">node_id</span>, <span class="fn">maximize_efficiency</span>(<span class="num">1</span>) == <span class="num">2</span>, <span class="fn">quoted_goal</span>(<span class="num">1</span>) == <span class="num">2</span>)</pre>
+<pre class="output"><b>OUTPUT</b>42 True True</pre>
+<h3>Keep custom operators pure</h3>
+<p><code>__add__</code>, <code>__sub__</code>, <code>__mul__</code>, <code>__div__</code> and <code>__eq__</code> receive the right operand unchanged. A method can bind temporary values and call deterministic math. Keep file access, remote calls and random draws outside the method.</p>
+<pre class="znx"><b>ZNX</b><span class="kw">schema</span> <span class="name">Length</span>:
+    <span class="name">cm</span>: <span class="name">int</span>
+    <span class="kw">def</span> <span class="fn">__add__</span>(<span class="name">self</span>, <span class="name">other</span>):
+        <span class="kw">return</span> <span class="fn">Length</span>(<span class="name">self.cm</span> + <span class="name">other.cm</span>)
+    <span class="kw">def</span> <span class="fn">__sub__</span>(<span class="name">self</span>, <span class="name">other</span>):
+        <span class="kw">return</span> <span class="fn">Length</span>(<span class="name">self.cm</span> - <span class="name">other.cm</span>)
+    <span class="kw">def</span> <span class="fn">__mul__</span>(<span class="name">self</span>, <span class="name">n</span>):
+        <span class="name">size</span> = <span class="name">self.cm</span> * <span class="name">n</span>
+        <span class="kw">return</span> <span class="fn">Length</span>(<span class="name">size</span>)
+    <span class="kw">def</span> <span class="fn">__div__</span>(<span class="name">self</span>, <span class="name">n</span>):
+        <span class="name">part</span> = <span class="fn">std.math.floor</span>(<span class="name">self.cm</span> / <span class="name">n</span>)
+        <span class="kw">return</span> <span class="fn">Length</span>(<span class="name">part</span>)
+    <span class="kw">def</span> <span class="fn">__eq__</span>(<span class="name">self</span>, <span class="name">other</span>):
+        <span class="kw">return</span> <span class="name">self.cm</span> == <span class="name">other.cm</span>
+<span class="name">ribbon</span> = (<span class="fn">Length</span>(<span class="num">10</span>) + <span class="fn">Length</span>(<span class="num">4</span>) - <span class="fn">Length</span>(<span class="num">2</span>)) * <span class="num">3</span>
+<span class="fn">print</span>(<span class="name">ribbon.cm</span>, <span class="name">ribbon</span> / <span class="num">2</span> == <span class="fn">Length</span>(<span class="num">18</span>))</pre>
+<pre class="output"><b>OUTPUT</b>36 True</pre>
+<h3>Choose a representation for prices</h3>
+<p>Construct decimals from strings to preserve decimal digits. A fixed-point value has a bounded integer representation. The optional second argument selects decimal places. Formatting can suppress trailing zeros, so compare the numeric values.</p>
+<pre class="znx"><b>ZNX</b><span class="name">price</span> = <span class="fn">std.decimal.new</span>(<span class="str">&quot;12.50&quot;</span>) * <span class="num">4</span> + <span class="fn">std.decimal.new</span>(<span class="str">&quot;18.25&quot;</span>) * <span class="num">2</span>
+<span class="fn">print</span>(<span class="name">f</span><span class="str">&quot;{price:.2f}&quot;</span>, <span class="name">price</span> == <span class="fn">std.decimal.new</span>(<span class="str">&quot;86.50&quot;</span>))
+<span class="fn">print</span>(<span class="fn">std.fixed.to_str</span>(<span class="fn">std.fixed.new</span>(<span class="num">12.5</span>)))
+<span class="fn">print</span>(<span class="fn">std.fixed.to_str</span>(<span class="fn">std.fixed.new</span>(<span class="num">12.5</span>, <span class="num">4</span>)))</pre>
+<pre class="output"><b>OUTPUT</b>86.50 True
+12.5
+12.5</pre>
+<h3>Check the spread and distance</h3>
+<p><code>std.stats.std</code> and <code>std.stats.stdev</code> both report population standard deviation. The two readings are each one unit from their mean. Use <code>std.spatial.distance_3d</code> for two three-coordinate points.</p>
+<pre class="znx"><b>ZNX</b><span class="name">xs</span> = [<span class="num">1</span>, <span class="num">3</span>]
+<span class="fn">print</span>(<span class="fn">std.stats.mean</span>(<span class="name">xs</span>), <span class="fn">std.stats.std</span>(<span class="name">xs</span>), <span class="fn">std.stats.stdev</span>(<span class="name">xs</span>))
+<span class="fn">print</span>(<span class="fn">std.math.sqrt</span>(<span class="num">25</span>), <span class="fn">std.spatial.distance_3d</span>([<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>], [<span class="num">3</span>,<span class="num">4</span>,<span class="num">0</span>]))</pre>
+<pre class="output"><b>OUTPUT</b>2.0 1.0 1.0
+5.0 5.0</pre>
+<h3>Try a reproducible observation</h3>
+<p><code>std.prob.normal(mean, std_dev)</code> draws a sample. A zero deviation makes this example reproducible. <code>std.neuro.lif_step(v, i, threshold, decay)</code> advances a neuron one step. <code>std.bio.gc_content</code> returns a fraction.</p>
+<pre class="znx"><b>ZNX</b><span class="fn">print</span>(<span class="fn">std.prob.normal</span>(<span class="num">2</span>, <span class="num">0</span>) == <span class="num">2</span>)
+<span class="fn">print</span>(<span class="fn">std.neuro.lif_step</span>(<span class="num">0</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">0.9</span>).<span class="name">spike</span>)
+<span class="fn">print</span>(<span class="fn">std.bio.gc_content</span>(<span class="str">&quot;ACGT&quot;</span>))</pre>
+<pre class="output"><b>OUTPUT</b>True
+True
+0.5</pre>
+<h3>Plan a delivery</h3>
+<p><code>std.plan.htn(tasks, methods, state)</code> accepts one root or a list. A flat expansion orders actions. Nested lists offer alternative decompositions. An empty expansion marks a leaf. Without tools, planning returns the action names and leaves state untouched. Both descriptions below yield <code>pack,ship</code>.</p>
+<pre class="znx"><b>ZNX</b><span class="name">flat</span> = <span class="fn">std.plan.htn</span>(<span class="str">&quot;deliver&quot;</span>, {<span class="str">&quot;deliver&quot;</span>:[<span class="str">&quot;pack&quot;</span>,<span class="str">&quot;ship&quot;</span>]}, {})
+<span class="name">choices</span> = <span class="fn">std.plan.htn</span>([<span class="str">&quot;deliver&quot;</span>], {<span class="str">&quot;deliver&quot;</span>:[[<span class="str">&quot;pack&quot;</span>,<span class="str">&quot;ship&quot;</span>]], <span class="str">&quot;pack&quot;</span>:[], <span class="str">&quot;ship&quot;</span>:[]}, {})
+<span class="fn">print</span>(<span class="fn">join</span>(<span class="name">flat.actions</span>, <span class="str">&quot;,&quot;</span>))
+<span class="fn">print</span>(<span class="fn">join</span>(<span class="name">choices.actions</span>, <span class="str">&quot;,&quot;</span>))</pre>
+<pre class="output"><b>OUTPUT</b>pack,ship
+pack,ship</pre>
+<h3>Compare a path with a decision</h3>
+<p>A* returns a path. MCTS returns a chosen action. The goal scores each simulated state. <code>always</code> checks every step, <code>eventually</code> requires a hit, and <code>until</code> checks the precondition up to the target.</p>
+<pre class="znx"><b>ZNX</b><span class="kw">@require</span>(<span class="name">net</span>=<span class="num">false</span>, <span class="name">fs</span>=<span class="str">&quot;none&quot;</span>, <span class="name">shell</span>=<span class="num">false</span>)
+<span class="name">goal</span> <span class="name">Gain</span>:
+    <span class="name">utility</span> <span class="name">state</span> * <span class="num">2</span>
+    <span class="name">reward</span> <span class="num">1</span>
+<span class="fn">print</span>(<span class="fn">Gain</span>(<span class="num">3</span>) == <span class="num">7</span>)
+<span class="name">best</span> = <span class="kw">simulate</span>(<span class="name">branches</span>=<span class="num">2</span>, <span class="name">depth</span>=<span class="num">3</span>):
+    <span class="fn">always</span>(<span class="name">step</span> &lt; <span class="num">3</span>)
+    <span class="fn">eventually</span>(<span class="name">step</span> == <span class="num">2</span>)
+    <span class="fn">until</span>(<span class="name">step</span> &lt; <span class="num">2</span>, <span class="name">step</span> == <span class="num">2</span>)
+    <span class="fn">score</span>(<span class="fn">Gain</span>(<span class="name">step</span> + <span class="name">branch</span>), <span class="name">step</span> + <span class="name">branch</span>)
+<span class="fn">print</span>(<span class="name">best</span> == <span class="num">3</span>)
+<span class="name">path</span> = <span class="fn">std.plan.astar</span>(<span class="num">0</span>, <span class="fn">fn</span>(<span class="name">s</span>) =&gt; <span class="name">s</span> == <span class="num">4</span>, <span class="fn">fn</span>(<span class="name">s</span>) =&gt; [<span class="name">s</span>+<span class="num">1</span>], <span class="fn">fn</span>(<span class="name">s</span>) =&gt; <span class="num">4</span>-<span class="name">s</span>)
+<span class="fn">print</span>(<span class="name">path</span> == [<span class="num">0</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>])
+<span class="name">choice</span> = <span class="fn">std.plan.mcts</span>(<span class="num">0</span>, <span class="fn">fn</span>(<span class="name">s</span>) =&gt; [<span class="num">1</span>,<span class="num">2</span>] <span class="kw">if</span> <span class="name">s</span> &lt; <span class="num">1</span> <span class="kw">else</span> [], <span class="fn">fn</span>(<span class="name">s</span>,<span class="name">a</span>) =&gt; <span class="name">s</span>+<span class="name">a</span>, <span class="name">Gain</span>, <span class="num">16</span>)
+<span class="fn">print</span>(<span class="name">choice</span> == <span class="num">2</span>)</pre>
+<pre class="output"><b>OUTPUT</b>True
+True
+True
+True</pre>
+<h3>Test a candidate on examples</h3>
+<p><code>znx.synth.verify_candidate</code> checks a bounded expression against input and expected-output pairs. Passing two cases establishes only those two results.</p>
+<pre class="znx"><b>ZNX</b><span class="name">tested</span> = <span class="fn">znx.synth.verify_candidate</span>(<span class="str">&quot;x*x&quot;</span>, [[<span class="num">3</span>,<span class="num">9</span>], [<span class="num">4</span>,<span class="num">16</span>]])
+<span class="fn">print</span>(<span class="name">tested.passed</span>)</pre>
+<pre class="output"><b>OUTPUT</b>2</pre>
+<h3>Check a symbolic result and an inconsistency</h3>
+<p><code>std.sym.expand</code> multiplies out a polynomial. <code>std.sat.unsat_core</code> identifies conflicting clauses. The third clause is independent of the contradiction.</p>
+<pre class="znx"><b>ZNX</b><span class="fn">print</span>(<span class="fn">std.sym.expand</span>(<span class="str">&quot;(x+1)^2&quot;</span>))
+<span class="fn">print</span>(<span class="fn">len</span>(<span class="fn">std.sat.unsat_core</span>([[<span class="num">1</span>], [-<span class="num">1</span>], [<span class="num">2</span>]])))
+<span class="fn">print</span>(<span class="fn">std.numtheory.gcd</span>(<span class="num">36</span>, <span class="num">24</span>))
+<span class="fn">print</span>(<span class="fn">std.complex.mul</span>(<span class="fn">std.complex.new</span>(<span class="num">0</span>, <span class="num">1</span>), <span class="fn">std.complex.new</span>(<span class="num">0</span>, <span class="num">1</span>)).<span class="name">re</span>)</pre>
+<pre class="output"><b>OUTPUT</b>x^2 + 2*x + 1
+2
+12
+-1.0</pre>
+<h3>Measure a transform and find a route</h3>
+<p>An inverse FFT should recover the original signal. Use a tolerance for floating-point readings. The graph example connects two stops and asks for their shortest path.</p>
+<pre class="znx"><b>ZNX</b><span class="fn">print</span>(<span class="fn">std.linalg.det</span>([[<span class="num">2</span>,<span class="num">0</span>], [<span class="num">0</span>,<span class="num">3</span>]]))
+<span class="name">wave</span> = <span class="fn">std.calculus.ifft</span>(<span class="fn">std.calculus.fft</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>]))
+<span class="fn">print</span>(<span class="fn">abs</span>(<span class="name">wave</span>[<span class="num">2</span>].<span class="name">re</span> - <span class="num">3</span>) &lt; <span class="num">0.00001</span>)
+<span class="name">g</span> = <span class="fn">std.graph.new</span>()
+<span class="fn">std.graph.add_edge</span>(<span class="name">g</span>, <span class="str">&quot;a&quot;</span>, <span class="str">&quot;b&quot;</span>)
+<span class="fn">print</span>(<span class="fn">join</span>(<span class="fn">std.graph.shortest_path</span>(<span class="name">g</span>, <span class="str">&quot;a&quot;</span>, <span class="str">&quot;b&quot;</span>), <span class="str">&quot; to &quot;</span>))</pre>
+<pre class="output"><b>OUTPUT</b>6.0
+True
+a to b</pre>
+<h3>Read a message and combine four lanes</h3>
+<p><code>std.bytes</code> converts UTF-8 text. The greater-than sign selects big-endian byte order in <code>std.struct</code>. A SIMD dot product multiplies paired elements and sums the products.</p>
+<pre class="znx"><b>ZNX</b><span class="fn">print</span>(<span class="fn">std.bytes.to_str</span>(<span class="fn">std.bytes.from_str</span>(<span class="str">&quot;hello&quot;</span>)))
+<span class="name">packed</span> = <span class="fn">std.struct.pack</span>(<span class="str">&quot;&gt;HI&quot;</span>, [<span class="num">256</span>,<span class="num">42</span>])
+<span class="fn">print</span>(<span class="fn">std.struct.unpack</span>(<span class="str">&quot;&gt;HI&quot;</span>, <span class="name">packed</span>)[<span class="num">0</span>])
+<span class="fn">print</span>(<span class="fn">std.simd.dot</span>(<span class="fn">std.simd.i32x4</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>]), [<span class="num">4</span>,<span class="num">3</span>,<span class="num">2</span>,<span class="num">1</span>]))</pre>
+<pre class="output"><b>OUTPUT</b>hello
+256
+20</pre>
+<h3>Sort data and calculate a prediction</h3>
+<p>Select a row by sorted position. Read the tensor product by row and column. Each output row combines two inputs with weights 2 and 3.</p>
+<pre class="znx"><b>ZNX</b><span class="name">df</span> = <span class="fn">std.df.from_rows</span>([{<span class="str">&quot;k&quot;</span>:<span class="str">&quot;b&quot;</span>,<span class="str">&quot;n&quot;</span>:<span class="num">2</span>}, {<span class="str">&quot;k&quot;</span>:<span class="str">&quot;a&quot;</span>,<span class="str">&quot;n&quot;</span>:<span class="num">4</span>}])
+<span class="fn">print</span>(<span class="fn">std.df.rows</span>(<span class="fn">std.df.sort_by</span>(<span class="name">df</span>,<span class="str">&quot;k&quot;</span>))[<span class="num">0</span>].<span class="name">n</span>)
+<span class="fn">print</span>(<span class="fn">std.tensor.matmul</span>([[<span class="num">1</span>,<span class="num">2</span>],[<span class="num">2</span>,<span class="num">3</span>]], [[<span class="num">2</span>],[<span class="num">3</span>]])[<span class="num">1</span>][<span class="num">0</span>])</pre>
+<pre class="output"><b>OUTPUT</b>4
+13.0</pre></section><section id="s32"><h2>25 • Operations checklist</h2><div class="table"><table>
+<tr><th>Task</th><th>Steps and expected evidence</th></tr>
+<tr><td>---</td><td>---</td></tr>
+<tr><td>Identify the toolchain</td><td><code>zenox --version</code>, <code>znx --version</code> and both bootstrap stages print <code>Zenox 0.6.2</code>.</td></tr>
+<tr><td>Start small</td><td><code>zenox run -e &quot;print(6 * 7)&quot;</code> prints <code>42</code>. In <code>zenox start</code>, enter <code>print(42)</code>, then <code>.save demo.znx</code> and <code>.exit</code>.</td></tr>
+<tr><td>Check limits</td><td>Without a project manifest, <code>zenox start</code> shows <code>Tokens: Unlimited and RAM: Unlimited</code>. Zenox Shell shows <code>Solo Mode: Unlimited</code>. Check parent folders and explicit environment limits before diagnosing a smaller budget.</td></tr>
+<tr><td>Work on a project</td><td>Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package &amp; Vault Manager manages local keys, signatures and packages.</td></tr>
+<tr><td>Verify permissions</td><td>Create a disposable project with <code>zenox init demo</code> and enter it. Run <code>zenox vault keygen</code>, <code>zenox vault sign</code>, then <code>zenox vault verify</code>. The ML-DSA-65 signature covers policy. A UTF-8 BOM before the first section is accepted. Keep private keys out of packages.</td></tr>
+<tr><td>Check an installation</td><td><code>zenox doctor --offline --json</code> reports local checks. Run <code>zenox doctor</code> for release reachability. <code>zenox upgrade --check</code> checks availability and <code>zenox upgrade</code> applies a verified release.</td></tr>
+<tr><td>Prepare evidence</td><td><code>zenox audit-report --standard ai-safety --out audit.json</code> writes an evidence file. <code>zenox report demo.znx</code> prepares a report for review. Inspect it before sharing.</td></tr>
+</table></div>
+<h3>A local tool with an explicit boundary</h3>
+<p>Save the following tool in math.znx. In a second file, request the same MCP name as the client project&#x27;s vault binding. Set <code>allow_mcp</code> to a list containing the binding <code>math = /absolute/path/to/zenox mcp serve math.znx</code> using your actual executable path. Re-sign a signed vault after editing. Use <code>--allow-unsigned-vault</code> only for a deliberately unsigned development project. The client skips startup notices before the first JSON object. Keep protocol messages on stdout and diagnostics on stderr.</p>
+<pre class="zenox"><b>ZENOX</b><span class="kw">tool</span> <span class="fn">total</span>(<span class="name">a</span>: <span class="name">int</span>, <span class="name">b</span>: <span class="name">int</span>) -&gt; <span class="name">int</span>:
+    <span class="kw">return</span> <span class="name">a</span> + <span class="name">b</span></pre>
+<pre class="zenox"><b>ZENOX</b><span class="kw">@require</span>(<span class="name">mcp</span>=[<span class="str">&quot;math&quot;</span>])
+<span class="name">server</span> = <span class="fn">znx.mcp.connect</span>(<span class="str">&quot;math&quot;</span>)
+<span class="fn">print</span>(<span class="fn">server.call_tool</span>(<span class="str">&quot;total&quot;</span>, {<span class="str">&quot;a&quot;</span>: <span class="num">8</span>, <span class="str">&quot;b&quot;</span>: <span class="num">5</span>}))</pre>
+<pre class="text"><b>TEXT</b><span class="num">13</span></pre>
+<p>For a separate software attestation check, enable <code>allow_tee = true</code> in a test vault, sign it and run this file. <code>znx.tee.status</code> distinguishes the software provider from hardware-backed isolation. Never publish a sealing key or a private signing key.</p>
+<pre class="zenox"><b>ZENOX</b><span class="kw">@require</span>(<span class="name">tee</span>=<span class="num">true</span>)
+<span class="fn">print</span>(<span class="fn">znx.tee.status</span>().<span class="name">hardware_backed</span>)</pre>
+<pre class="text"><b>TEXT</b><span class="num">False</span></pre></section><section id="s33"><h2>26 • Quick reference by task</h2><p>Read a module row from left to right. For example, take <code>std.text</code> and <code>trim</code> to write <code>std.text.trim(&quot;  hello  &quot;)</code>. Use the module name in Zenox Docs to find examples. A listed name grants no authority. Check the active vault and host support before calling an external service.</p>
+<h3>Language building blocks</h3>
+<div class="table"><table>
+<tr><th>Intent</th><th>Syntax and behavior</th></tr>
+<tr><td>---</td><td>---</td></tr>
+<tr><td>Bind and select</td><td>Use = to bind a value, commas to unpack, [head, ...tail] to capture a remainder, [i] for a subscript and .field for a record. Use type and isinstance to inspect values.</td></tr>
+<tr><td>Transform</td><td>Arithmetic, comparisons, and/or/not, &amp;&amp;, double vertical bar and !, shifts and bitwise operators combine expressions. Dictionaries support union. Use fn(x) =&gt; x * 2 for a bounded callback, or a list or dictionary comprehension with for and if.</td></tr>
+<tr><td>Branch and repeat</td><td>if, elif, else if and else choose a branch. match and case support guards and a wildcard. Use for, each, repeat or while with break and continue. @label names a loop.</td></tr>
+<tr><td>Model values</td><td>enum defines constants or tagged alternatives. type names a type. interface lists requirements. schema validates fields on creation and assignment. Use def and return for functions, @requires and @ensures for contracts.</td></tr>
+<tr><td>Handle failure</td><td>Use try, catch, finally and raise. A postfix ? propagates failure in a function. defer schedules cleanup in the current function or script.</td></tr>
+<tr><td>Isolate effects</td><td>Use @require to narrow the manifest, with restrict to narrow a block, and with budget for local work limits. Top-level gain_access requires authorization in a signed project.</td></tr>
+<tr><td>Keep evidence</td><td>trace records provenance for why. Create snapshots with cv_cong, restore with cv_load, and combine with cv_merge. Use cause and intervene for causal models.</td></tr>
+<tr><td>Plan and coordinate</td><td>Use agent, prompt and tool for typed calls, goal with utility and reward for scoring, simulate for alternatives, swarm for multiple workers, and parallel for independent work. Use atomspace for facts and rules.</td></tr>
+<tr><td>Organize</td><td>import loads dependencies. test and bench name repeatable checks. @platform limits code to a target. view, signal and computed express reactive state.</td></tr>
+</table></div>
+<h3>Built-ins and control helpers</h3>
+<p><code>abs</code> · <code>all</code> · <code>allow</code> · <code>always</code> · <code>any</code> · <code>append</code> · <code>ask</code> · <code>atomic_int</code> · <code>bool</code> · <code>budget</code> · <code>cancel_token</code> · <code>channel</code> · <code>chr</code> · <code>computed</code> · <code>consensus</code> · <code>contains</code> · <code>count</code> · <code>cv_cong</code> · <code>cv_load</code> · <code>cv_merge</code> · <code>delete_item</code> · <code>deny</code> · <code>difference</code> · <code>endswith</code> · <code>enumerate</code> · <code>eventually</code> · <code>filter</code> · <code>find</code> · <code>float</code> · <code>guard</code> · <code>input</code> · <code>int</code> · <code>intersect</code> · <code>isinstance</code> · <code>join</code> · <code>keys</code> · <code>len</code> · <code>lower</code> · <code>map</code> · <code>max</code> · <code>mcp</code> · <code>merge</code> · <code>min</code> · <code>observation</code> · <code>open</code> · <code>ord</code> · <code>pad_left</code> · <code>pad_right</code> · <code>pop</code> · <code>pop_front</code> · <code>pow</code> · <code>print</code> · <code>push_front</code> · <code>range</code> · <code>read_file</code> · <code>recurse</code> · <code>recv</code> · <code>reduce</code> · <code>replace</code> · <code>reverse</code> · <code>round</code> · <code>score</code> · <code>send</code> · <code>set_item</code> · <code>shared_state</code> · <code>shell</code> · <code>signal</code> · <code>slice</code> · <code>sort</code> · <code>spawn_actor</code> · <code>split</code> · <code>sqrt</code> · <code>stage</code> · <code>startswith</code> · <code>str</code> · <code>strip</code> · <code>sum</code> · <code>sync</code> · <code>trim</code> · <code>type</code> · <code>type_of</code> · <code>union</code> · <code>unique</code> · <code>until</code> · <code>upper</code> · <code>values</code> · <code>weighted_vote</code> · <code>why</code> · <code>write_file</code> · <code>zip</code></p>
+<h3>Modules and members</h3>
+<div class="table"><table>
+<tr><th>Namespace</th><th>Names</th></tr>
+<tr><td>---</td><td>---</td></tr>
+<tr><td><code>std.audio</code></td><td>mix · play · tone · wav</td></tr>
+<tr><td><code>std.bio</code></td><td>align · dna · gc_content · rna · transcribe · translate</td></tr>
+<tr><td><code>std.bytes</code></td><td>from_str · new · read_u32_be · read_u32_le · to_str · write_u32_be · write_u32_le</td></tr>
+<tr><td><code>std.calculus</code></td><td>curl · diff_num · div · fft · grad · ifft · integrate · laplacian · ode_rk4 · ricci_step</td></tr>
+<tr><td><code>std.canvas</code></td><td>chart · line · new · png · rect · svg · text</td></tr>
+<tr><td><code>std.complex</code></td><td>abs · add · arg · conj · div · exp · l_series · log · mul · new · pow · sub · zeta</td></tr>
+<tr><td><code>std.decimal</code></td><td>add · div · mul · new · round · sub · to_str</td></tr>
+<tr><td><code>std.df</code></td><td>agg · collect · csv · filter · from_rows · group_by · join · jsonl · lazy · parse_csv · parse_jsonl · read_csv · read_jsonl · rows · select · series · sort_by · write_csv · write_jsonl</td></tr>
+<tr><td><code>std.ecs</code></td><td>query · set · spawn · world</td></tr>
+<tr><td><code>std.env</code></td><td>get · has</td></tr>
+<tr><td><code>std.fixed</code></td><td>add · div · mul · new · sub · to_float · to_str</td></tr>
+<tr><td><code>std.fs</code></td><td>append · exists · glob · list_dir · read · read_text · write</td></tr>
+<tr><td><code>std.graph</code></td><td>add_edge · betti_numbers · chromatic_bound · connected_components · euler_char · is_bipartite · new · shortest_path</td></tr>
+<tr><td><code>std.hdl</code></td><td>and_gate · circuit · dff · or_gate · simulate_cycles · to_verilog · to_vhdl · xor_gate</td></tr>
+<tr><td><code>std.io</code></td><td>print</td></tr>
+<tr><td><code>std.json</code></td><td>parse · stringify</td></tr>
+<tr><td><code>std.linalg</code></td><td>det · eigenvalues · expm · inv · norm · nullspace · rank · solve_linear · svd · trace</td></tr>
+<tr><td><code>std.math</code></td><td>abs · bernoulli · ceil · checked_add · checked_mul · checked_sub · choice · cos · cosine · cosine_sim · dot · e · elliptic_add · elliptic_mul · elliptic_order_mod_p · exp · factorize · floor · gcd · is_prime · lcm · legendre_symbol · log · max · mean · min · mobius · mod_inv · mod_pow · next_prime · normalize · pi · pow · prime_pi · rand_float · rand_int · round · saturating_add · saturating_sub · shuffle · sin · sqrt · std_dev · tan · top_k · totient · von_mangoldt · wrapping_add</td></tr>
+<tr><td><code>std.net</code></td><td>delete · get · json · post · put · serve · stream · tcp · udp</td></tr>
+<tr><td><code>std.neuro</code></td><td>lif · lif_step · stdp</td></tr>
+<tr><td><code>std.numtheory</code></td><td>bernoulli · elliptic_add · elliptic_mul · elliptic_order_mod_p · factorize · gcd · is_prime · lcm · legendre_symbol · mobius · mod_inv · mod_pow · next_prime · prime_pi · totient · von_mangoldt</td></tr>
+<tr><td><code>std.parquet</code></td><td>decode · encode · read · write</td></tr>
+<tr><td><code>std.plan</code></td><td>astar · htn · mcts</td></tr>
+<tr><td><code>std.prob</code></td><td>infer · normal · observe · posterior · sample</td></tr>
+<tr><td><code>std.quantum</code></td><td>circuit · cx · h · measure · statevector · to_qasm · x</td></tr>
+<tr><td><code>std.sat</code></td><td>all_solutions · solve · unsat_core</td></tr>
+<tr><td><code>std.simd</code></td><td>dot · f32x4 · f32x8 · i32x4 · max · min · sum</td></tr>
+<tr><td><code>std.spatial</code></td><td>add · distance_3d · position · scene</td></tr>
+<tr><td><code>std.stats</code></td><td>mean · median · monte_carlo · normal · std · stdev · uniform · variance</td></tr>
+<tr><td><code>std.struct</code></td><td>pack · unpack</td></tr>
+<tr><td><code>std.sym</code></td><td>diff · expand · factor · poly_gcd · resultant · simplify · solve · substitute</td></tr>
+<tr><td><code>std.sys</code></td><td>args · exec · platform</td></tr>
+<tr><td><code>std.tensor</code></td><td>add · cosine · cosine_sim · cross_entropy · dot · gpu_matmul · matmul · mean · mse_loss · mul · normalize · ones · randn · relu · reshape · sigmoid · softmax · std_dev · top_k · train_step · transpose · zeros</td></tr>
+<tr><td><code>std.text</code></td><td>chunk · endswith · find · hash_sha3 · join · lower · regex · replace · split · startswith · strip · template · trim · upper</td></tr>
+<tr><td><code>std.time</code></td><td>elapsed_ms · format_date · iso_now · now_ms · sleep_ms · uptime_ms</td></tr>
+<tr><td><code>std.ui</code></td><td>button · column · html · row · text</td></tr>
+<tr><td><code>std.units</code></td><td>add · div · kg · meters · mul · seconds · sub · volts · watts</td></tr>
+<tr><td><code>znx.bridge</code></td><td>dotnet · jvm · node · python</td></tr>
+<tr><td><code>znx.cluster</code></td><td>map · submit</td></tr>
+<tr><td><code>znx.db</code></td><td>open</td></tr>
+<tr><td><code>znx.edge</code></td><td>load</td></tr>
+<tr><td><code>znx.eval</code></td><td>assert_schema · benchmark · exact_match · score_faithfulness</td></tr>
+<tr><td><code>znx.ffi</code></td><td>call</td></tr>
+<tr><td><code>znx.ground</code></td><td>observation</td></tr>
+<tr><td><code>znx.mcp</code></td><td>connect</td></tr>
+<tr><td><code>znx.memory</code></td><td>cv_cong · cv_load · cv_merge</td></tr>
+<tr><td><code>znx.rag</code></td><td>embed · index · rerank · search</td></tr>
+<tr><td><code>znx.sandbox</code></td><td>spawn_vm</td></tr>
+<tr><td><code>znx.sim</code></td><td>score</td></tr>
+<tr><td><code>znx.swarm</code></td><td>weighted_vote</td></tr>
+<tr><td><code>znx.synth</code></td><td>evolve · verify_candidate</td></tr>
+<tr><td><code>znx.tee</code></td><td>attest · seal · status · unseal</td></tr>
+<tr><td><code>znx.wasm</code></td><td>load</td></tr>
+</table></div>
+<h3>Permissions and commands</h3>
+<p>The vault sets bounds for net, fs, shell, env, MCP, TEE, bridges, FFI, GPU, RAM, disk, tokens and delegated gain_access. Use @require for an explicit subset. Validate the signature before relying on a project policy. Read and write only through approved paths. Inspect notebook data with the same care as script output.</p>
+<p>Use zenox --help to see the current command syntax. Run code with run, start, repl and notebook. Open studio, docs, manager or playground. Manage a project with init, add, install, publish, vault, vendor and sbom. Inspect code with check, fmt, ast-query, test, bench, prove, fuzz, profile, doc, migrate, lsp and dap. Build and move projects with build, snapshot, pack-assets, import-py, import-code and import-c. Use mcp serve, audit-report, report, bug, telemetry, doctor and upgrade for operations.</p></section></main>
 <script>document.querySelector('input').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('section').forEach((s,i)=>{s.hidden=!s.textContent.toLowerCase().includes(q);document.querySelectorAll('nav a')[i].style.display=s.hidden?'none':''})}</script></html>
