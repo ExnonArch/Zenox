@@ -7,7 +7,7 @@
     "url": "https://github.com/ExnonArch/Zenox",
     "source": "github"
   },
-  "version": "0.6.2",
+  "version": "0.7.0",
   "remotes": [
     {
       "type": "streamable-http",

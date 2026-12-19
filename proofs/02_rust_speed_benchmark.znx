@@ -1,0 +1,30 @@
+@require(net=False, fs="read_only", shell=False)
+# Time only the work. A slower host reports a miss instead of a false pass.
+# Fast doubling uses one recursive call per bit. Keep the signed project budget.
+def fib_pair(n: int):
+    if n == 0:
+        return [0, 1]
+    x, y = fib_pair(n // 2)
+    left = x * (2*y - x)
+    right = x*x + y*y
+    if n % 2 == 0:
+        return [left, right]
+    return [right, left + right]
+
+def fib(n: int) -> int:
+    return fib_pair(n)[0]
+start = std.time.now_ms()
+answer = fib(24)
+rec_ms = std.time.elapsed_ms(start)
+start = std.time.now_ms()
+# Count 2 directly and skip every even composite.
+prime_count = 1
+for i in range(3,10000,2):
+    if std.numtheory.is_prime(i):
+        prime_count = prime_count + 1
+loop_ms = std.time.elapsed_ms(start)
+guard(answer == 46368 and prime_count == 1229, "incorrect result")
+print("fib ms",rec_ms,"under 1",rec_ms < 1)
+print("loop ms",loop_ms,"under 15",loop_ms < 15)
+# PASS results 46368 1229
+print("PASS results",answer,prime_count)
