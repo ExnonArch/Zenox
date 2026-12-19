@@ -9,6 +9,22 @@ zenox_setup() (
     esac
     repo=ExnonArch/Zenox
     name=zenox-$platform.tar.gz
+    # Check the complete layout before an existing installation can be modified.
+    install_suite() {
+        payload=$1
+        shift
+        for path in bin/zenox bin/znx bin/rkm bin/zenox-stage2 bin/zenox-uninstall \
+                bin/zenox-shell bin/zenox-studio bin/zenox-notebooks bin/zenox-docs \
+                bin/zenox-manager bin/zenox-playground install.sh \
+                share/zenox/playground/index.html share/zenox/playground/zenox.wasm \
+                share/zenox/playground/styles.css share/zenox/playground/playground.bundle.js \
+                share/zenox/docs/ZENOX_COMPLETE_GUIDE.md share/zenox/docs/ZENOX_COMPLETE_GUIDE.html \
+                share/zenox/docs/ECOSYSTEM.md share/zenox/docs/CERTIFICATION.md \
+                share/zenox/docs/llms.txt share/zenox/docs/llms-full.txt; do
+            test -s "$payload/$path" || { echo "Incomplete Zenox suite: $path" >&2; return 1; }
+        done
+        sh "$payload/install.sh" --yes "$@"
+    }
     tmp=$(mktemp -d)
     trap 'rm -rf -- "$tmp"' EXIT
     case "$0" in
@@ -16,7 +32,7 @@ zenox_setup() (
         *) src=$tmp;;
     esac
     if [ -s "$src/bin/zenox" ] && [ -s "$src/install.sh" ]; then
-        sh "$src/install.sh" --yes "$@"
+        install_suite "$src" "$@"
         exit
     fi
     if [ -f "$src/../dist/$name" ]; then src=$src/../dist; fi
@@ -38,7 +54,6 @@ zenox_setup() (
     if [ "$(printf %s "$expected" | wc -c)" -ne 64 ] || [ "$actual" != "$expected" ]; then echo 'SHA3-256 mismatch. Installation cancelled.' >&2; exit 1; fi
     mkdir "$tmp/release"
     tar -xzf "$src/$name" -C "$tmp/release"
-    test -s "$tmp/release/share/zenox/playground/playground.bundle.js"
-    sh "$tmp/release/install.sh" --yes "$@"
+    install_suite "$tmp/release" "$@"
 )
 zenox_setup "$@"

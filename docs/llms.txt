@@ -6,13 +6,14 @@
 - [Full text for coding assistants](llms-full.txt)
 - [Training notebook](examples/training.znxnb)
 
-Zenox 0.4.0 supports decimal operators with integers, pure schema multiplication and division, strip and std.text helpers, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. Use zenox upgrade --check --release-dir DIR for offline verification and zenox fuzz --differential DIR to compare engines. See section 21.
+Zenox 0.5.0 supports decimal operators with integers, pure schema multiplication and division, strip and std.text helpers, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. Use zenox upgrade --check --release-dir DIR for offline verification and zenox fuzz --differential DIR to compare engines. See section 21.
 
 Desktop search • Find the six applications in Start, the Linux applications menu or Spotlight. Installers leave the Desktop clear. See section 19 for --allow-unsigned-vault propagation to local Zenox MCP stdio servers and MCP/TEE editor signatures.
-Installation and maintenance • Run zenox upgrade --check or zenox upgrade --version v0.4.0. zenox --version checks a daily cache. Use Installed Apps on Windows, zenox-uninstall for archives, apt remove zenox for Debian or sudo /usr/local/bin/zenox-uninstall for macOS packages. See section 18 for authenticated private downloads.
+Health checks • Run zenox doctor to inspect PATH, desktop launchers, Stage-2 integrity, docs, Playground, vault, associations and release access. Use zenox doctor --offline --json in CI. A failed integrity check returns exit code 1.
+Installation and maintenance • Run zenox upgrade --check or zenox upgrade --version v0.5.0. zenox --version checks a daily cache. Use Installed Apps on Windows, zenox-uninstall for archives, apt remove zenox for Debian or sudo /usr/local/bin/zenox-uninstall for macOS packages. See section 18 for authenticated private downloads.
 Windows public installation • irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex
 Linux and macOS public installation • curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
-Tooling • zenox mcp serve FILE, zenox report FILE, zenox bug and zenox telemetry status. Review drafts before sharing.
+Tooling • zenox mcp serve FILE, zenox report FILE, zenox bug and zenox telemetry status. Use --open for a pre-filled compiler issue. Review drafts before sharing. Telemetry defaults to off. Compare engines with zenox fuzz --differential DIR.
 
 The first lesson starts with printing a value. Work through it before selecting a domain below.
 ## Lesson 0 • Absolute basics
@@ -307,6 +308,6 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [18 • Install, update and remove the desktop suite](ZENOX_COMPLETE_GUIDE.html#s25)
 - [19 • Connect a tool or notebook](ZENOX_COMPLETE_GUIDE.html#s26)
 - [20 • Report a problem privately](ZENOX_COMPLETE_GUIDE.html#s27)
-- [21 • Exact amounts and everyday helpers in 0.4.0](ZENOX_COMPLETE_GUIDE.html#s28)
+- [21 • Exact amounts and everyday helpers in 0.5.0](ZENOX_COMPLETE_GUIDE.html#s28)
 - [22 • Try a program before you create a file](ZENOX_COMPLETE_GUIDE.html#s29)
 - [23 • Formatting, operators and interactive sessions](ZENOX_COMPLETE_GUIDE.html#s30)
