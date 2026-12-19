@@ -1,59 +1,48 @@
 # Zenox 0.6.2 for macOS Universal
 
+Zenox is a language and desktop suite for typed agents, local data tools and interactive notebooks.
+
 ## Quick install
 
-Zenox is a language and desktop suite for building typed agents, local data tools and interactive notebooks. Start with the installer for your system or extract a portable ZIP and keep its folders together.
+Sign in to GitHub with an account that has access to this private repository. Click your installer to download it directly. No terminal is required.
 
-**Private access** · Sign in with `gh auth login` using a GitHub account that can read this repository. The first command in each section uses that session. The second command works when anonymous access is available. Review the [installation scripts](scripts/) before piping them to a shell. Each installer checks the release archive against SHA3-256.txt. Suite upgrades also authenticate the inventory with ML-DSA-65.
+| System | Install Zenox | Portable ZIP |
+| --- | --- | --- |
+| macOS · Apple Silicon and Intel | [Mac installer (.pkg)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-0.6.2-macos-universal.pkg) · [Mac archive (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal.tar.gz) | [Mac ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal-portable.zip) |
+| Windows x64 | [Windows setup (.exe)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-setup-windows-x64.exe) | [Windows ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-windows-x64-portable.zip) |
+| Linux x64 | [Debian / Ubuntu / Kali (.deb)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox_0.6.2_amd64.deb) · [Other Linux (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64.tar.gz) | [Linux ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64-portable.zip) |
 
-### macOS Universal
+[All platforms](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-complete-bundle.zip) · [Windows CLI](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-native-windows-x86_64.zip) · [VS Code extension](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/vscode-zenox-0.6.2.vsix) · [SHA3-256 checksums](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.txt) · [Signature](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.sig)
+
+The macOS app uses ad-hoc signing. Apple has not notarized the package. Check the release digest and follow your organization's software policy.
+
+## Download from a terminal
+
+Sign in once with `gh auth login` using the free [GitHub CLI](https://cli.github.com/). Copy **one** command below. It saves the latest release for your system in the current folder. Open the downloaded installer or [install directly from the terminal](#install-update-and-remove-the-desktop-suite).
+
+**macOS**
 
 ```sh
-gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
+gh release download -R ExnonArch/Zenox -p "*.pkg"
 ```
 
-<details><summary>One-line install for public access</summary>
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
-```
-</details>
-
-[zenox-0.6.2-macos-universal.pkg](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-0.6.2-macos-universal.pkg) · [zenox-macos-universal.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal.tar.gz) · [zenox-macos-universal-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal-portable.zip)
-
-### Windows x64 · PowerShell
+**Windows x64**
 
 ```powershell
-(gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.ps1 | Out-String) | iex
+gh release download -R ExnonArch/Zenox -p "*.exe"
 ```
 
-<details><summary>One-line install for public access</summary>
-
-```powershell
-irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex
-```
-</details>
-
-[zenox-setup-windows-x64.exe](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-setup-windows-x64.exe) · [zenox-windows-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-windows-x64-portable.zip)
-
-### Linux x64
+**Debian, Ubuntu or Kali x64**
 
 ```sh
-gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
+gh release download -R ExnonArch/Zenox -p "*.deb"
 ```
 
-<details><summary>One-line install for public access</summary>
+**Other Linux x64**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh
+gh release download -R ExnonArch/Zenox -p "*linux*.tar.gz"
 ```
-</details>
-
-[zenox_0.6.2_amd64.deb](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox_0.6.2_amd64.deb) · [zenox-linux-x64.tar.gz](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64.tar.gz) · [zenox-linux-x64-portable.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64-portable.zip)
-
-[zenox-complete-bundle.zip](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-complete-bundle.zip) · [vscode-zenox-0.6.2.vsix](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/vscode-zenox-0.6.2.vsix) · [SHA3-256.txt](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.txt)
-
-The macOS application uses ad-hoc signing. The package is not Apple-notarized. Check the release digest and follow your organization's software policy. The ZIPs include an offline handbook and Playground. Use the extension bundled with your operating system.
 
 ## Your first Zenox program
 
@@ -95,7 +84,7 @@ Zenox software is licensed under [Apache 2.0](LICENSE-APACHE). The sample progra
 
 ## Install, update and remove the desktop suite
 
-The suite version is 0.6.2. The language engine reports 0.6.2. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+For automatic installation, run `gh auth login` once, then use the command for your platform. Review the [installer scripts](scripts/) before running them. Each checks the archive against `SHA3-256.txt`. Linux and macOS need OpenSSL with SHA3 or Python 3. Suite upgrades also verify the inventory with ML-DSA-65.
 
 **Windows x64** in PowerShell
 
@@ -103,19 +92,18 @@ The suite version is 0.6.2. The language engine reports 0.6.2. Review the instal
 (gh api -H "Accept: application/vnd.github.raw+json" repos/ExnonArch/Zenox/contents/scripts/get_zenox.ps1 | Out-String) | iex
 ```
 
-For anonymous access use `irm https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.ps1 | iex`.
-
-**Linux x64 and macOS on Intel or Apple Silicon** in a shell
+**Linux x64 and macOS** in a shell
 
 ```sh
 gh api -H 'Accept: application/vnd.github.raw+json' repos/ExnonArch/Zenox/contents/scripts/get_zenox.sh | sh
 ```
 
-For anonymous access use `curl -fsSL https://raw.githubusercontent.com/ExnonArch/Zenox/main/scripts/get_zenox.sh | sh`. The bootstrap checks the platform archive against SHA3-256.txt. On Unix this requires OpenSSL with SHA3 or Python 3. Restart your shell after installation. An extracted portable archive can also run directly.
+Restart your shell after installation. For a portable setup, extract the ZIP and keep its folders together.
 
 Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/data/`. The installation directory holds the binaries, desktop suite, Playground and handbook. Choose one installation method per machine.
 
 | Installation | Upgrade | Clean removal |
+| --- | --- | --- |
 | Windows setup | Run the wizard again. It uses the registered location. | Settings → Apps → Installed apps → Zenox → Uninstall. Use the original account and elevation. |
 | Linux or macOS archive | Run the installer again using the same account. | Run `~/.local/bin/zenox-uninstall`. |
 | Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
