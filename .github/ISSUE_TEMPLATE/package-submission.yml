@@ -1,0 +1,23 @@
+name: Community package submission
+description: Propose a small Zenox library for review
+title: "[Package] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Package name and license
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Example import, expected output and offline tests
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Required capabilities, dependencies and data handling
+      description: Include a public verification key fingerprint only. Never paste keys or tokens.
+    validations:
+      required: true

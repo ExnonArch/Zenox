@@ -1,6 +1,6 @@
 # Zenox | From first expression to a signed application
 
-Desktop Suite 0.6.2 · Zenox language v6 · Core 0.6.2 · VS Code extension 0.6.2
+Desktop Suite 0.7.0 · Zenox language v6 · Core 0.7.0 · VS Code extension 0.7.0
 
 Start by predicting the output of each example. Change one input, run it again, then explain the change with a test or a trace. The examples below show the exact program output inside the CLI dividers.
 
@@ -606,7 +606,7 @@ Beginner • Replace the invoice list with a JSON order. Add a failing test for 
 
 ## 18 • Install, update and remove the desktop suite
 
-The suite version is 0.6.2. The language engine reports 0.6.2. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+The suite version is 0.7.0. The language engine reports 0.7.0. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
 
 **Windows x64** in PowerShell
 
@@ -638,9 +638,9 @@ Use `zenox doctor --offline` to skip GitHub. Use `zenox doctor --offline --json`
 
 **Check an invoice.** `std.decimal.new("12.50") * 4 + std.decimal.new("18.25") * 2 == std.decimal.new("86.50")` evaluates to `True`. The operators `+`, `-`, `*`, `/` and numeric comparisons accept a decimal or an integer on either side. Construct decimal amounts from strings. A schema can implement `__add__`, `__sub__`, `__mul__`, `__div__` (or `__truediv__`) and `__eq__`. Use local bindings and deterministic `std.math` or `std.decimal` calls. File reads, network calls and random draws are rejected.
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.6.2` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.7.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.6.2 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.7.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## 19 • Connect a tool or notebook
 
@@ -681,7 +681,7 @@ With `--open`, the report pre-fills the compiler issue form. Check the redacted 
 
 With the Python wheel or a developer checkout and Stage-2 beside the CLI, run `zenox fuzz --differential rust/fuzz`. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.
 
-## 21 • Exact amounts and everyday helpers in 0.6.2
+## 21 • Exact amounts and everyday helpers in 0.7.0
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -714,7 +714,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 0.6.2`. Stage-2 reports `Zenox 0.6.2`. MCP advertises version 0.6.2. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 0.7.0`. Stage-2 reports `Zenox 0.7.0`. MCP advertises version 0.7.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -807,7 +807,7 @@ In a schema operator, bind local values and return one result. Keep the method d
 
 Interpolation runs with the same permissions as the surrounding code. The supported formatting options include alignment, zero padding, integer bases and fixed decimal precision. Width is bounded at 4096 characters and precision at 100 decimal places. Try `f"{42:04d}"` for `0042`. Enter a block manually or paste it into the terminal. Use `.history` to check what you recorded, then replay the saved file with `zenox run demo.znx`.
 
-## 24 • Verified field exercises for Zenox 0.6.2
+## 24 • Verified field exercises for Zenox 0.7.0
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -1083,7 +1083,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 0.6.2`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 0.7.0`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -1206,6 +1206,254 @@ Read a module row from left to right. For example, take `std.text` and `trim` to
 The vault sets bounds for net, fs, shell, env, MCP, TEE, bridges, FFI, GPU, RAM, disk, tokens and delegated gain_access. Use @require for an explicit subset. Validate the signature before relying on a project policy. Read and write only through approved paths. Inspect notebook data with the same care as script output.
 
 Use zenox --help to see the current command syntax. Run code with run, start, repl and notebook. Open studio, docs, manager or playground. Manage a project with init, add, install, publish, vault, vendor and sbom. Inspect code with check, fmt, ast-query, test, bench, prove, fuzz, profile, doc, migrate, lsp and dap. Build and move projects with build, snapshot, pack-assets, import-py, import-code and import-c. Use mcp serve, audit-report, report, bug, telemetry, doctor and upgrade for operations.
+
+## Why Use Zenox? (5 Reproducible Proofs)
+
+Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
+
+```console
+zenox --version
+zenox run -e "print(6 * 7)"
+zenox run proofs/run_all_proofs.znx
+```
+
+Expect `Zenox 0.7.0`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+
+| Run a file under `proofs/` | What it checks | Expected line |
+|---|---|---|
+| `01_zero_trust_sandbox.znx` | Four denied operations under narrowed permissions, checked without performing them | `PASS sandbox 4/4` |
+| `02_rust_speed_benchmark.znx` | Recursive fast doubling at 24 and a prime count below 10,000 | `PASS results 46368 1229` |
+| `03_exact_finance_decimal.znx` | Exact decimal arithmetic and comparison | `PASS decimal 0.30` |
+| `04_auditable_ai_provenance.znx` | Tracing, temporal checks and answer grounding | `PASS provenance LTL grounding` |
+| `05_local_sqlite_rag_mcp.znx` | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
+
+The benchmark separately prints elapsed times and whether each target was met. Millisecond counters can report zero for short work. Compare release builds on the same machine. To expose the last example to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
+
+## 27 • Working with missing data and typed states
+
+Optional access `?.` tolerates a missing object or field. `??` evaluates its fallback only for `None`, keeping zero and false. A `guard` binding takes its exit on a false value and keeps the successful binding in scope. Finish the failure branch with a control transfer.
+
+```znx
+def wait_time(config):
+    guard user = config else:
+        return 30
+    return user?.timeout ?? 10
+print(wait_time(None), wait_time({"timeout":0}), False ?? True)
+```
+
+```output
+30 0 False
+```
+
+Use an associated field to carry a value with a state. `if let` tests one case. When matching a known typed enum, cover each variant without guards or provide `case _:`. A guarded branch can fail and does not guarantee coverage.
+
+```znx
+enum JobState: Idle, Running(pct: int), Failed(reason: str)
+job = JobState.Running(75)
+if let JobState.Running(p) = job:
+    print(p)
+```
+
+```output
+75
+```
+
+Write the allowed errors after the return annotation. A declared caller propagating a fallible call with `?` must include its errors or handle them. Undeclared explicit raises fail preflight.
+
+```znx
+def positive(n: int) -> int throws ValueError:
+    if n < 0:
+        raise ValueError("negative")
+    return n
+def count(n: int) -> int throws ValueError:
+    return positive(n)?
+print(count(7))
+```
+
+```output
+7
+```
+
+### Less boilerplate for data processing
+
+Use `const` for a compile-time integer calculation or literal. `inline def` is a hint, with normal function semantics. Object destructuring binds named fields. A query expression filters then projects. Slices take a start, exclusive stop and nonzero step. Leave a bound blank to use the end in the direction of travel.
+
+```znx
+const SIZE = 2 + 3
+inline def twice(n):
+    return n * 2
+{host, port} = {"host":"dev", "port":42}
+xs = from x in [1,2,3] where x > 1 select twice(x)
+print(host, port, SIZE, xs[0], "abc"[::-1])
+```
+
+```output
+dev 42 5 4 cba
+```
+
+A generator can yield successive expressions or transform a range with a single loop. A consumer requests elements as it goes. A comprehension still stores its final list. Keep arbitrary nested generator control flow out of this release.
+
+```znx
+def values():
+    for i in range(7):
+        yield i * 2
+print(sum([n for n in values() if n > 8]))
+```
+
+```output
+22
+```
+
+For local SQL use a scoped database. The handle closes on exit including early exits. `query(db):` accepts a static SELECT with named parameters. The quote below stays inside a bound value. Do not interpolate SQL or use a parameter for a column name.
+
+```znx
+with znx.db.open(":memory:") as db:
+    hub = "x' OR 1=1"
+    rows = query(db): SELECT :hub AS value
+    print(rows[0]["value"])
+```
+
+```output
+x' OR 1=1
+```
+
+### Schema evolution and property changes
+
+Indent a `get:` block beneath a computed field. A `didSet:` block sees `oldValue` and `newValue` on assignment. Migrations use `old` to read the source. Supply every stored destination field and omit computed fields.
+
+```znx
+schema Old: value: int
+schema New:
+    value: int
+        didSet:
+            print(oldValue, newValue)
+    name: str
+    double: int
+        get:
+            return self.value * 2
+migrate Old -> New:
+    value = old.value
+    name = "ok"
+v = std.schema.migrate(Old(7), New)
+v.value = 8
+print(v.double, v.name)
+```
+
+```output
+7 8
+16 ok
+```
+
+### Bounded tasks, channels and retries
+
+Group independent `spawn` assignments together. They use a bounded parallel batch and synchronize before subsequent statements. `join()` reads a completed result. Use `select:` to check bounded channel readiness, with `case v = c.recv():` or `case c.send(value):`. Timeouts are milliseconds and never expand the enclosing budget. Browser execution has no native worker threads.
+
+```znx
+def work(i):
+    return i + 1
+h = spawn work(9)
+c = channel(1)
+c.send(h.join())
+select:
+    case v = c.recv():
+        print(v)
+    timeout 20:
+        print(0)
+```
+
+```output
+10
+```
+
+Use a stable operation key for `resilient`. Retries of a transient failure see changes made before failure. Choose `"exp"` or `"linear"` backoff. The native circuit breaker temporarily stops repeated failures. Completed keys are local to the session. A remote service must separately enforce deduplication across restarts.
+
+```znx
+n = 0
+resilient(retries=2, backoff="linear", timeout_ms=1000, idempotency_key="invoice-1"):
+    n = n + 1
+    if n < 2:
+        raise TimeoutError("retry")
+print(n)
+```
+
+```output
+2
+```
+
+## 28 • Check information flow, dimensions and replay
+
+Mark confidential bindings with `secret` or `pii` after the colon. `@secret` and `@pii` can precede bindings. Static checks follow explicit assignments and reject sensitive output. Mark a carefully reviewed sanitizing function with `@redactor`. A decorator cannot establish that the author's transformation really anonymizes data. Keep untrusted code outside the trust boundary and use the vault to restrict effects independently.
+
+```znx
+@redactor
+def mask(value: pii str) -> str:
+    return "MASKED"
+api: pii str = "sample"
+print(mask(api))
+```
+
+```output
+MASKED
+```
+
+Try `print(api)` instead to see the sensitive output diagnostic. Numeric unit tags disappear at runtime. Multiplication and division compose dimensions. Addition and comparison need matching tags. In particular, adding `std.decimal.new("50")<USD>` to `40<EUR>` fails with `UnitMismatchError`. Apply an explicit conversion with an approved rate first.
+
+```znx
+distance = 100.0<km>
+duration = 2.0<h>
+speed = distance / duration
+print(int(speed))
+```
+
+```output
+50
+```
+
+### Offline traces and development mode
+
+In a writable project use a fresh filename. This example prints `9`. Keep recordings private. They contain state, timing and observed results. Do not record confidential inputs.
+
+```text
+record("session.znxrec"):
+    x = 9
+print(std.debug.replay("session.znxrec")[0].state.x)
+```
+
+`zenox run --record demo.znxrec demo.znx` records the program. `zenox replay demo.znxrec --step 1` reconstructs the first state from the recorded changes. Replay inspects data offline without repeating network calls. It does not reconstruct unobserved inputs. `zenox run --hot demo.znx` watches a running development session. Change a function body and save. The native process verifies the replacement and retains globals, schema values and open database handles. Use `on_reload()` at top level or print a direct function result to observe the change. Restart after changing setup or permissions. The reported verification time excludes file polling.
+
+### Authenticated calls and offline mobile apps
+
+For a loopback test, use a dedicated signed project allowing network access. Both peers need the authorized signing identity. Keep private keys out of application code. Run the server first. This example serves one authenticated call. Signing authenticates the exchange without providing transport confidentiality.
+
+```text
+@require(net=True)
+@distributed
+def twice(x: int) -> int:
+    return 2 * x
+znx.mesh.serve(8765)
+```
+
+```text
+@require(net=True)
+print(znx.mesh.call("127.0.0.1:8765", "twice", [21]))
+```
+
+The client prints `42`. A missing network declaration or unsigned identity must fail. For a browser-only project use `zenox build --target pwa demo.znx -o site`. Serve the directory over HTTPS or localhost. Open the page, wait for the service worker to install and reload before testing offline. The exported program uses the bundled Wasm engine. A browser cannot open native sockets, load a vault signing key or execute host commands.
+
+### Community packages
+
+`zenox pkg install json_schema` resolves the bundled starter offline. The other starters are `csv_kit` for individual CSV records and `http_mock` for deterministic response objects. The mock makes no network requests. For external signed archives specify a trusted publisher and a registry directory or URL. Review the digest and capability bounds before installation. An import cannot grant permissions.
+
+```znx
+import json_schema
+from csv_kit import header
+import http_mock
+print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes").status)
+```
+
+```output
+True b 200
+```
 
 
 
