@@ -81,7 +81,17 @@ if ($MyInvocation.InvocationName -eq '.' -and $MyInvocation.MyCommand.Path) { re
             $payload=Join-Path $dir 'release'
             Expand-Archive -LiteralPath "$source\$name" -DestinationPath $payload
         }
-        if (!(Test-Path -LiteralPath "$payload\playground\playground.bundle.js")) {throw 'Missing compiled Playground.'}
+        $required = @(
+            'zenox.exe','znx.exe','rkm.exe','zenox-stage2.exe','install.ps1','uninstall.ps1','wizard_install.ps1',
+            'zenox-shell.exe','zenox-studio.exe','zenox-notebooks.exe','zenox-docs.exe','zenox-manager.exe','zenox-playground.exe',
+            'playground\index.html','playground\zenox.wasm','playground\playground.bundle.js','playground\styles.css',
+            'docs\ZENOX_COMPLETE_GUIDE.md','docs\ZENOX_COMPLETE_GUIDE.html','docs\ECOSYSTEM.md','docs\CERTIFICATION.md',
+            'docs\llms.txt','docs\llms-full.txt'
+        )
+        foreach ($file in $required) {
+            $item = Get-Item -LiteralPath (Join-Path $payload $file) -ErrorAction SilentlyContinue
+            if (!$item -or $item.PSIsContainer -or !$item.Length) {throw "Incomplete Zenox suite: $file"}
+        }
         & "$payload\install.ps1" -InstallDir $InstallDir -SkipPath:$SkipPath -SkipAssociations:$SkipAssociations -SkipVSCode:$SkipVSCode
     } finally {
         $resolved=(Resolve-Path -LiteralPath $dir).Path
