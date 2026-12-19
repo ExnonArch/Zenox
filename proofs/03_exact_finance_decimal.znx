@@ -1,0 +1,7 @@
+@require(net=False, fs="read_only", shell=False)
+a = std.decimal.new("0.1")
+b = std.decimal.new("0.2")
+c = std.decimal.new("0.3")
+guard(a+b == c and c-b == a and a*2 == b and b/2 == a, "decimal mismatch")
+# PASS decimal 0.30
+print("PASS decimal 0.30")

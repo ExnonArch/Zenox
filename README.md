@@ -1,4 +1,4 @@
-# Zenox 0.6.2 for macOS Universal
+# Zenox 0.7.0 for macOS Universal
 
 Zenox is a language and desktop suite for typed agents, local data tools and interactive notebooks.
 
@@ -8,11 +8,11 @@ Sign in to GitHub with an account that has access to this private repository. Cl
 
 | System | Install Zenox | Portable ZIP |
 | --- | --- | --- |
-| macOS · Apple Silicon and Intel | [Mac installer (.pkg)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-0.6.2-macos-universal.pkg) · [Mac archive (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal.tar.gz) | [Mac ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-macos-universal-portable.zip) |
-| Windows x64 | [Windows setup (.exe)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-setup-windows-x64.exe) | [Windows ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-windows-x64-portable.zip) |
-| Linux x64 | [Debian / Ubuntu / Kali (.deb)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox_0.6.2_amd64.deb) · [Other Linux (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64.tar.gz) | [Linux ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-linux-x64-portable.zip) |
+| macOS · Apple Silicon and Intel | [Mac installer (.pkg)](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-0.7.0-macos-universal.pkg) · [Mac archive (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-macos-universal.tar.gz) | [Mac ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-macos-universal-portable.zip) |
+| Windows x64 | [Windows setup (.exe)](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-setup-windows-x64.exe) | [Windows ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-windows-x64-portable.zip) |
+| Linux x64 | [Debian / Ubuntu / Kali (.deb)](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox_0.7.0_amd64.deb) · [Other Linux (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-linux-x64.tar.gz) | [Linux ZIP](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-linux-x64-portable.zip) |
 
-[All platforms](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-complete-bundle.zip) · [Windows CLI](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/zenox-native-windows-x86_64.zip) · [VS Code extension](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/vscode-zenox-0.6.2.vsix) · [SHA3-256 checksums](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.txt) · [Signature](https://github.com/ExnonArch/Zenox/releases/download/v0.6.2/SHA3-256.sig)
+[All platforms](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-complete-bundle.zip) · [Windows CLI](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/zenox-native-windows-x86_64.zip) · [VS Code extension](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/vscode-zenox-0.7.0.vsix) · [SHA3-256 checksums](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/SHA3-256.txt) · [Signature](https://github.com/ExnonArch/Zenox/releases/download/v0.7.0/SHA3-256.sig)
 
 The macOS app uses ad-hoc signing. Apple has not notarized the package. Check the release digest and follow your organization's software policy.
 
@@ -109,9 +109,9 @@ Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/d
 | Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
 | macOS package | Install the next .pkg. The receipt is `dev.zenox.pkg.suite`. | Run `sudo /usr/local/bin/zenox-uninstall`. |
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.6.2` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v0.7.0` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.6.2 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v0.7.0 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## Connect a tool or notebook
 
@@ -148,7 +148,7 @@ Run `zenox report app.znx "Unexpected type error" --out issue.json` to inspect c
 
 After an internal compiler panic, use `zenox bug` to inspect the local crash report and `zenox bug --open` to open a draft. Report vulnerabilities privately. Error counting is off by default. Use `zenox telemetry on`, `zenox telemetry status` and `zenox telemetry off`. Counts stay in `~/.zenox/data/error-counts.json`.
 
-## Numeric and CLI updates in 0.6.2
+## Numeric and CLI updates in 0.7.0
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -181,7 +181,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 0.6.2`. Stage-2 reports `Zenox 0.6.2`. MCP advertises version 0.6.2. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 0.7.0`. Stage-2 reports `Zenox 0.7.0`. MCP advertises version 0.7.0. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -205,13 +205,13 @@ The result is `standard`. Replace `else if` with `elif` for exactly the same beh
 
 Top-level `defer` runs at script exit. Function-scoped `defer` runs on function exit. Each scope runs cleanups last-in, first-out, including on a cooperative Ctrl+C interrupt. Scripts and notebooks accept UTF-8, UTF-8 BOM and Windows-1252.
 
-## Zenox 0.6.2
+## Zenox 0.7.0
 
-Run `zenox --version` for the clean Zenox 0.6.2 banner. The terminal (`zenox start`), Zenox Shell and notebook kernel show `Tokens: Unlimited | RAM: Unlimited` by default, including in local workspaces with only file or network rules. Each explicit budget still applies independently. Signed vault ceilings, project permissions and operating system limits remain in force. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
+Run `zenox --version` for the clean Zenox 0.7.0 banner. The terminal (`zenox start`), Zenox Shell and notebook kernel show `Tokens: Unlimited | RAM: Unlimited` by default, including in local workspaces with only file or network rules. Each explicit budget still applies independently. Signed vault ceilings, project permissions and operating system limits remain in force. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
 
 Open [verified examples and the module index](docs/ZENOX_COMPLETE_GUIDE.md) at sections 24–26. Follow the ID alias through a schema, compare named and quoted goals, then try flat and alternative std.plan.htn delivery plans. The examples cover std.fixed.new with both scales, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. [Certification checks](docs/CERTIFICATION.md) distinguish a local Debian guest from the separate Mac runner.
 
-## Local tools in 0.6.2
+## Local tools in 0.7.0
 
 **Check the installation.** Run `zenox doctor` from the project you want to inspect. It checks PATH, all six launchers, the Stage-2 host and its SHA3-256 payload, the handbook, the offline Playground, the active vault and its dependencies, the default HTTPS browser, editor associations and the GitHub release channel. It never starts the inspected compiler or opens a URL in a browser.
 
@@ -231,3 +231,27 @@ Use `std.stats.std(values)` or `std.stats.stdev(values)` for population standard
 Use `zenox run -e "print(6 * 7)"` or `zenox run --eval "print(6 * 7)"` for a one-line program. For a longer session, launch `zenox start`, enter a block with four spaces per level and submit a blank line or `.run`. Save the successful statements and definitions with `.save demo.znx`. Run `.budget` to see your limits. Solo sessions and notebook kernels default to `Tokens: Unlimited | RAM: Unlimited`. A project vault or explicit Solo settings take precedence.
 
 Both `f"number:{name}"` and `f'sum={a + b}'` evaluate Zenox expressions. Use `{{` and `}}` for literal braces and `{value:.2f}` for two decimal places. Schema operators accept a matching record or a numeric right operand. Use `__div__` or its alias `__truediv__` for division. An empty HTN expansion such as `"pack": []` records a leaf action. Only a declared tool can execute it.
+
+## Why Use Zenox? (5 Reproducible Proofs)
+
+Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
+
+```console
+zenox --version
+zenox run -e "print(6 * 7)"
+zenox run proofs/run_all_proofs.znx
+```
+
+Expect `Zenox 0.7.0`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+
+| Run a file under `proofs/` | What it checks | Expected line |
+|---|---|---|
+| `01_zero_trust_sandbox.znx` | Four denied operations under narrowed permissions, checked without performing them | `PASS sandbox 4/4` |
+| `02_rust_speed_benchmark.znx` | Recursive fast doubling at 24 and a prime count below 10,000 | `PASS results 46368 1229` |
+| `03_exact_finance_decimal.znx` | Exact decimal arithmetic and comparison | `PASS decimal 0.30` |
+| `04_auditable_ai_provenance.znx` | Tracing, temporal checks and answer grounding | `PASS provenance LTL grounding` |
+| `05_local_sqlite_rag_mcp.znx` | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
+
+The benchmark separately prints elapsed times and whether each target was met. Millisecond counters can report zero for short work. Compare release builds on the same machine. To expose the last example to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
+
+See sections 27 and 28 of the [handbook](docs/ZENOX_COMPLETE_GUIDE.md) for the new language examples, authenticated calls and mobile builds.

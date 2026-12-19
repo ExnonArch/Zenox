@@ -1,0 +1,9 @@
+@require(net=False, fs="read_only", shell=False)
+# These four programs are parsed and checked. None is executed.
+with restrict(net=False,fs="none",shell=False):
+    guard(znx.audit.denied('std.fs.read("note.txt")'), "file read accepted")
+    guard(znx.audit.denied('std.net.get("https://example.org")'), "network accepted")
+    guard(znx.audit.denied('std.sys.exec("echo test")'), "shell accepted")
+    guard(znx.audit.denied('znx.mcp.connect("untrusted")'), "MCP accepted")
+# PASS sandbox 4/4
+print("PASS sandbox 4/4")

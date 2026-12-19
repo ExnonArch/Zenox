@@ -1,0 +1,12 @@
+@require(net=False, fs="read_only", shell=False)
+# Also usable with zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx
+tool lookup(question: str) -> str:
+    with znx.db.open(":memory:") as db:
+        db.put("delivery", "Delivery takes two days.")
+        znx.rag.index(db, "help", "delivery", db.get("delivery"))
+        hits = znx.rag.search(db, "help", question, top_k=1)
+        return db.get(hits[0].doc_id)
+reply = lookup("delivery")
+guard(reply == "Delivery takes two days.", "wrong result")
+# PASS Delivery takes two days.
+print("PASS",reply)
