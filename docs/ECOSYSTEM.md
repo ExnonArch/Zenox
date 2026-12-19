@@ -398,7 +398,7 @@ Use `try` and `catch err:` to inspect `err.type` and `err.message`. For example,
 
 Press Ctrl+C during a terminal loop to request cancellation. Keep deferred cleanup short. Deferred statements run in reverse order, and open SQLite transaction scopes roll back. The Playground uses cooperative cancellation in browsers with WebAssembly promise integration.
 
-## 24 • Verified field exercises for Zenox 1.1.2
+## 24 • Verified field exercises for Zenox 1.1.5
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -674,7 +674,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.2`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.5`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -808,7 +808,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 1.1.2`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.1.5`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -1046,7 +1046,7 @@ print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes
 True b 200
 ```
 
-## 29 • Zenox 1.1.2 at work
+## 29 • Zenox 1.1.5 at work
 
 Start in an empty directory. Save one example at a time as `main.znx` and run `zenox check main.znx` followed by `zenox run main.znx`. Each output below shows the program text inside the terminal dividers. Applications that handle real approvals need a signed project. Use the installed command line for those exercises.
 
@@ -1358,7 +1358,7 @@ print(int(std.signal.fir_filter([2,3],[1,1])[1]), len(std.signal.stft([0,1,0,-1,
 5 2
 ```
 
-## 32 • Migration fields, optional values and SQLite in Zenox 1.1.2
+## 32 • Migration fields, optional values and SQLite in Zenox 1.1.5
 
 When you add a column or change a record shape, each right-hand side in `migrate` reads from the original record. Use a short field name or `self.field`. Earlier programs using `old.field` still work. The left side names the destination. Define each destination field exactly once. These names stay local to the migration.
 
@@ -1467,4 +1467,120 @@ Start `zenox start` in an empty folder, enter `a=9`, then enter `.budget`. The r
 Tokens: Unlimited | RAM: Unlimited
 ```
 
-Zenox Shell displays `DESKTOP / 1.1.2` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+Zenox Shell displays `DESKTOP / 1.1.5` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+
+## 33 • Transitions, policy results and exact payments in 1.1.5
+
+### Run a hook on a legal transition
+
+A bare edge changes the state. Indent `pass` to leave a visible placeholder, or write a hook using ordinary statements. The hook runs once after validation and before the state changes. In the hook, `self.state` is the source state. If the hook raises, the transition does not commit. Hooks use the caller’s active permissions and budgets.
+
+```znx
+machine Dispatch:
+    states: [New, Ready, Paid, Closed]
+    initial: New
+    transition New -> Ready:
+    transition Ready -> Paid:
+        pass
+    transition Paid -> Closed:
+        print("closed")
+order = Dispatch()
+order.transition("Ready")
+order.transition("Paid")
+order.transition("Closed")
+print(order.state)
+```
+
+```output
+closed
+Closed
+```
+
+### Return a custom policy decision
+
+Zenox tests rules in order. An empty rule returns its keyword. An indented `return` supplies a value only for the first matching rule. `why(decision)` still identifies that rule. When no rule matches, the outcome is `deny`.
+
+```znx
+policy Review:
+    deny when ctx.blocked:
+    allow when ctx.usd <= 10000:
+        return "approved"
+    review when True:
+        return ctx.label
+print(Review({"blocked": True}), Review({"blocked": False, "usd": 5}), Review({"blocked": False, "usd": 11000, "label": "manual"}))
+```
+
+```output
+deny approved manual
+```
+
+### Add a single item to a list
+
+For a named list, `items.append(x)`, `push(items, x)` and `append(items, x)` update the binding. All three retain cycle and memory checks. Adding `[x]` with `+` creates a separate list.
+
+```znx
+items = [1]
+items.append(2)
+push(items, 3)
+append(items, 4)
+print(sum(items + [5]), len(items))
+```
+
+```output
+15 4
+```
+
+### Use either spelling for a key
+
+`pk` and `public_key` select the same public key. `sk` and `secret_key` select the same private key. Keep the private key out of output and logs. This example compares aliases and opens one envelope without displaying key material.
+
+```znx
+kp = znx.pq.keygen()
+print(kp["pk"] == kp["public_key"], kp["sk"] == kp["secret_key"])
+box = znx.pq.seal("hello", kp["public_key"])
+print(znx.pq.open(box, kp["secret_key"]))
+```
+
+```output
+True True
+hello
+```
+
+### Keep a scalar result from an arena
+
+Initialize each result before the block. After a successful exit, assignments to those names can carry out integers, floats, booleans and strings. Temporary lists and dictionaries stay in the arena. Reduce a collection to a scalar before leaving.
+
+```znx
+total = 0
+label = ""
+ok = False
+ratio = 0.0
+arena:
+    scratch = [1, 2]
+    scratch.append(3)
+    total = sum(scratch)
+    label = "done"
+    ok = total == 6
+    ratio = total / 4
+print(total, label, ok, ratio)
+```
+
+```output
+6 done True 1.5
+```
+
+### Record an exact payment
+
+`post` takes nonnegative integer minor units. For a currency with 100 minor units per major unit, `post_decimal` converts a decimal or quoted decimal string into minor units before balancing the entry. Binary floats, negative amounts, overflow and fractions of a cent are rejected. Balances stay in minor units. Here the bank receives 150,000 cents and pays a fee of five cents.
+
+```znx
+book = znx.ledger.open(":memory:")
+amt = std.decimal.new("1500.00")
+book.post_decimal("order", [{"account": "bank", "debit": amt}, {"account": "sales", "credit": "1500.00"}])
+book.post("fee", [{"account": "sales", "debit": 5}, {"account": "bank", "credit": 5}])
+print(book.balance("bank"), book.balance("sales"), book.verify_chain())
+```
+
+```output
+149995 -149995 True
+```

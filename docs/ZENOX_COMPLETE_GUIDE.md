@@ -1,6 +1,6 @@
 # Zenox | From first expression to a signed application
 
-Desktop Suite 1.1.2 · Zenox language v6 · Core 1.1.2 · VS Code extension 1.1.2
+Desktop Suite 1.1.5 · Zenox language v6 · Core 1.1.5 · VS Code extension 1.1.5
 
 Start by predicting the output of each example. Change one input, run it again, then explain the change with a test or a trace. The examples below show the exact program output inside the CLI dividers.
 
@@ -606,7 +606,7 @@ Beginner • Replace the invoice list with a JSON order. Add a failing test for 
 
 ## 18 • Install, update and remove the desktop suite
 
-The suite version is 1.1.2. The language engine reports 1.1.2. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
+The suite version is 1.1.5. The language engine reports 1.1.5. Review the installer before running it. While the repository is private, sign in with `gh auth login` and use the authenticated command for your platform. Anonymous downloads require a public release.
 
 **Windows x64** in PowerShell
 
@@ -638,9 +638,9 @@ Use `zenox doctor --offline` to skip GitHub. Use `zenox doctor --offline --json`
 
 **Check an invoice.** `std.decimal.new("12.50") * 4 + std.decimal.new("18.25") * 2 == std.decimal.new("86.50")` evaluates to `True`. The operators `+`, `-`, `*`, `/` and numeric comparisons accept a decimal or an integer on either side. Construct decimal amounts from strings. A schema can implement `__add__`, `__sub__`, `__mul__`, `__div__` (or `__truediv__`) and `__eq__`. Use local bindings and deterministic `std.math` or `std.decimal` calls. File reads, network calls and random draws are rejected.
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v1.1.2` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v1.1.5` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v1.1.2 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v1.1.5 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## 19 • Connect a tool or notebook
 
@@ -681,7 +681,7 @@ With `--open`, the report pre-fills the compiler issue form. Check the redacted 
 
 With the Python wheel or a developer checkout and Stage-2 beside the CLI, run `zenox fuzz --differential rust/fuzz`. The harness generates bounded test programs and compares output, normalized diagnostic locations and sandbox verdicts across Rust, Python and Stage-2.
 
-## 21 • Exact amounts and everyday helpers in 1.1.2
+## 21 • Exact amounts and everyday helpers in 1.1.5
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -714,7 +714,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 1.1.2`. Stage-2 reports `Zenox 1.1.2`. MCP advertises version 1.1.2. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 1.1.5`. Stage-2 reports `Zenox 1.1.5`. MCP advertises version 1.1.5. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -807,7 +807,7 @@ In a schema operator, bind local values and return one result. Keep the method d
 
 Interpolation runs with the same permissions as the surrounding code. The supported formatting options include alignment, zero padding, integer bases and fixed decimal precision. Width is bounded at 4096 characters and precision at 100 decimal places. Try `f"{42:04d}"` for `0042`. Enter a block manually or paste it into the terminal. Use `.history` to check what you recorded, then replay the saved file with `zenox run demo.znx`.
 
-## 24 • Verified field exercises for Zenox 1.1.2
+## 24 • Verified field exercises for Zenox 1.1.5
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -1083,7 +1083,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.2`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.1.5`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -1217,7 +1217,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 1.1.2`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.1.5`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -1455,7 +1455,7 @@ print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes
 True b 200
 ```
 
-## 29 • Zenox 1.1.2 at work
+## 29 • Zenox 1.1.5 at work
 
 Start in an empty directory. Save one example at a time as `main.znx` and run `zenox check main.znx` followed by `zenox run main.znx`. Each output below shows the program text inside the terminal dividers. Applications that handle real approvals need a signed project. Use the installed command line for those exercises.
 
@@ -1767,7 +1767,7 @@ print(int(std.signal.fir_filter([2,3],[1,1])[1]), len(std.signal.stft([0,1,0,-1,
 5 2
 ```
 
-## 32 • Migration fields, optional values and SQLite in Zenox 1.1.2
+## 32 • Migration fields, optional values and SQLite in Zenox 1.1.5
 
 When you add a column or change a record shape, each right-hand side in `migrate` reads from the original record. Use a short field name or `self.field`. Earlier programs using `old.field` still work. The left side names the destination. Define each destination field exactly once. These names stay local to the migration.
 
@@ -1876,4 +1876,120 @@ Start `zenox start` in an empty folder, enter `a=9`, then enter `.budget`. The r
 Tokens: Unlimited | RAM: Unlimited
 ```
 
-Zenox Shell displays `DESKTOP / 1.1.2` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+Zenox Shell displays `DESKTOP / 1.1.5` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+
+## 33 • Transitions, policy results and exact payments in 1.1.5
+
+### Run a hook on a legal transition
+
+A bare edge changes the state. Indent `pass` to leave a visible placeholder, or write a hook using ordinary statements. The hook runs once after validation and before the state changes. In the hook, `self.state` is the source state. If the hook raises, the transition does not commit. Hooks use the caller’s active permissions and budgets.
+
+```znx
+machine Dispatch:
+    states: [New, Ready, Paid, Closed]
+    initial: New
+    transition New -> Ready:
+    transition Ready -> Paid:
+        pass
+    transition Paid -> Closed:
+        print("closed")
+order = Dispatch()
+order.transition("Ready")
+order.transition("Paid")
+order.transition("Closed")
+print(order.state)
+```
+
+```output
+closed
+Closed
+```
+
+### Return a custom policy decision
+
+Zenox tests rules in order. An empty rule returns its keyword. An indented `return` supplies a value only for the first matching rule. `why(decision)` still identifies that rule. When no rule matches, the outcome is `deny`.
+
+```znx
+policy Review:
+    deny when ctx.blocked:
+    allow when ctx.usd <= 10000:
+        return "approved"
+    review when True:
+        return ctx.label
+print(Review({"blocked": True}), Review({"blocked": False, "usd": 5}), Review({"blocked": False, "usd": 11000, "label": "manual"}))
+```
+
+```output
+deny approved manual
+```
+
+### Add a single item to a list
+
+For a named list, `items.append(x)`, `push(items, x)` and `append(items, x)` update the binding. All three retain cycle and memory checks. Adding `[x]` with `+` creates a separate list.
+
+```znx
+items = [1]
+items.append(2)
+push(items, 3)
+append(items, 4)
+print(sum(items + [5]), len(items))
+```
+
+```output
+15 4
+```
+
+### Use either spelling for a key
+
+`pk` and `public_key` select the same public key. `sk` and `secret_key` select the same private key. Keep the private key out of output and logs. This example compares aliases and opens one envelope without displaying key material.
+
+```znx
+kp = znx.pq.keygen()
+print(kp["pk"] == kp["public_key"], kp["sk"] == kp["secret_key"])
+box = znx.pq.seal("hello", kp["public_key"])
+print(znx.pq.open(box, kp["secret_key"]))
+```
+
+```output
+True True
+hello
+```
+
+### Keep a scalar result from an arena
+
+Initialize each result before the block. After a successful exit, assignments to those names can carry out integers, floats, booleans and strings. Temporary lists and dictionaries stay in the arena. Reduce a collection to a scalar before leaving.
+
+```znx
+total = 0
+label = ""
+ok = False
+ratio = 0.0
+arena:
+    scratch = [1, 2]
+    scratch.append(3)
+    total = sum(scratch)
+    label = "done"
+    ok = total == 6
+    ratio = total / 4
+print(total, label, ok, ratio)
+```
+
+```output
+6 done True 1.5
+```
+
+### Record an exact payment
+
+`post` takes nonnegative integer minor units. For a currency with 100 minor units per major unit, `post_decimal` converts a decimal or quoted decimal string into minor units before balancing the entry. Binary floats, negative amounts, overflow and fractions of a cent are rejected. Balances stay in minor units. Here the bank receives 150,000 cents and pays a fee of five cents.
+
+```znx
+book = znx.ledger.open(":memory:")
+amt = std.decimal.new("1500.00")
+book.post_decimal("order", [{"account": "bank", "debit": amt}, {"account": "sales", "credit": "1500.00"}])
+book.post("fee", [{"account": "sales", "debit": 5}, {"account": "bank", "credit": 5}])
+print(book.balance("bank"), book.balance("sales"), book.verify_chain())
+```
+
+```output
+149995 -149995 True
+```
