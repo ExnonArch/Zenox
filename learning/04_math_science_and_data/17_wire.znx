@@ -1,0 +1,5 @@
+# Round-trip the sequence number and message length.
+wire = std.struct.pack(">H I",[256,42])
+fields = std.struct.unpack(">HI",wire)
+print(fields[0],fields[1])
+# Output: 256 42

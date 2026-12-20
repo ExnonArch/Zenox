@@ -1,0 +1,5 @@
+# Read the latest three measurements, newest first.
+samples = [2,4,6,8]
+recent = samples[::-1][:3]
+print(join(recent, ","), "edoc"[::-1])
+# Output: 8,6,4 code

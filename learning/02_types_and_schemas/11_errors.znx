@@ -1,0 +1,15 @@
+# Propagate a declared error to the package boundary.
+def validate(n: int) -> int throws ValueError:
+    if n < 0:
+        raise ValueError("negative")
+    return n
+def quantity(n: int) -> int throws ValueError:
+    return validate(n)?
+try:
+    print(quantity(-1))
+catch ValueError:
+    print("invalid")
+finally:
+    print("finished")
+# Output: invalid
+# Output: finished

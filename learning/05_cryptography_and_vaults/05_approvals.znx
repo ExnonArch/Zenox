@@ -1,0 +1,6 @@
+# Authorize exactly one example amount using two detached signatures.
+@quorum(required=2,signers=["ops","finance"])
+def authorize_purchase(amount: int) -> int:
+    return amount
+print(authorize_purchase(750))
+# Output: 750

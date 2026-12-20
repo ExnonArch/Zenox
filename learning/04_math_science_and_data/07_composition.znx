@@ -1,0 +1,5 @@
+# Count the fraction of G and C letters in a toy string.
+letters = "ACGT"
+fraction = std.bio.gc_content(letters)
+print(fraction == 0.5)
+# Output: True

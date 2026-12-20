@@ -1,0 +1,6 @@
+# An untrusted candidate cannot acquire the entry script's authority.
+candidate = "def f(x):\n    gain_access(net=false)\n    return x"
+review = znx.synth.verify_candidate(candidate,[[7,7]])
+guard(contains(review.error,"SecurityViolation"),"Expected an authority violation")
+print("Accepted",review.valid)
+# Output: Accepted False

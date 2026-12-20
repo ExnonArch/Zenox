@@ -1,0 +1,7 @@
+# Constrain both the input and output of a discount.
+def sale(price: int) -> int:
+    requires price >= 0
+    ensures result <= price
+    return price * 8 // 10
+print(sale(100))
+# Output: 80

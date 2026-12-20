@@ -1,0 +1,5 @@
+# Turn a line of text into a reading and a validity flag.
+count_text = "12"
+volts = float("2.5")
+print(str(int(count_text)), f"{volts:.2f}", bool(0), isinstance(volts, "float"))
+# Output: 12 2.50 False True

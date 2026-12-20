@@ -1,0 +1,15 @@
+# Implement pure value operators for integer cents.
+schema Cash:
+    cents: int
+    def __add__(self, other):
+        return Cash(self.cents + other.cents)
+    def __sub__(self, other):
+        return Cash(self.cents - other.cents)
+    def __mul__(self, other):
+        return Cash(self.cents * other)
+    def __div__(self, other):
+        return Cash(int(self.cents / other))
+    def __eq__(self, other):
+        return self.cents == other.cents
+print(((Cash(120)+Cash(10)-Cash(5))*4)/2 == Cash(250))
+# Output: True

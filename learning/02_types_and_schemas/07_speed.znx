@@ -1,0 +1,5 @@
+# Derive km/h from kilometres and hours. Keep m/s on a separate axis.
+cruise = 120.0<km> / 2.0<h>
+approach = 30.0<m> / 3.0<s>
+print(int(cruise),int(approach))
+# Output: 60 10

@@ -1,0 +1,4 @@
+# Enter Ada at the prompt to reproduce the greeting.
+visitor = trim(input("Name? "))
+std.io.print("Hello",visitor,type(visitor),type_of(visitor))
+# Output: Name? Hello Ada str str

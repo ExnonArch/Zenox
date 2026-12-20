@@ -1,0 +1,8 @@
+# Publish a fixed status for a secret instead of its contents.
+@secret
+token = "synthetic"
+@redactor
+def status(value: secret str) -> str:
+    return "configured"
+print(status(token))
+# Output: configured

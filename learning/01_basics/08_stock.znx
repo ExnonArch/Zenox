@@ -1,0 +1,11 @@
+# Count saleable items without counting a broken box.
+stock = [5,-1,4,0,8]
+total = 0
+for box in stock:
+    if box < 0:
+        continue
+    if box == 0:
+        break
+    total = total + box
+print(total)
+# Output: 9

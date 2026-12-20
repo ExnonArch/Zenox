@@ -1,0 +1,4 @@
+# Turn a delivery task into two primitive actions.
+plan = std.plan.htn("deliver",{"deliver":["pack","ship"],"pack":[],"ship":[]},0)
+print(join(plan.actions,","))
+# Output: pack,ship

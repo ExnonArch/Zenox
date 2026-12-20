@@ -1,0 +1,5 @@
+# Pair volunteers with shifts and select the second shift.
+pairs = zip(["Ali","Bia"],[1,2])
+active = {name:shift for name,shift in pairs if shift > 1}
+print(keys(active)[0], active["Bia"])
+# Output: Bia 2

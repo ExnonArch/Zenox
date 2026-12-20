@@ -1,0 +1,15 @@
+@require(net=false, shell=false)
+# Local evidence lookup. The tool is also the MCP endpoint for the desk agent.
+tool lookup(question: str) -> str:
+    with znx.db.open(":memory:") as kb:
+        kb.put("refund","A refund takes seven days.")
+        kb.put("dispatch","Dispatch is on Tuesday.")
+        for key in ["refund","dispatch"]:
+            znx.rag.index(kb,"help",key,kb.get(key))
+        ranked = znx.rag.search(kb,"help",question,top_k=1)
+        return kb.get(ranked[0].doc_id)
+answer = lookup("refund")
+faith = znx.eval.score_faithfulness(answer, ["A refund takes seven days."])
+guard(faith == 1, "Answer missing from evidence")
+print(answer, "Grounded", int(faith))
+# Output: A refund takes seven days. Grounded 1

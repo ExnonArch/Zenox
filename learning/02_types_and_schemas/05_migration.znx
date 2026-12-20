@@ -1,0 +1,10 @@
+# Migrate historical shipment records with a new tracking field.
+schema Old: id: int, kg: int
+schema New: id: int, kg: int, carrier: str
+migrate Old -> New:
+    id = id
+    kg = self.kg
+    carrier = "unassigned"
+record_v2 = std.schema.migrate(Old(19,7), New)
+print(record_v2.id,record_v2.kg,record_v2.carrier)
+# Output: 19 7 unassigned

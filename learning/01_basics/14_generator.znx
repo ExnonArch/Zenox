@@ -1,0 +1,6 @@
+# Generate one reading per request and keep only high values.
+def readings():
+    for i in range(7):
+        yield i * 2
+print(sum([v for v in readings() if v > 8]))
+# Output: 22

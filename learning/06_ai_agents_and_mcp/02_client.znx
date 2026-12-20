@@ -1,0 +1,6 @@
+# Call the neighbouring tool over MCP stdio and audit its answer.
+@require(mcp=["packing"],net=false)
+box = znx.mcp.connect("packing")
+tools = box.list_tools()
+print(tools[0].name,box.call_tool("cartons",{"units":59,"capacity":5}))
+# Output: cartons 12

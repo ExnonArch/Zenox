@@ -1,0 +1,5 @@
+# Check that the vault and the local block both forbid outside effects.
+@require(net=false,fs="none",shell=false)
+with restrict(fs="none",net=false,shell=false):
+    print(znx.audit.denied('std.fs.read("payroll")'),znx.audit.denied('std.sys.exec("echo x")'))
+# Output: True True

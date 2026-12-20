@@ -1,0 +1,5 @@
+# Reconcile bank and sales balances in integer minor units.
+book = znx.ledger.open(":memory:")
+book.post("tea-1",[{"account":"bank","debit":250},{"account":"sales","credit":250}])
+print(book.balance("bank"),book.balance("sales"),book.verify_chain())
+# Output: 250 -250 True

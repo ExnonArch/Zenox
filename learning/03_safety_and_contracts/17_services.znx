@@ -1,0 +1,4 @@
+# Test a service policy without running a VM, native library or remote job.
+@require(fs="none",net=false,shell=false)
+print(znx.audit.denied('znx.cluster.submit("remote","job",[])'),znx.audit.denied('znx.sandbox.spawn_vm("guest",[])'),znx.audit.denied('znx.ffi.call("lib","f",[])'))
+# Output: True True True

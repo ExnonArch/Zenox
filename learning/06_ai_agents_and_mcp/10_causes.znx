@@ -1,0 +1,7 @@
+# Use an intervention and validate a refreshed belief.
+cause Rain -> WetGround (strength=0.8)
+risk = intervene(Rain=True) -> query WetGround
+belief Ready = sync(observation(risk>0.5,0.95),refresh_ms=100,min_confidence=0.9)
+verify Ready else print("Replan")
+print(risk > 0.5)
+# Output: True

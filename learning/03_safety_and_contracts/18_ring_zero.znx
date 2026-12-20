@@ -1,0 +1,6 @@
+# Forbid network activity and bound memory before processing a batch.
+immutable policy Local:
+    enforce memory_ceiling('32MB')
+    deny net
+print(sum([3,4,5]))
+# Output: 12

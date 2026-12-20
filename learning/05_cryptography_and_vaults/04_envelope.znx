@@ -1,0 +1,5 @@
+# Recover a sealed message without printing either key.
+pair = znx.pq.keygen()
+sealed = znx.pq.seal("box ready",pair.pk)
+print(znx.pq.open(sealed,pair.sk))
+# Output: box ready

@@ -1,0 +1,5 @@
+# Subtract two weights of the same dimension.
+loaded = std.units.kg(5)
+tare = std.units.kg(2)
+print(int(std.units.sub(loaded,tare).value))
+# Output: 3

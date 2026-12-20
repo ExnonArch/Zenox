@@ -1,0 +1,5 @@
+# Use a missing setting's default while keeping zero.
+def timeout(settings):
+    return settings?.seconds ?? 30
+print(timeout(None), timeout({"seconds":0}))
+# Output: 30 0

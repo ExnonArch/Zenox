@@ -1,0 +1,6 @@
+# Calculate a bill exactly and compare it with the expected amount.
+price = std.decimal.new("12.50")
+fee = std.decimal.new("18.25")
+total = price * 4 + fee * 2
+print(total == std.decimal.new("86.50"))
+# Output: True

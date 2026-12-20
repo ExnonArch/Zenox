@@ -1,0 +1,5 @@
+# Flag a sudden rise in demand and forecast the next two points.
+import timeseries as ts
+demand = [0,0,0,9]
+print(ts.zscore_anomalies(demand,1.4)[0],len(ts.holt_forecast([1,2,3],0.5,0.5,2)))
+# Output: 3 2
