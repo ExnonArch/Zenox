@@ -1,0 +1,10 @@
+# Price pairs of shipments using the same tariff matrix.
+a = [[2,3],[4,5]]
+b = [[1,1],[1,1]]
+# Compare the aggregate with the sum of independently priced rows.
+costs = std.parallel.map_chunks([2,3,4,5],2,fn(row) => sum(row))
+assert sum(costs) == sum(std.simd.batch_dot(a,b))
+print(std.simd.batch_dot(a,b)[0]==5,std.tensor.batch_dot(a,b)[1]==9)
+print(std.simd.batch_cosine(a,a)[0]>0.999,std.tensor.batch_cosine(b,b)[1]>0.999)
+# Output: True True
+# Output: True True

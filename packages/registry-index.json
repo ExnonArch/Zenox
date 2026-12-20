@@ -60,8 +60,8 @@
     "sha3_256": "4a9057b09087c3501fde709d4659061de1caa4156a55654395e4416478699f5c"
   },
   "toml_lite": {
-    "version": "1.5.1",
-    "sha3_256": "88fecc6a6d677c286e96041debde631e4ea3dd0d1bc5a9e8b5ec0526897d8229"
+    "version": "1.6.2",
+    "sha3_256": "15d42f0c203bbc3ab5caa21f4df2dcaa479ae7ab4a3e8bc4cbb0810fcdb95a73"
   },
   "uuid_kit": {
     "version": "1.5.1",
@@ -92,7 +92,7 @@
     "sha3_256": "21d9d40103eef4951a18ceaa7692b695fd830c28e8e432633da74c0abd247383"
   },
   "qr_matrix": {
-    "version": "1.5.1",
-    "sha3_256": "aadb43a7fc63099aff8776d088706b99f3143a0de4fa07bfcba7eedd6c2332ad"
+    "version": "1.6.2",
+    "sha3_256": "b3d12889e96658f1438f9808b5435f721502939995fbb36cff345f4a8a9840f7"
   }
 }
