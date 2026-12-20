@@ -1,0 +1,62 @@
+# Spherical distance on Earth. Invert the half-angle by monotone bisection.
+def degrees(x):
+    return x * 0.017453292519943295
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    a = std.math.sin(degrees(lat2 - lat1) / 2)
+    b = std.math.sin(degrees(lon2 - lon1) / 2)
+    h = a*a + std.math.cos(degrees(lat1))*std.math.cos(degrees(lat2))*b*b
+    if h <= 0:
+        return 0.0
+    lo = 0.0
+    hi = 1.5707963267948966
+    for i in range(53):
+        mid = (hi + lo) / 2
+        s = std.math.sin(mid)
+        if s*s < h:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi)*6371.0088
+
+def point_in_polygon(lat, lon, polygon):
+    inside = False
+    j = len(polygon)-1
+    for i in range(len(polygon)):
+        a = polygon[i]
+        b = polygon[j]
+        if (a[0] > lat) != (b[0] > lat):
+            if lon < (b[1]-a[1])*(lat-a[0])/(b[0]-a[0])+a[1]:
+                inside = not inside
+        j = i
+    return inside
+
+def geohash_encode(lat, lon, precision):
+    guard(precision > 0 and precision <= 12, "invalid precision")
+    lo = [-180.0, -90.0]
+    hi = [180.0, 90.0]
+    coord = [lon, lat]
+    alphabet = "0123456789bcdefghjkmnpqrstuvwxyz"
+    code = ""
+    chunk = 0
+    for i in range(5*precision):
+        j = i % 2
+        mid = (lo[j]+hi[j])/2
+        chunk = chunk*2
+        if coord[j] >= mid:
+            chunk = chunk + 1
+            lo[j] = mid
+        else:
+            hi[j] = mid
+        if i % 5 == 4:
+            code = code + alphabet[chunk]
+            chunk = 0
+    return code
+
+def bounding_box(lat, lon, radius_km):
+    guard(radius_km >= 0, "negative radius")
+    dy = radius_km / 111.19508
+    dx = 180.0
+    if abs(lat)+dy < 90:
+        dx = min(180.0,dy/std.math.cos(degrees(abs(lat)+dy)))
+    return {"north": min(90.0,lat+dy), "south": max(-90.0,lat-dy), "east": lon+dx, "west": lon-dx}
