@@ -341,7 +341,24 @@ Expect `Zenox 1.5.1`, then `42`. The combined runner checks each answer and stop
 | [`05_local_sqlite_rag_mcp.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/05_local_sqlite_rag_mcp.znx) | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
 | [`06_sandboxed_pyimport.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/06_sandboxed_pyimport.znx) | Allow math and JSON, reject os and subprocess | `PASS math json native 10 denied 2` |
 
-Proof 2 times the same odd-divisor trial loop through one million in Zenox and local Python 3. Both must count 78,498 primes. The printed milliseconds exclude Python startup and vary by machine. The tiny Fibonacci check may round to zero. Only run reviewed files in this signed folder. The benchmark permits Python timeit, which executes the fixed Python source supplied by the benchmark. Proof 6 requests only math and json. To expose proof 5 to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
+### Counting primes through 1,000,000
+
+**60 ms in Zenox · 2,014.1 ms in CPython · 33.6× on this workload**
+
+| 14 runs on Windows 11 x64, Intel Core i7-1355U | Median | Range |
+|---|---:|---:|
+| Zenox native CLI, optimized development build | 60 ms | 56–83 ms |
+| CPython 3.14.6 | 2,014.1 ms | 1,995.0–2,080.1 ms |
+
+Both loops counted **78,498 primes** on every run. The speedup compares the two medians. Zenox calls its native `std.numtheory.is_prime` helper. CPython runs the equivalent loop in pure Python. Both test the same odd candidates and try odd divisors until the first factor or the square-root limit. The timings exclude startup. These results apply to trial division. A sieve uses a different algorithm.
+
+```sh
+zenox run proofs/02_rust_speed_benchmark.znx
+```
+
+The 1.5.1 installers predate this optimization. Timings vary with the build and machine. The command also runs the Python reference, so the complete command takes longer than the Zenox loop.
+
+The tiny Fibonacci check may round to zero. Only run reviewed files in this signed folder. The benchmark permits Python timeit, which executes the fixed Python source supplied by the benchmark. Proof 6 requests only math and json. To expose proof 5 to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
 
 ## New in Zenox 1.5.1
 
