@@ -1,0 +1,6 @@
+# Keep proof-only state out of the program.
+ghost first = 1
+static_assert first>=1
+port: int where port>=1 and port<=65535 = 8080
+print(port)
+# Output: 8080

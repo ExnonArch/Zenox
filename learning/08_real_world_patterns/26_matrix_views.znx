@@ -1,0 +1,7 @@
+# Sum readings from a bounded subset of the stations.
+a = [[2,3],[4,5]]
+v = std.tensor.view(a,1,1)
+print(std.tensor.sum_axis(v,1)[0]==9,std.simd.sum_axis(a,0)[1]==8)
+print(std.tensor.matmul_tiled(a,a)[0][0]==16,std.simd.matmul_tiled(a,a)[1][1]==37)
+# Output: True True
+# Output: True True

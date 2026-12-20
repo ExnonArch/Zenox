@@ -1,0 +1,19 @@
+{
+  "name": "Zenox 1.6.2",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "options": [
+      "--secret=id=github_token,env=GH_TOKEN"
+    ]
+  },
+  "remoteUser": "zenox",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "/opt/zenox/vscode-zenox.vsix"
+      ]
+    }
+  },
+  "postCreateCommand": "zenox --version"
+}
