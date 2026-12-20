@@ -1,0 +1,4 @@
+# Check the SVG coordinate system.
+import qr_matrix
+print("0 0 29 29" in qr_matrix.svg("Zenox"))
+# Output: True

@@ -1,0 +1,4 @@
+# Validate fresh version 4 and timestamped version 7 UUIDs.
+import uuid_kit
+print(uuid_kit.valid(uuid_kit.v4()),uuid_kit.valid(uuid_kit.v7(1700000000000)))
+# Output: True True

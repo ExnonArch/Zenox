@@ -1,0 +1,4 @@
+# Preserve repeated filters.
+import url_router
+print(url_router.query_params("a=1&a=2").a[1])
+# Output: 2

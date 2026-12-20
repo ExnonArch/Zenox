@@ -1,0 +1,4 @@
+# Escape a user-supplied title before rendering HTML.
+import markdown_lite
+print(markdown_lite.html("# <img>"))
+# Output: <h1>&lt;img&gt;</h1>

@@ -1,0 +1,70 @@
+# Weighted adjacency dictionaries, e.g. {"a":{"b":1},"b":{}}.
+def vertices(g):
+    nodes = keys(g)
+    for u in keys(g):
+        for v in keys(g[u]):
+            if not (v in nodes):
+                append(nodes,v)
+    return nodes
+
+def bfs(g,start):
+    queue = [start]
+    distance = {}
+    set_item(distance,start,0)
+    i = 0
+    while i<len(queue):
+        u = queue[i]
+        i = i+1
+        if u in g:
+            for v in keys(g[u]):
+                if not (v in distance):
+                    set_item(distance,v,distance[u]+1)
+                    append(queue,v)
+    return distance
+
+def dijkstra(g,start):
+    dist = {}
+    set_item(dist,start,0)
+    done = []
+    while True:
+        best = None
+        for u in keys(dist):
+            if not (u in done) and (best==None or dist[u]<dist[best]):
+                best = u
+        if best==None:
+            return dist
+        append(done,best)
+        if best in g:
+            for v in keys(g[best]):
+                w = g[best][v]
+                guard(w>=0,"Dijkstra requires nonnegative weights")
+                alt = dist[best]+w
+                if not (v in dist) or alt<dist[v]:
+                    set_item(dist,v,alt)
+
+def topo(g):
+    degree = {}
+    for u in vertices(g):
+        set_item(degree,u,0)
+    for u in keys(g):
+        for v in keys(g[u]):
+            set_item(degree,v,degree[v]+1)
+    order = [v for v in keys(degree) if degree[v]==0]
+    i = 0
+    while i<len(order):
+        u = order[i]
+        i = i+1
+        if u in g:
+            for v in keys(g[u]):
+                set_item(degree,v,degree[v]-1)
+                if degree[v]==0:
+                    append(order,v)
+    return order
+
+def has_cycle(g):
+    return len(topo(g))!=len(vertices(g))
+
+def topological_sort(g):
+    order = topo(g)
+    guard(len(order)==len(vertices(g)),"graph contains a cycle")
+    return order

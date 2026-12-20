@@ -1,0 +1,6 @@
+# Check a token before its activation time.
+import jwt_kit
+key="01234567890123456789012345678901"
+t=jwt_kit.sign({"nbf":10},key)
+print(jwt_kit.verify(t,key,9))
+# Output: False

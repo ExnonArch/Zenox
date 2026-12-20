@@ -1,0 +1,33 @@
+# HS256 compact JWTs. Decode is untrusted until verify succeeds.
+def sign(claims, key):
+    guard(type(claims) == "dict", "expected claims object")
+    head = std.crypto.base64url('{"alg":"HS256","typ":"JWT"}')
+    body = head + "." + std.crypto.base64url(std.json.stringify(claims))
+    return body + "." + std.crypto.hmac_sha256(key, body)
+
+def decode(token):
+    pieces = std.text.split(token, ".")
+    guard(len(pieces) == 3, "expected compact JWT")
+    return std.json.parse(std.crypto.unbase64url(pieces[1]))
+
+def verify(token, key, now):
+    try:
+        pieces = std.text.split(token, ".")
+        if len(pieces) != 3:
+            return False
+        if not std.crypto.verify_hmac_sha256(key, pieces[0]+"."+pieces[1], pieces[2]):
+            return False
+        header = std.json.parse(std.crypto.unbase64url(pieces[0]))
+        if header["alg"] != "HS256" or "crit" in header or "b64" in header:
+            return False
+        claims = decode(token)
+        if type(claims) != "dict" or type(now) != "int":
+            return False
+        for field in ["exp","nbf","iat"]:
+            if field in claims and not (type(claims[field]) in ["int","float"]):
+                return False
+        if "exp" in claims and now >= claims.exp:
+            return False
+        return not ("nbf" in claims and now < claims.nbf)
+    catch err:
+        return False
