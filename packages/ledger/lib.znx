@@ -1,0 +1,32 @@
+# Persistent values. Keep the returned journal after each validated posting.
+def empty():
+    return []
+
+def post(journal, tx_id, entries):
+    previous = ""
+    for tx in journal:
+        guard(tx.id != tx_id, "duplicate transaction")
+        previous = tx.hash
+    total = 0
+    for line in entries:
+        guard(type(line.amount) == "int", "use integer minor units")
+        total = total + line.amount
+    guard(total == 0 and len(entries) >= 2,"unbalanced posting")
+    digest = std.text.hash_sha3(std.json.stringify([previous,tx_id,entries]))
+    return journal + [{"id":tx_id, "entries":entries, "hash":digest}]
+
+def verify_chain(journal):
+    previous = ""
+    for tx in journal:
+        if tx.hash != std.text.hash_sha3(std.json.stringify([previous,tx.id,tx.entries])):
+            return False
+        previous = tx.hash
+    return True
+
+def balance(journal, account):
+    total = 0
+    for tx in journal:
+        for line in tx.entries:
+            if line.account == account:
+                total = total + line.amount
+    return total

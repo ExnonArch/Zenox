@@ -15,6 +15,4 @@ Use `zenox report FILE` and review the local JSON before attaching it. Remove an
 
 ## Contribute a Zenox library
 
-Open a package submission with a lowercase module name. Put the library in `packages/<name>/lib.znx` with a license, usage examples and tests. Include `import <name>` and `from <name> import <function>` examples. Explain how an offline user can reproduce the results.
-
-Start with no filesystem, shell or network access. Declare the narrowest capability requirements and test denial in a caller with fewer privileges. A package may narrow its caller's authority. It cannot extend it. Never put `gain_access` in a library. Test `zenox publish` and `zenox pkg install` in disposable workspaces with separate signing and verification material. Share the public fingerprint through a trusted channel. Never commit keys, credentials or signed user manifests. The three bundled modules are reviewed separately from external signed archives.
+Open library submissions and PRs in [ExnonArch/zenox-packages](https://github.com/ExnonArch/zenox-packages). The core team maintains the official collection in ExnonArch/Zenox. Run `zenox pkg init name`, edit `lib.znx` and `zenox-pkg.toml`, then run `zenox pkg publish name --key /private/path/vault_owner.sk`. Keep signing keys outside the project. Submit only the package under `packages/name/`, including its license, examples, capability list and offline tests. Include a denial test and verify the public fingerprint. See the handbook for Git installs and pinning.

@@ -1,5 +1,5 @@
 name: Community package submission
-description: Propose a small Zenox library for review
+description: Submit community libraries in ExnonArch/zenox-packages. Use this form for official package issues.
 title: "[Package] "
 body:
   - type: input

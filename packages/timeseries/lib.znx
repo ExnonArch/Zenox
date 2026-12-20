@@ -1,0 +1,32 @@
+def ewma(series, alpha):
+    guard(alpha >= 0 and alpha <= 1, "alpha outside [0,1]")
+    out = []
+    if len(series) > 0:
+        level = series[0]
+        for x in series:
+            level = alpha*x+(1-alpha)*level
+            append(out, level)
+    return out
+
+def zscore_anomalies(series, threshold):
+    avg = std.stats.mean(series)
+    dev = std.stats.std(series)
+    return [i for i in range(len(series)) if abs(series[i]-avg) > threshold*dev]
+
+def holt_forecast(series, alpha, beta, steps):
+    guard(len(series) >= 2 and steps >= 0, "expected two samples and nonnegative horizon")
+    level = series[0]
+    trend = series[1]-level
+    for x in series[1:]:
+        prev = level
+        level = alpha*x+(1-alpha)*(level+trend)
+        trend = beta*(level-prev)+(1-beta)*trend
+    return [level + trend*(i+1) for i in range(steps)]
+
+def rolling_stats(series, window):
+    guard(window > 0, "window must be positive")
+    out = []
+    for i in range(window, len(series)+1):
+        xs = series[i-window:i]
+        append(out, {"mean": std.stats.mean(xs), "stdev": std.stats.std(xs)})
+    return out

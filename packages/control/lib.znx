@@ -1,0 +1,23 @@
+def pid_new(kp, ki, kd, min_out, max_out):
+    guard(min_out <= max_out, "invalid output bounds")
+    return {"kp":kp, "ki":ki, "kd":kd, "lo":min_out, "hi":max_out, "integral":0.0, "last":0.0}
+
+# Return the output and updated controller together for explicit state threading.
+def pid_step(pid, setpoint, measured, dt):
+    guard(dt > 0, "positive dt required")
+    e = setpoint - measured
+    acc = pid.integral + e*dt
+    value = pid.kp*e + pid.ki*acc + pid.kd*(e-pid.last)/dt
+    set_item(pid,"integral",acc)
+    set_item(pid,"last",e)
+    return {"output":min(pid.hi,max(pid.lo,value)), "pid":pid}
+
+def kalman_1d(est, err_est, meas, err_meas, q):
+    var = err_est+q
+    guard(var >= 0 and err_meas > 0, "invalid variance")
+    gain = var/(var+err_meas)
+    return {"estimate": est+gain*(meas-est), "error":(1-gain)*var, "gain":gain}
+
+def low_pass(prev, sample, alpha):
+    guard(alpha >= 0 and alpha <= 1, "invalid alpha")
+    return prev + alpha*(sample-prev)
