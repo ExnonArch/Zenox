@@ -1,0 +1,5 @@
+# Check whether two shipping destinations differ.
+@deriving(Eq, Repr, Hash)
+schema Tag: city: str
+print(Tag("Oslo") != Tag("Lima"))
+# Output: True

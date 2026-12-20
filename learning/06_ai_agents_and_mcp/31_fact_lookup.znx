@@ -1,0 +1,8 @@
+# Infer an available service from a high-confidence fact.
+concept Service
+fact Online("desk",confidence=0.97)
+rule accepts(item):
+    if Online(item) -> infer Available(item)
+answer = query Available("desk")
+print(answer>0.9)
+# Output: True

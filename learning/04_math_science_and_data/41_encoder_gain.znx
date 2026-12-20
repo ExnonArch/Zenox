@@ -1,0 +1,5 @@
+# Calibrate a fixed-point measurement by a fractional gain.
+gain = std.fixed.new("0.25",4)
+sample = std.fixed.new(42,4)
+print(std.fixed.to_float(std.fixed.mul(sample,gain)) == 10.5)
+# Output: True

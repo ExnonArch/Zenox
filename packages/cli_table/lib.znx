@@ -1,0 +1,19 @@
+# Render compact tables for monospaced terminal output.
+def column(text, width):
+    guard(width > 0 and width <= 120,"Column width must be 1 to 120")
+    field = replace(replace(replace(str(text),"\n"," "),"\r"," "),"\t"," ")
+    field = replace(field,chr(27),"?")
+    if len(field) > width:
+        return field[:width-1]+"~"
+    while len(field) < width:
+        field = field+" "
+    return field
+
+def row(cells, widths):
+    guard(len(cells) == len(widths),"Expected a width per column")
+    line = ""
+    for i in range(len(cells)):
+        if i > 0:
+            line = line+" | "
+        line = line+column(cells[i],widths[i])
+    return line

@@ -1,0 +1,8 @@
+# Read a balanced journal into a fixed-width terminal summary.
+import ledger
+import cli_table
+entry = [{"account":"cash","amount":350},{"account":"sales","amount":-350}]
+book = ledger.post(ledger.empty(),"r1",entry)
+guard(ledger.verify_chain(book),"bad journal")
+print(cli_table.column("cash",4),ledger.balance(book,"cash"))
+# Output: cash 350

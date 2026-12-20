@@ -1,0 +1,5 @@
+# Bucket nearby shipments at a common geohash precision.
+a = std.geo.geohash_encode(42.60,-5.60,3)
+b = std.geo.geohash_encode(42.61,-5.61,3)
+print(a==b)
+# Output: True

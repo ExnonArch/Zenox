@@ -1,0 +1,15 @@
+# Parse a small shipment file and validate before charging.
+import csv_kit
+import invoice_kit
+import json_schema
+total = 0
+valid = 0
+for raw in ["tea,2,200","jam,3,100","incomplete"]:
+    cols = csv_kit.row(raw)
+    if len(cols)==3:
+        item = {"qty":int(cols[1]),"cents":int(cols[2])}
+        if json_schema.validate(item,{"qty":"int","cents":"int"}):
+            total = total+invoice_kit.amount(item.qty,item.cents,"USD")
+            valid = valid+1
+print(valid,"accepted",total,"cents")
+# Output: 2 accepted 700 cents

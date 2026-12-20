@@ -1,0 +1,4 @@
+# Accumulate cart totals with a reducer.
+cart = [[3,20],[2,10],[1,15]]
+print(reduce(cart,fn(cost,pair)=>cost+pair[0]*pair[1],0))
+# Output: 95

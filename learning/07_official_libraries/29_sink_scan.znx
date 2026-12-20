@@ -1,0 +1,6 @@
+# Locate an unsafe output sink in a source string.
+import env_guard
+sample = "@pii\ncontact = 4\nprint(contact)"
+hits = env_guard.findings(sample)
+print(hits[0].code,hits[0].line)
+# Output: PII 3

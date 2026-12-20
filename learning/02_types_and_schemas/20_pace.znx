@@ -1,0 +1,5 @@
+# Derive a speed from matching distance and duration units.
+distance = 180<km>
+duration = 3<h>
+print(int(distance/duration))
+# Output: 60

@@ -1,0 +1,7 @@
+# Connect shipment terms to the release decision.
+contract Dispatch:
+    clause "Dispatch after receiving a signed receipt."
+    require ctx.signed
+    return ctx.order
+print(Dispatch({"signed":True,"order":"A17"}))
+# Output: A17

@@ -1,0 +1,5 @@
+# Return only valid readings from a typed input list.
+def valid(values: list<int>) -> list<int>:
+    return [v for v in values if v >= 0]
+print(sum(valid([-2,3,4])))
+# Output: 7

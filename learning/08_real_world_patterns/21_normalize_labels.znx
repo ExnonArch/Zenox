@@ -1,0 +1,5 @@
+# Extract shipment numbers and pad each reference.
+parts = split("PK 9")
+code = lower(parts[0])+"-"+pad_left(parts[1],3,"0")
+print(code,startswith(code,"pk"),endswith(code,"9"),find(code,"-"))
+# Output: pk-009 True True 2

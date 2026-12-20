@@ -1,0 +1,9 @@
+# Return a local answer with an evidence score.
+@require(net=false)
+with znx.db.open(":memory:") as db:
+    db.put("hours","Tuesday")
+    znx.rag.index(db,"desk","hours","open Tuesday")
+    match_row = znx.rag.search(db,"desk","open",top_k=1)[0]
+    answer = db.get(match_row.doc_id)
+    print(answer,int(znx.eval.score_faithfulness(answer,["Tuesday"])))
+# Output: Tuesday 1

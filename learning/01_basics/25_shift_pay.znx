@@ -1,0 +1,6 @@
+# Calculate overtime pay in cents with a fixed threshold.
+const BASE_HOURS = 40
+hours = 41
+regular = min(hours,BASE_HOURS)
+print(regular*1000+(hours-regular)*1500)
+# Output: 41500

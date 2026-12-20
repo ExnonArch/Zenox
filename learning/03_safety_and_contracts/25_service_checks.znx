@@ -1,0 +1,5 @@
+# Confirm an untrusted report cannot start workers.
+@require(fs="none",net=false,shell=false)
+ops = ['znx.sandbox.spawn_vm("batch",[])','znx.cluster.submit("worker","job",[])','znx.ffi.call("native","run",[])']
+print(sum([1 for x in ops if znx.audit.denied(x)]))
+# Output: 3

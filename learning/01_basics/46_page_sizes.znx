@@ -1,0 +1,6 @@
+# Generate a final short batch without allocating all pages.
+def batches(size):
+    for start in range(0,size,4):
+        yield min(size-start,4)
+print(join([str(n) for n in batches(10)]," "))
+# Output: 4 4 2

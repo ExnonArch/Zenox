@@ -1,0 +1,5 @@
+# Compare rosters to find returning and new helpers.
+old = ["Amy","Bea"]
+new = ["Bea","Dee","Kay"]
+print(intersect(old,new)[0],sort(difference(new,old))[0],len(union(old,new)))
+# Output: Bea Dee 4

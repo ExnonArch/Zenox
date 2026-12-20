@@ -1,0 +1,6 @@
+# Render a clipped shipping label from a validated identifier.
+import cli_table
+import invoice_kit
+sku = invoice_kit.identifier("TEA-9")
+print(cli_table.column(sku,5),invoice_kit.positive("12"))
+# Output: TEA-9 12

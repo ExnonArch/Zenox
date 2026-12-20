@@ -1,0 +1,4 @@
+# Round a map diagonal to a whole distance.
+x = abs(-5)
+print(int(round(sqrt(pow(x,2)+pow(12,2)))))
+# Output: 13

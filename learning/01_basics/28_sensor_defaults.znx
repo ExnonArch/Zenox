@@ -1,0 +1,5 @@
+# Keep an explicit zero when substituting missing readings.
+def reading(packet):
+    return packet?.value ?? -1
+print(reading(None),reading({"value":0}))
+# Output: -1 0

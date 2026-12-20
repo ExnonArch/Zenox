@@ -1,0 +1,4 @@
+# Limit the effect of abrupt input changes.
+current = 10
+print(int(std.control.low_pass(current,30,0.25)))
+# Output: 15

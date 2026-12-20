@@ -1,0 +1,8 @@
+# Count full deposits until a savings goal is met.
+balance = 0
+weeks = 0
+while balance < 100:
+    balance = balance+15
+    weeks = weeks+1
+print(weeks,balance)
+# Output: 7 105

@@ -1,0 +1,5 @@
+# Verify four file operations are blocked before execution.
+@require(fs="none",net=false,shell=false)
+ops = ['open("stock")','read_file("stock")','write_file("log","paid")','std.fs.read("sku")']
+print(len([x for x in ops if znx.audit.denied(x)]))
+# Output: 4

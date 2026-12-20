@@ -1,0 +1,5 @@
+# Publish the size of a simulated sensor frame.
+@require(edge=["sim://line"])
+samples = znx.edge.modbus_read("sim://line",2,4)
+print(len(samples),znx.edge.mqtt_publish("sim://line","frame",len(samples)))
+# Output: 4 True

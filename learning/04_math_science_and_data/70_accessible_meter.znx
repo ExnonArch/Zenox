@@ -1,0 +1,5 @@
+# Build an accessible status label and a small SVG bar.
+canvas = std.canvas.rect(std.canvas.new(60,20),0,0,42,10,"#008080")
+label = std.ui.text("70 percent",aria_label="Capacity")
+print(contains(std.canvas.svg(canvas),"#008080"),contains(std.ui.html(label),"70 percent"))
+# Output: True True

@@ -1,0 +1,5 @@
+# Confirm a diagnostic hides the contact field.
+schema Case: ticket: int, sensitive phone: str
+row = Case(17,"fictional")
+print(contains(str(row),"[REDACTED]"),not contains(std.json.stringify(row),"fictional"))
+# Output: True True

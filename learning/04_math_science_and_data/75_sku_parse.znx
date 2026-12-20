@@ -1,0 +1,5 @@
+# Normalize a JSON stock label and extract digits.
+row = std.json.parse('{"code":" REF-207 "}')
+label = std.text.lower(std.text.trim(row.code))
+print(std.text.split(label,"-")[0],std.text.regex("[0-9]+",label)[0])
+# Output: ref 207

@@ -1,0 +1,7 @@
+# Protect a discount calculation with a precondition and a floor.
+def discounted(cents: int,pct: int) -> int:
+    requires cents >= 0 and pct >= 0 and pct <= 100
+    ensures result >= 0
+    return cents*(100-pct)//100
+print(discounted(1000,25))
+# Output: 750

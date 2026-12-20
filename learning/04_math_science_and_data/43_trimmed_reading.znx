@@ -1,0 +1,4 @@
+# Compare two measures of center after an outlier.
+data = [1,2,2,3,112]
+print(int(std.stats.mean(data)),int(std.stats.median(data)),std.stats.std(data)>30)
+# Output: 24 2 True

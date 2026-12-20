@@ -1,0 +1,6 @@
+# Check a local seal against a synthetic device identifier.
+@require(tee=True)
+device = "simulated-27"
+box = znx.tee.seal(device)
+print(znx.tee.unseal(box)==device)
+# Output: True

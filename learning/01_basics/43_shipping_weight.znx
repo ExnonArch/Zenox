@@ -1,0 +1,4 @@
+# Parse a scale display and add packaging weight.
+gross = float("2.50")+0.25
+print(f"{gross:.2f} kg",isinstance(gross,"float"))
+# Output: 2.75 kg True

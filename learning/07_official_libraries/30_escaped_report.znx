@@ -1,0 +1,5 @@
+# Escape an untrusted file label for an HTML table.
+import audit_report
+page = audit_report.html([{"code":"CHECK","path":"<file>","line":2}],"review")
+print(contains(page,"&lt;file&gt;"),contains(page,"<file>"))
+# Output: True False

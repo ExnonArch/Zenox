@@ -1,0 +1,7 @@
+# Trace how a changed condition influences a risk estimate.
+cause Fog -> Delay (strength=0.7)
+risk = intervene(Fog=True) -> query Delay
+belief Late = sync(observation(risk>0.5,0.97),refresh_ms=100,min_confidence=0.9)
+verify Late else print("Check conditions")
+print(risk>0.5)
+# Output: True

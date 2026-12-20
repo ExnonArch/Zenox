@@ -1,0 +1,5 @@
+# Prove a valid withdrawal preserves the minimum reserve.
+prove(cash >= debit + 50 and debit > 0):
+    assert cash-debit >= 50
+print(120-40)
+# Output: 80

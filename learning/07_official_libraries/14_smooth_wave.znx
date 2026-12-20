@@ -1,0 +1,5 @@
+# Use a two-tap filter to average adjacent audio samples.
+import signal as dsp
+wave = dsp.fir_filter([2,4,6],[0.5,0.5])
+print(int(wave[1]))
+# Output: 3

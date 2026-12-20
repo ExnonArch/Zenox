@@ -1,0 +1,4 @@
+# Pick three distinct scores with ties removed.
+scores = reverse(sort(unique([95,87,100,65,95])))
+print(join([str(s) for s in slice(scores,0,3)]," "))
+# Output: 100 95 87

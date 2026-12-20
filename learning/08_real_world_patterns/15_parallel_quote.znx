@@ -1,0 +1,7 @@
+# Compare two landed costs and retain the cheaper quote.
+parallel:
+    east = 170+50
+    west = 150+80
+winner = "east" if east < west else "west"
+print(winner,min(east,west))
+# Output: east 220

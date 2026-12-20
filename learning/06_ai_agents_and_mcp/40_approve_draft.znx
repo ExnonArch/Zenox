@@ -1,0 +1,6 @@
+# Keep a second unattended workflow on hold.
+workflow review_draft():
+    ok = await approval("Approve this fixture?",approver="owner")
+    return "done" if ok else "held"
+print(review_draft())
+# Output: held

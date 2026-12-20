@@ -1,0 +1,12 @@
+@require(py_allow=["math","json"],net=False,shell=False,fs="none")
+# Deserialize a route, use Python geometry, and price the route in Zenox.
+pyimport math as geometry
+pyimport json as codec
+point = codec.loads('{"x":3,"y":4}')
+distance = geometry.hypot(point.x,point.y)
+guard(distance * 2 == 10, "distance mismatch")
+# Ask the same verifier used by run. Never start either forbidden module.
+guard(znx.audit.denied('znx.py.import_lib("os")'), "os accepted")
+guard(znx.audit.denied('znx.py.import_lib("subprocess")'), "subprocess accepted")
+# PASS math json native 10 denied 2
+print("PASS math json native", int(distance * 2), "denied 2")

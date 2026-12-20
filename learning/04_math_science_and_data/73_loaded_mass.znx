@@ -1,0 +1,5 @@
+# Add container tare to cargo mass.
+cargo = std.units.kg(15)
+gross = std.units.add(cargo,std.units.kg(4))
+print(int(gross.value))
+# Output: 19

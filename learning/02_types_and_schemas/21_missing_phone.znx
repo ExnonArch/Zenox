@@ -1,0 +1,5 @@
+# Choose a display string for nullable contact data.
+def phone(ext: int?) -> str:
+    return str(ext ?? "unlisted")
+print(phone(None),phone(200))
+# Output: unlisted 200

@@ -1,0 +1,5 @@
+# Check a split invoice without binary rounding.
+cost = std.decimal.new("16.80")
+share = cost/3
+print(share == std.decimal.new("5.60") and share*3 == cost)
+# Output: True

@@ -1,0 +1,5 @@
+# Transmit a decision through a bounded channel.
+outbox = channel(1)
+outbox.send(allow and not deny)
+print(recv(outbox))
+# Output: True

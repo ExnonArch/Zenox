@@ -1,0 +1,6 @@
+# Reach consensus on the inspection code.
+swarm Inspect(workers=3):
+    task: "pass"
+    consensus: weighted_vote(min_confidence=0.6)
+print(Inspect)
+# Output: pass

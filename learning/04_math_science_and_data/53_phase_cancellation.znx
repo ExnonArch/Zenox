@@ -1,0 +1,5 @@
+# Combine two signals with opposite imaginary parts.
+a = std.complex.new(3,2)
+b = std.complex.conj(a)
+print(int(std.complex.abs(std.complex.add(a,b))))
+# Output: 6

@@ -1,0 +1,6 @@
+# Read a header and retain all typed data cells.
+def lengths(items: list<str>) -> dict<str,int>:
+    return {item:len(item) for item in items}
+[field,...items] = ["code","AB","XYZ"]
+print(field,lengths(items)["XYZ"])
+# Output: code 3

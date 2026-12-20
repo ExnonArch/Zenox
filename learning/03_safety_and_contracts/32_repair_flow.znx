@@ -1,0 +1,12 @@
+# Move a repair through diagnosis and testing.
+machine Repair:
+    states: [New,Diagnosed,Ready]
+    initial: New
+    transition New -> Diagnosed:
+        pass
+    transition Diagnosed -> Ready:
+ticket = Repair()
+ticket.transition("Diagnosed")
+ticket.transition("Ready")
+print(ticket.state)
+# Output: Ready

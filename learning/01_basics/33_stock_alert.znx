@@ -1,0 +1,11 @@
+# Route restock requests by remaining units.
+def action(q):
+    if q == 0:
+        return "rush"
+    elif q < 4:
+        return "reorder"
+    else if q < 10:
+        return "hold"
+    return "full"
+print(join(map([0,3,5,10],fn(q)=>action(q))," "))
+# Output: rush reorder hold full

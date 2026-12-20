@@ -1,0 +1,9 @@
+# Convert a payload enum into a client response.
+import http_mock
+enum ResultCode: Accepted, Conflict(message: str)
+outcome = ResultCode.Conflict("unavailable")
+status = match outcome:
+    case ResultCode.Accepted: http_mock.ok("ready")
+    case ResultCode.Conflict(s): http_mock.response(409,s)
+print(status.status,status.body)
+# Output: 409 unavailable

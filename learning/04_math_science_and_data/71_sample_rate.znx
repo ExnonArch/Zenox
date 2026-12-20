@@ -1,0 +1,5 @@
+# Compare two sample rates for the same duration.
+slow = std.audio.tone(200,20,8000)
+fast = std.audio.tone(200,20,16000)
+print(len(fast)//len(slow))
+# Output: 2

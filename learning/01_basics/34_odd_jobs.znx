@@ -1,0 +1,4 @@
+# Filter completed work before summing billable hours.
+jobs = [{"done":True,"h":3},{"done":False,"h":7},{"done":True,"h":5}]
+print(sum([job.h for job in filter(jobs,fn(j)=>j.done)]))
+# Output: 8

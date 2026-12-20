@@ -1,0 +1,4 @@
+# Sum two consecutive segments of a lift route.
+points = [[1,1,0],[4,5,0],[4,5,12]]
+print(int(sum([std.spatial.distance_3d(points[i],points[i+1]) for i in range(2)])))
+# Output: 17

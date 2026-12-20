@@ -1,0 +1,9 @@
+{
+  "http_mock": {
+    "version": "1.4.19",
+    "sha3_256": "2dd1747245f4641f029ad29e59bf7988625edb2f26edd529accfecf47fd2498e",
+    "signer": "bce24f7f5cbd0974e6346d427ec29e9616c568ad7a47f71d59265d69a1193c3c",
+    "source": "official",
+    "target": "zenox:http_mock"
+  }
+}
