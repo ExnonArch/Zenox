@@ -1,0 +1,8 @@
+# Prove each stock lookup lies inside the shelf.
+shelf: Vec[int, 4] = [3,4,5,6]
+total=0
+for i in range(0,shelf.len()):
+    invariant i>=0
+    total=total+shelf.at(i)
+print(total)
+# Output: 18

@@ -1,0 +1,8 @@
+# Use a disposable key, verify a message, and reject a changed body.
+key = std.crypto.random_hex(32)
+body = std.crypto.base64url("order-42")
+tag = std.crypto.hmac_sha256(key,body)
+print(std.crypto.verify_hmac_sha256(key,body,tag),std.crypto.verify_hmac_sha256(key,"other",tag))
+print(std.crypto.unbase64url(body))
+# Output: True False
+# Output: order-42

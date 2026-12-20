@@ -1,0 +1,15 @@
+# Read a packet without copying its payload.
+packet = std.bytes.from_str("v1hello")
+windowed = std.bytes.slice_view(packet,2,5)
+# The radio protocol transports binary fields as unpadded base64url.
+encoded = std.crypto.base64url(std.bytes.to_str(windowed))
+assert std.crypto.unbase64url(encoded) == "hello"
+print(std.bytes.to_str(windowed))
+@fast_math:
+    values = [1.5,2.5,3.5]
+    t = 0.0
+    for v in values:
+        t=t+v
+    print(t==7.5)
+# Output: hello
+# Output: True

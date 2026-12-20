@@ -2,7 +2,7 @@
 
 ## Parallel computing in Zenox, Mojo, Codon and CUDA
 
-| Decision | Zenox 1.5.1 | Mojo | Codon | CUDA |
+| Decision | Zenox 1.6.2 | Mojo | Codon | CUDA |
 | --- | --- | --- | --- | --- |
 | Where does work run? | CPU tiles and scoped workers on Windows, Linux, macOS and ARM64 Termux. The offline Wasm runtime schedules callbacks serially. | CPU and GPU kernels on [supported targets](https://docs.modular.com/mojo/) | [Native Python compilation](https://github.com/exaloop/codon) with parallel loops | [NVIDIA GPU kernels](https://docs.nvidia.com/cuda/cuda-programming-guide/) plus a host application |
 | Who grants access? | The signed ML-DSA-65 vault limits what each @require declaration can request. | Apply host and process permissions | Set deployment and Python permissions | Set host and device permissions |
@@ -25,15 +25,15 @@ True
 
 Both std.simd and std.tensor offer batch_dot and batch_cosine on corresponding rows, sum_axis on axis 0 or 1, and matmul_tiled with 64-element tiles. A native view reads an immutable slice of the recorded input. Use @fast_math: around a floating-point kernel to permit fused multiply-add rounding. Decimal money and ledger entries retain exact arithmetic.
 
-std.parallel.map_chunks passes a list to each callback. For ordered work, create s = std.parallel.stream(), queue s.enqueue(fn(x) => x+1,[4]) and call s.sync() in the same budget scope. The native dispatcher runs batches of isolated jobs at sync. In the browser, callbacks run sequentially. The Python bridge is native only. Approved math, json and supported NumPy calls reuse separate child processes for one evaluator session. Grant access only to trusted modules. Process separation does not sandbox arbitrary Python extensions.
+std.parallel.map_chunks passes a list to each callback. For ordered work, create s = std.parallel.stream(), queue s.enqueue(fn(x) => x+1,[4]) and call s.sync() in the same budget scope. Native workers start on enqueue. Sync joins the jobs in submission order. In the browser, callbacks run sequentially. The Python bridge is native only. Approved Python modules reuse separate child processes for one evaluator session. Grant access only to trusted modules. Process separation does not sandbox arbitrary Python extensions.
 
-[Lessons 36–57](https://github.com/ExnonArch/Zenox/tree/main/learning/07_official_libraries) cover the new signed packages. Use jwt_kit for HS256 with a high-entropy key of at least 32 bytes and a trusted clock. Check audience and issuer in your application. Use uuid_kit for random v4 and timestamped v7 identifiers. Seeded variants are for reproducible fixtures. toml_lite reads flat bare-key settings with JSON-compatible scalar and array values. cron_parser uses numeric five-field UTC schedules. markdown_lite escapes raw HTML and supports headings, quotations and tilde code blocks. qr_matrix encodes up to 17 ASCII bytes in version 1-L. url_router matches static and parameterized paths and ASCII percent escapes. Keep the returned state for rate_limiter and cache_lru. graph_algo handles weighted adjacency maps. semver_kit compares versions and solves comparator, caret, tilde and alternative ranges.
+[Lessons 36–57](https://github.com/ExnonArch/Zenox/tree/main/learning/07_official_libraries) cover the new signed packages. Use jwt_kit for HS256 with a high-entropy key of at least 32 bytes and a trusted clock. Check audience and issuer in your application. Use uuid_kit for random v4 and timestamped v7 identifiers. Seeded variants are for reproducible fixtures. toml_lite reads nested and inline tables, arrays of tables, comments and multiline values. cron_parser uses numeric five-field UTC schedules. markdown_lite escapes raw HTML and supports headings, quotations and tilde code blocks. qr_matrix supports QR-L versions 1–40 with alphanumeric and UTF-8 byte encoding, mask 0 and SVG or ASCII output. url_router matches static and parameterized paths and ASCII percent escapes. Keep the returned state for rate_limiter and cache_lru. graph_algo handles weighted adjacency maps. semver_kit compares versions and solves comparator, caret, tilde and alternative ranges.
 
 ## Run your first workflow
 
 Try [two local applications](https://github.com/ExnonArch/Zenox/tree/main/software/). Zenox Guard checks project signatures and package hashes. TradeLedger records stock movements and settlements in SQLite. Follow the [four-package setup](https://github.com/ExnonArch/Zenox/blob/main/software/README.md), then try the [combined exercises](https://github.com/ExnonArch/Zenox/tree/main/learning/08_real_world_patterns/).
 
-Try [354 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+Try [362 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
 
 The tutorial tests compare CLI output with every annotated result. They also check refusal of unredacted output, unapproved Python access, mixed velocity units and missing quorum signatures. Mesh uses two local processes and temporary signing keys. The medical data and flight readings are synthetic. These runs establish example behaviour only.
 
@@ -143,15 +143,15 @@ Run `python benchmarks/compare.py --zenox dist/native/zenox.exe --runs 5 --itera
 
 Zenox project metadata continues to declare [Apache-2.0](../LICENSE-APACHE). [LICENSE-MIT](../LICENSE-MIT) contains the MIT text for components offered under those terms. Check the applicable component's license and preserve its notices. The presence of both reference texts alone does not relicense third-party code. See the [Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0) and [OSI MIT text](https://opensource.org/license/mit). Neither license certifies security, operational controls or fitness for a regulated workload.
 
-## 7. Verify the 1.5.1 packages
+## 7. Verify the 1.6.2 packages
 
-Record the package checksum, guest or host OS, architecture, command, output and exit status together. Look for the exact banner Zenox 1.5.1. Check a hello program, the signed project vault, the compiler fixed point and the six launchers separately. Reinstall over the same prefix, count registrations and uninstall with a disposable home containing sentinel user files.
+Record the package checksum, guest or host OS, architecture, command, output and exit status together. Look for the exact banner Zenox 1.6.2. Check a hello program, the signed project vault, the compiler fixed point and the six launchers separately. Reinstall over the same prefix, count registrations and uninstall with a disposable home containing sentinel user files.
 
 The Windows release host has no running WSL distribution or Docker engine. Its local Linux test uses a Debian x86-64 guest with a real Linux kernel under QEMU software emulation. This exercises the Debian package and the tar installer, including the GUI smoke tests under Xvfb. Timing measurements under emulation do not predict native performance.
 
 The macOS job uses a separate Apple Silicon Mac. Record whether an Intel slice ran through translation or was only inspected. A universal binary header alone says nothing about runtime behavior. A successful local installation does not establish Apple notarization or external certification.
 
-## 24 • Verified field exercises for Zenox 1.5.1
+## 24 • Verified field exercises for Zenox 1.6.2
 
 Use an empty project folder and run each card independently. Copy the code into Zenox Shell and press Ctrl+Enter, or save it as demo.znx and run `zenox run demo.znx`. The output blocks show the printed lines inside the CLI dividers. Change one input and predict the new result before running it again.
 
@@ -427,7 +427,7 @@ print(std.tensor.matmul([[1,2],[2,3]], [[2],[3]])[1][0])
 
 | Task | Steps and expected evidence |
 | --- | --- |
-| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.5.1`. |
+| Identify the toolchain | `zenox --version`, `znx --version` and both bootstrap stages print `Zenox 1.6.2`. |
 | Start small | `zenox run -e "print(6 * 7)"` prints `42`. In `zenox start`, enter `print(42)`, then `.save demo.znx` and `.exit`. |
 | Check limits | Without a project manifest, `zenox start` shows `Tokens: Unlimited and RAM: Unlimited`. Zenox Shell shows `Solo Mode: Unlimited`. Check parent folders and explicit environment limits before diagnosing a smaller budget. |
 | Work on a project | Zenox Studio runs and debugs a file. Zenox Notebooks keeps cell state until restart. Zenox Playground runs offline Wasm with browser permissions. Zenox Docs searches and exports all six references. Zenox Package & Vault Manager manages local keys, signatures and packages. |
@@ -493,7 +493,7 @@ Read a module row from left to right. For example, take `std.text` and `trim` to
 | --- | --- |
 | `std.audio` | mix · play · tone · wav |
 | `std.bio` | align · dna · gc_content · rna · transcribe · translate |
-| `std.bytes` | from_str · new · read_u32_be · read_u32_le · to_str · write_u32_be · write_u32_le |
+| `std.bytes` | slice_view · from_str · new · read_u32_be · read_u32_le · to_str · write_u32_be · write_u32_le |
 | `std.calculus` | curl · diff_num · div · fft · grad · ifft · integrate · laplacian · ode_rk4 · ricci_step |
 | `std.canvas` | chart · line · new · png · rect · svg · text |
 | `std.complex` | abs · add · arg · conj · div · exp · l_series · log · mul · new · pow · sub · zeta |
@@ -517,15 +517,26 @@ Read a module row from left to right. For example, take `std.text` and `trim` to
 | `std.prob` | infer · normal · observe · posterior · sample |
 | `std.quantum` | circuit · cx · h · measure · statevector · to_qasm · x |
 | `std.sat` | all_solutions · solve · unsat_core |
-| `std.simd` | dot · f32x4 · f32x8 · i32x4 · max · min · sum |
+| `std.control` | pid_new · pid_step · low_pass · kalman_1d |
+| `std.crdt` | g_counter · pn_counter · lww_map · or_set |
+| `std.geo` | geohash_encode · bounding_box · point_in_polygon · haversine_km |
+| `std.timeseries` | ewma · rolling_stats · zscore_anomalies · holt_forecast |
+| `std.signal` | peak_detect · stft · fir_filter · rms |
+| `std.stream` | lines · csv · jsonl |
+| `std.parallel` | map_chunks · fused_reduce · stream |
+| `std.crypto` | random_hex · base64url · unbase64url · hmac_sha256 · verify_hmac_sha256 |
+| `znx.ledger` | open |
+| `znx.pq` | keygen · seal · open |
+| `znx.zk` | prove_range · verify_range · prove_membership · verify_membership |
+| `std.simd` | batch_dot · batch_cosine · sum_axis · matmul_tiled · dot · f32x4 · f32x8 · i32x4 · max · min · sum |
 | `std.spatial` | add · distance_3d · position · scene |
 | `std.stats` | mean · median · monte_carlo · normal · std · stdev · uniform · variance |
 | `std.struct` | pack · unpack |
 | `std.sym` | diff · expand · factor · poly_gcd · resultant · simplify · solve · substitute |
 | `std.sys` | args · exec · platform |
-| `std.tensor` | add · cosine · cosine_sim · cross_entropy · dot · gpu_matmul · matmul · mean · mse_loss · mul · normalize · ones · randn · relu · reshape · sigmoid · softmax · std_dev · top_k · train_step · transpose · zeros |
+| `std.tensor` | batch_dot · batch_cosine · sum_axis · matmul_tiled · view · add · cosine · cosine_sim · cross_entropy · dot · gpu_matmul · matmul · mean · mse_loss · mul · normalize · ones · randn · relu · reshape · sigmoid · softmax · std_dev · top_k · train_step · transpose · zeros |
 | `std.text` | chunk · endswith · find · hash_sha3 · join · lower · regex · replace · split · startswith · strip · template · trim · upper |
-| `std.time` | elapsed_ms · format_date · iso_now · now_ms · sleep_ms · uptime_ms |
+| `std.time` | monotonic_ns · elapsed_ms · format_date · iso_now · now_ms · sleep_ms · uptime_ms |
 | `std.ui` | button · column · html · row · text |
 | `std.units` | add · div · kg · meters · mul · seconds · sub · volts · watts |
 | `znx.bridge` | dotnet · jvm · node · python |
@@ -553,7 +564,7 @@ Use zenox --help to see the current command syntax. Run code with run, start, re
 
 ## Why Use Zenox? (6 Reproducible Proofs)
 
-Use the [current proof folder](https://github.com/ExnonArch/Zenox/tree/main/proofs/) including its signed `leakage.fing`. The original 1.5.1 downloads predate proof 6. Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
+Use the [current proof folder](https://github.com/ExnonArch/Zenox/tree/main/proofs/) including its signed `leakage.fing`. The original 1.6.2 downloads predate proof 6. Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
 
 ```console
 zenox --version
@@ -561,7 +572,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 1.5.1`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.6.2`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -800,7 +811,7 @@ print(json_schema.required({"id":3},["id"]), header("a,b")[1], http_mock.ok("yes
 True b 200
 ```
 
-## 29 • Zenox 1.5.1 at work
+## 29 • Zenox 1.6.2 at work
 
 Start in an empty directory. Save one example at a time as `main.znx` and run `zenox check main.znx` followed by `zenox run main.znx`. Each output below shows the program text inside the terminal dividers. Applications that handle real approvals need a signed project. Use the installed command line for those exercises.
 
@@ -1112,7 +1123,7 @@ print(int(std.signal.fir_filter([2,3],[1,1])[1]), len(std.signal.stft([0,1,0,-1,
 5 2
 ```
 
-## 32 • Migration fields, optional values and SQLite in Zenox 1.5.1
+## 32 • Migration fields, optional values and SQLite in Zenox 1.6.2
 
 When you add a column or change a record shape, each right-hand side in `migrate` reads from the original record. Use a short field name or `self.field`. Earlier programs using `old.field` still work. The left side names the destination. Define each destination field exactly once. These names stay local to the migration.
 
@@ -1221,9 +1232,9 @@ Start `zenox start` in an empty folder, enter `a=9`, then enter `.budget`. The r
 Tokens: Unlimited | RAM: Unlimited
 ```
 
-Zenox Shell displays `DESKTOP / 1.5.1` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+Zenox Shell displays `DESKTOP / 1.6.2` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
 
-## 33 • Transitions, policy results and exact payments in 1.5.1
+## 33 • Transitions, policy results and exact payments in 1.6.2
 
 ### Run a hook on a legal transition
 
@@ -1339,9 +1350,9 @@ print(book.balance("bank"), book.balance("sales"), book.verify_chain())
 149995 -149995 True
 ```
 
-## Zenox 1.5.1 packages and compiler tools
+## Zenox 1.6.2 packages and compiler tools
 
-Use 13 signed Zenox libraries offline. The original 1.5.1 installer includes nine. Install the four new libraries once from the checkout as shown in the software guide. Each ships as a readable `lib.znx` with an ML-DSA-65 signature and a SHA3-256 digest in `zenox-pkg.toml`. Updating a library does not require a compiler rebuild.
+Use 13 signed Zenox libraries offline. The original 1.6.2 installer includes nine. Install the four new libraries once from the checkout as shown in the software guide. Each ships as a readable `lib.znx` with an ML-DSA-65 signature and a SHA3-256 digest in `zenox-pkg.toml`. Updating a library does not require a compiler rebuild.
 
 | Import | Start here |
 | --- | --- |
@@ -1444,3 +1455,54 @@ zenox run proofs/01_zero_trust_sandbox.znx
 ```
 
 The installer recognizes Termux from its prefix or Android platform and installs both command-line binaries under `$PREFIX/bin`. On ARM64 Linux use `~/.local/bin` on PATH and `~/.local/share/zenox` for the examples. Both layouts include the compiler, handbook, proofs and packages without desktop launchers. The same archive is selected by `get_zenox.sh`. Testing under an emulated Linux kernel does not establish compatibility with every Android device or OS policy.
+
+## Formal Verification, Proven `Vec` & Zero-Bounds-Check Safety
+
+Check a shelf lookup before it reaches production. The verifier checks vector length and proves the range of `i` using integer constraints. An out-of-range constant or an unproven index produces `ProofFailureError`. The closed range-loop optimizer consumes successive values by iterator. General access and updates retain Rust safety checks.
+
+~~~znx
+port: int where port>=1 and port<=65535 = 8080
+ghost count = 4
+static_assert count > 0
+stock: Vec[int, 4] = [3,4,5,6]
+total = 0
+for i in range(0,stock.len()):
+    invariant i>=0
+    total = total+stock.at(i)
+print(total,port)
+~~~
+
+~~~output
+18 8080
+~~~
+
+Use `Vec.new()` or `Vec.with_capacity(8)` for a growable vector. Capacity starts with zero initialized elements. Call `v.push(42)`, `v.set(0,7)`, then `v.pop()` to retrieve 7. A fixed-length vector cannot grow. Keep changes to length outside conditional paths. Write loop invariants at the start of a straight-line loop body. The solver checks entry and preservation. Its supported fragment includes affine inequalities and simple nonnegative squares. Use a lemma to state a relationship once.
+
+~~~znx
+lemma grows(n: int):
+    proof:
+        assert n+1>n
+prove:
+    assert grows(9)
+print("checked")
+~~~
+
+~~~output
+checked
+~~~
+
+`static_assert` and ghost bindings are erased after checking. Ordinary `assert` runs in the program. Use `zenox check --allow-holes demo.znx` for a draft with a standalone `hole()`. A development `admit("draft")` produces a warning. Release builds reject it unless explicitly invoked with `--allow-admit`. Keep admissions out of published proofs. Use `zenox info demo.znx:7:5` or editor hover to inspect the available bindings and goals. Successful checks store SHA3-256 fingerprints under `.zenox/verify_cache.json`. The file is advisory. Changing a local cache cannot grant capabilities.
+
+Read immutable windows with `std.tensor.view(t, start, count)` and `std.bytes.slice_view(packet, start, count)`. In a native session, stream workers start at enqueue and results come back in submission order at sync. Use `std.time.monotonic_ns()` for short local measurements. Compare repeated runs on the same hardware. See [the additional lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/08_real_world_patterns).
+
+## Docker & GitHub Codespaces Quickstart
+
+Open the distribution repository in a dev container or build on Linux amd64 or arm64. For private downloads set `GH_TOKEN` to a read-only token with access to the distribution and pass it as a BuildKit secret. Never place credentials in a Dockerfile or a build argument. The build verifies release files against the SHA3-256 manifest in the checkout. An installer or archive for another architecture cannot substitute for the selected target.
+
+~~~sh
+docker build --secret id=github_token,env=GH_TOKEN -t zenox:1.6.2 .
+docker run --rm zenox:1.6.2 zenox --version
+docker run --rm zenox:1.6.2 zenox run learning/08_real_world_patterns/30_proven_inventory.znx
+~~~
+
+The image includes the compiled CLI, VSIX, 24 official packages, proofs, flagships, software and 362 lessons. Python interoperability requires a separate trusted Python installation. The dev container uses a non-root account. Use a writable workspace for your own projects.

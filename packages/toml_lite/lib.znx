@@ -1,46 +1,152 @@
-# Flat configuration with JSON-compatible TOML values and bare keys.
+# Split only at the current nesting level. Quoted hashes are literal.
+def pieces(text,sep):
+    out = []
+    part = ""
+    quote = ""
+    escaped = False
+    depth = 0
+    comment = False
+    i = 0
+    while i < len(text):
+        c = text[i]
+        i = i+1
+        if comment:
+            if c!="\n":
+                continue
+            comment = False
+        if quote!="":
+            if not escaped and text[i-1:i-1+len(quote)]==quote:
+                part = part+quote
+                i = i+len(quote)-1
+                quote = ""
+            else:
+                escaped = c=="\\" and not escaped and quote[0]=='"'
+                part = part+c
+            continue
+        if c=="#":
+            comment = True
+            continue
+        if c=="'" or c=='"':
+            quote = c
+            if text[i:i+2]==c+c:
+                quote = c+c+c
+                i = i+2
+            part = part+quote
+            continue
+        if c=="[" or c=="{":
+            depth = depth+1
+        if c=="]" or c=="}":
+            depth = depth-1
+        guard(depth>=0,"unexpected closing bracket")
+        if c==sep and depth==0:
+            append(out,trim(part))
+            part = ""
+        else:
+            part = part+c
+    guard(depth==0 and quote=="","unfinished TOML value")
+    if trim(part)!="":
+        append(out,trim(part))
+    return out
+
 def key_ok(name):
     guard(len(name)>0,"empty key")
     for c in name:
-        guard(c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-","expected bare key")
+        guard(c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-","invalid key")
     return True
 
-def valid_value(x):
-    if type(x)=="list":
-        for item in x:
-            valid_value(item)
+def key_name(k):
+    guard(len(k)>0,"empty key")
+    if k[0]=='"':
+        return std.json.parse(k)
+    if k[0]=="'":
+        return k[1:-1]
+    key_ok(k)
+    return k
+
+def store_at(obj,path,value,mode):
+    guard(len(path)>0,"missing key")
+    key = path[0]
+    if len(path)==1 and mode=="value":
+        guard(not (key in obj),"duplicate key")
+        set_item(obj,key,value)
+        return obj
+    if len(path)==1 and mode=="array":
+        seq = []
+        if key in obj:
+            seq = obj[key]
+        guard(type(seq)=="list","expected array of tables")
+        set_item(obj,key,seq+[{}])
+        return obj
+    child = {}
+    if key in obj:
+        child = obj[key]
+    if type(child)=="list":
+        guard(len(child)>0 and len(path)>1,"invalid array table")
+        next_item = store_at(child[-1],path[1:],value,mode)
+        child = child[:-1]+[next_item]
     else:
-        guard(type(x) in ["int","float","bool","str"],"unsupported TOML value")
-    return True
+        guard(type(child)=="dict","expected table")
+        if len(path)>1:
+            child = store_at(child,path[1:],value,mode)
+    set_item(obj,key,child)
+    return obj
+
+def parse_item(raw):
+    guard(len(raw)>0,"expected TOML value")
+    if raw[0]=="[":
+        return [parse_item(x) for x in pieces(raw[1:-1],",")]
+    if raw[0]=="{":
+        item = {}
+        for part in pieces(raw[1:-1],","):
+            pair = pieces(part,"=")
+            guard(len(pair)==2,"expected inline key=value")
+            item = store_at(item,[key_name(k) for k in pieces(pair[0],".")],parse_item(pair[1]),"value")
+        return item
+    if raw[:3]=="'''" or raw[:3]=='"""':
+        content = raw[3:-3]
+        if content[:1]=="\n":
+            content = content[1:]
+        if raw[0]=="'":
+            return content
+        return std.json.parse('"'+std.text.join(std.text.split(content,"\n"),"\\n")+'"')
+    if raw[0]=="'":
+        return raw[1:-1]
+    result = std.json.parse(raw)
+    guard(type(result) in ["int","float","str","bool"],"invalid TOML value")
+    return result
 
 def parse(text):
     out = {}
-    for line in std.text.split(text,"\n"):
-        quote = False
-        escaped = False
-        value = ""
-        for c in line:
-            if c=="#" and not quote:
-                break
-            if not escaped and c=='"':
-                quote = not quote
-            escaped = c=="\\" and not escaped
-            value = value + c
-        if trim(value) != "":
-            n = std.text.find(value,"=")
-            guard(n>0,"expected key = value")
-            name = trim(value[:n])
-            key_ok(name)
-            guard(not (name in out),"duplicate key")
-            item = std.json.parse(trim(value[n+1:]))
-            valid_value(item)
-            set_item(out,name,item)
+    section = []
+    for line in pieces(text,"\n"):
+        if line=="":
+            continue
+        if line[:2]=="[[":
+            guard(line[-2:]=="]]","expected closing brackets")
+            section = [key_name(k) for k in pieces(line[2:-2],".")]
+            out = store_at(out,section,{},"array")
+        elif line[0]=="[":
+            guard(line[-1]=="]","expected closing bracket")
+            section = [key_name(k) for k in pieces(line[1:-1],".")]
+            out = store_at(out,section,{},"table")
+        else:
+            pair = pieces(line,"=")
+            guard(len(pair)==2,"expected key=value")
+            path = [key_name(k) for k in pieces(pair[0],".")]
+            out = store_at(out,section+path,parse_item(pair[1]),"value")
     return out
 
+def render(x):
+    if type(x)=="list":
+        return "["+std.text.join([render(v) for v in x],", ")+"]"
+    if type(x)=="dict":
+        return "{"+std.text.join([std.json.stringify(k)+" = "+render(x[k]) for k in keys(x)],", ")+"}"
+    guard(type(x) in ["int","float","bool","str"],"unsupported TOML value")
+    return std.json.stringify(x)
+
+def valid_value(x):
+    render(x)
+    return True
+
 def dumps(obj):
-    lines = []
-    for k in keys(obj):
-        key_ok(k)
-        valid_value(obj[k])
-        append(lines,k+" = "+std.json.stringify(obj[k]))
-    return std.text.join(lines,"\n")
+    return std.text.join([std.json.stringify(k)+" = "+render(obj[k]) for k in keys(obj)],"\n")
