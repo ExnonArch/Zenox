@@ -1,0 +1,6 @@
+---
+description: Verify Zenox proofs and diagnose counterexamples
+globs: "**/*.znx"
+alwaysApply: false
+---
+Run `zenox check file.znx --error-format=json` before running a program. Inspect a failing location with `zenox info file.znx:line:column` (one-based). Check preconditions, loop entry, preservation, and postconditions. Use static_assert for proven facts, and keep ghost data out of executable expressions. Use range(0, v.len()) to traverse a Vec. Resolve each counterexample at its cause. Draft-only hole() requires check --allow-holes. Remove all holes and admits before release. Keep signed capabilities unchanged.

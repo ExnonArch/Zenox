@@ -1,0 +1,10 @@
+# Store the shipping estimates in submission order.
+s = std.parallel.stream()
+s.enqueue(fn(n) => n*4,[3])
+s.enqueue(fn(n) => n+5,[5])
+print(s.sync()[0])
+print(std.parallel.map_chunks([1,2,3,4],2,fn(xs) => len(xs))[1])
+print(std.parallel.fused_reduce([1,2,3],fn(x) => x*2,fn(x) => x>2,0,fn(a,b) => a+b))
+# Output: 12
+# Output: 2
+# Output: 10

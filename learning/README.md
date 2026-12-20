@@ -1,4 +1,4 @@
-# Learn Zenox 1.5.1 in 354 programs
+# Learn Zenox 1.6.2 in 362 programs
 
 Start in the folder containing `learning/`. Read the opening comment, predict the result, run the file and compare the lines marked `# Output:`. Change one input and run it again. For the visitor and badge input lessons, enter **Ada**.
 
@@ -14,7 +14,7 @@ Try changing the fare from 12 to 15. Which part of the formula changes? When you
 
 ### What you need
 
-- Put Zenox 1.5.1 on PATH. Keep each chapter together, including its signed `leakage.fing` and hidden `.zenox/approvals` files. Start with an unmodified copy. Review the granted capabilities before you run a signed project. No private signing key is included.
+- Put Zenox 1.6.2 on PATH. Keep each chapter together, including its signed `leakage.fing` and hidden `.zenox/approvals` files. Start with an unmodified copy. Review the granted capabilities before you run a signed project. No private signing key is included.
 - The five lessons in `04_math_science_and_data/files/` create a receipt, recording and Parquet file if absent. Use a fresh exercise folder to repeat them from scratch. The other chapters do not need those files.
 - The MCP client starts the neighbouring packing tool over stdio. The Python examples use a local Python 3 installation. Chapters 7 and 8 use all 13 official libraries. Follow the [local package setup](../software/README.md) for the four new modules before running these chapters.
 - The simulator uses no industrial equipment. The services and boundaries lessons check denial through `znx.audit.denied`. They do not start a VM, load foreign code or connect to the internet. The human review lesson leaves an unsigned request pending.
@@ -419,3 +419,14 @@ Run `zenox vault keygen` and `zenox vault sign` there. Keep the generated keys p
 - [22 manifest rows](08_real_world_patterns/22_manifest_rows.znx) — Retain only nonempty lines of a shipping manifest.
 - [23 packing options](08_real_world_patterns/23_packing_options.znx) — Count packing orders for five distinct items.
 - [24 retry contact](08_real_world_patterns/24_retry_contact.znx) — Handle an unavailable contact and emit a fallback.
+
+### Verified computations and data pipelines
+
+- [25_shipping_batches](08_real_world_patterns/25_shipping_batches.znx) — Price pairs of shipments using the same tariff matrix.
+- [26_matrix_views](08_real_world_patterns/26_matrix_views.znx) — Sum readings from a bounded subset of the stations.
+- [27_ordered_workers](08_real_world_patterns/27_ordered_workers.znx) — Store the shipping estimates in submission order.
+- [28_message_authentication](08_real_world_patterns/28_message_authentication.znx) — Use a disposable key, verify a message, and reject a changed body.
+- [29_telemetry_bytes](08_real_world_patterns/29_telemetry_bytes.znx) — Read a packet without copying its payload.
+- [30_proven_inventory](08_real_world_patterns/30_proven_inventory.znx) — Prove each stock lookup lies inside the shelf.
+- [31_port_validation](08_real_world_patterns/31_port_validation.znx) — Keep proof-only state out of the program.
+- [32_inductive_limit](08_real_world_patterns/32_inductive_limit.znx) — The bound holds initially and after every increment.
