@@ -1,0 +1,4 @@
+# Read a feature toggle.
+import toml_lite
+print(toml_lite.parse("active = true # enabled").active)
+# Output: True

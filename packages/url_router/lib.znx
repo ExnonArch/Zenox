@@ -1,0 +1,75 @@
+# Index literal segments before named :parameters. Preserve duplicate query keys.
+def decode(text):
+    result = ""
+    i = 0
+    h = "0123456789abcdef"
+    while i<len(text):
+        ch = text[i]
+        if ch=="+":
+            ch = " "
+        elif ch=="%":
+            guard(i+2<len(text),"incomplete percent escape")
+            a = std.text.find(h,lower(text[i+1]))
+            b = std.text.find(h,lower(text[i+2]))
+            guard(a>=0 and b>=0 and a*16+b<128,"expected ASCII percent escape")
+            ch = chr(a*16+b)
+            i = i+2
+        result = result+ch
+        i = i+1
+    return result
+
+def query_params(text):
+    out = {}
+    for pair in std.text.split(text,"&"):
+        if pair!="":
+            n = std.text.find(pair,"=")
+            if n<0:
+                n = len(pair)
+            k = decode(pair[:n])
+            vals = []
+            if k in out:
+                vals = out[k]
+            append(vals,decode(pair[n+1:]))
+            set_item(out,k,vals)
+    return out
+
+def insert_node(node,parts,value):
+    if len(parts)==0:
+        set_item(node,"value",value)
+        return node
+    edges = node.edges
+    part = parts[0]
+    if part[0]==":":
+        guard(len(part)>1 and (node.param=="" or node.param==part[1:]),"ambiguous parameter")
+        set_item(node,"param",part[1:])
+        part = ":"
+    child = {"edges":{},"param":""}
+    if part in edges:
+        child = edges[part]
+    sub = insert_node(child,parts[1:],value)
+    set_item(edges,part,sub)
+    set_item(node,"edges",edges)
+    return node
+
+def build(routes):
+    node = {"edges":{},"param":""}
+    for route in keys(routes):
+        parts = [p for p in std.text.split(route,"/") if p!=""]
+        node = insert_node(node,parts,routes[route])
+    return node
+
+def match_route(node,url):
+    path = std.text.split(url,"?")[0]
+    params = {}
+    for part in std.text.split(path,"/"):
+        if part!="":
+            if part in node.edges and part!=":":
+                node = node.edges[part]
+            elif ":" in node.edges:
+                set_item(params,node.param,part)
+                node = node.edges[":"]
+            else:
+                return None
+    if not ("value" in node):
+        return None
+    return {"handler":node.value,"params":params,"query":query_params(url[len(path)+1:])}

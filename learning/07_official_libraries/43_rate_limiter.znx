@@ -1,0 +1,6 @@
+# Apply a one-token quota to simultaneous requests.
+import rate_limiter
+b=rate_limiter.bucket(1,1,0)
+r=rate_limiter.take(b,0)
+print(r["ok"],rate_limiter.take(r,0)["ok"])
+# Output: True False

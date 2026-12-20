@@ -1,0 +1,108 @@
+# Model 2 version 1, error correction L, byte mode, mask 0, ASCII.
+def gf(a,b):
+    r = 0
+    while b>0:
+        if b%2==1:
+            r = r ^ a
+        a = a*2
+        if a>=256:
+            a = a ^ 285
+        b = b//2
+    return r
+
+def codewords(text):
+    guard(len(text)<=17,"version 1-L supports up to 17 ASCII bytes")
+    words = [64+len(text)//16]
+    carry = (len(text)%16)*16
+    for c in text:
+        v = ord(c)
+        guard(v<128,"ASCII byte mode only")
+        append(words,carry+v//16)
+        carry = (v%16)*16
+    append(words,carry)
+    pad = 236
+    while len(words)<19:
+        append(words,pad)
+        pad = 253-pad
+    ecc = [0,0,0,0,0,0,0]
+    coeff = [127,122,154,164,11,68,117]
+    for word in words:
+        factor = ecc[0] ^ word
+        ecc = ecc[1:]+[0]
+        ecc = [ecc[i] ^ gf(coeff[i],factor) for i in range(7)]
+    return words+ecc
+
+def format_bit(i):
+    return (30660 >> i) & 1
+
+def fixed_cell(x,y):
+    for center in [[3,3],[17,3],[3,17]]:
+        r = max(abs(x-center[0]),abs(y-center[1]))
+        if r<=4:
+            if r==2 or r==4:
+                return 0
+            return 1
+    if x==6 or y==6:
+        return 1-(x+y)%2
+    if x==8:
+        if y<6:
+            return format_bit(y)
+        if y<9:
+            return format_bit(y-1)
+        if y==13:
+            return 1
+        if y>13:
+            return format_bit(y-6)
+    if y==8:
+        if x==7:
+            return format_bit(8)
+        if x<6:
+            return format_bit(14-x)
+        if x>=13:
+            return format_bit(20-x)
+    return -1
+
+def encode(text):
+    data = codewords(text)
+    cells = {}
+    for y in range(21):
+        set_item(cells,str(y*21+6),fixed_cell(6,y))
+    n = 0
+    up = True
+    for right in [20,18,16,14,12,10,8,5,3,1]:
+        for i in range(21):
+            y = i
+            if up:
+                y = 20-i
+            for x in [right,right-1]:
+                v = fixed_cell(x,y)
+                if v<0:
+                    v = (data[n//8] >> (7-n%8)) & 1
+                    if (x+y)%2==0:
+                        v = 1-v
+                    n = n+1
+                set_item(cells,str(y*21+x),v)
+        up = not up
+    guard(n==208,"invalid codeword count")
+    rows = []
+    for y in range(21):
+        append(rows,[cells[str(y*21+x)] for x in range(21)])
+    return rows
+
+def ascii(text):
+    rows = [" "*58 for i in range(4)]
+    for row in encode(text):
+        s = " "*8
+        for cell in row:
+            s = s+["  ","##"][cell]
+        append(rows,s+" "*8)
+    return std.text.join(rows+rows[:4],"\n")
+
+def svg(text):
+    rows = encode(text)
+    paths = []
+    for y in range(21):
+        for x in range(21):
+            if rows[y][x]==1:
+                append(paths,"M"+str(x+4)+" "+str(y+4)+"h1v1h-1z")
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" fill="white"/><path d="'+std.text.join(paths,"")+'"/></svg>'

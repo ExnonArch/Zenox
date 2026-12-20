@@ -1,0 +1,4 @@
+# Find the next UTC quarter hour after the first one.
+import cron_parser
+print(cron_parser.next_run("*/15 * * * *", 900))
+# Output: 1800

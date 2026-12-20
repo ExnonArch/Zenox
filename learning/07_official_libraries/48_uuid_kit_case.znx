@@ -1,0 +1,4 @@
+# Reproduce a UUID from a fixture.
+import uuid_kit
+print(uuid_kit.seeded("bill")==uuid_kit.seeded("bill"))
+# Output: True

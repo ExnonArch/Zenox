@@ -1,4 +1,4 @@
-# Learn Zenox 1.5.1 in 332 programs
+# Learn Zenox 1.5.1 in 354 programs
 
 Start in the folder containing `learning/`. Read the opening comment, predict the result, run the file and compare the lines marked `# Output:`. Change one input and run it again. For the visitor and badge input lessons, enter **Ada**.
 
@@ -370,6 +370,28 @@ Run `zenox vault keygen` and `zenox vault sign` there. Keep the generated keys p
 - [33 cash entry](07_official_libraries/33_cash_entry.znx) — Post a balanced pair of lines to an in-memory book.
 - [34 column clip](07_official_libraries/34_column_clip.znx) — Keep long identifiers inside a fixed terminal column.
 - [35 aligned row](07_official_libraries/35_aligned_row.znx) — Align two shipping columns and replace a line break.
+- [36 jwt_kit](07_official_libraries/36_jwt_kit.znx) — Verify an expiring HS256 token with a demonstration key.
+- [37 uuid_kit](07_official_libraries/37_uuid_kit.znx) — Validate fresh version 4 and timestamped version 7 UUIDs.
+- [38 toml_lite](07_official_libraries/38_toml_lite.znx) — Round-trip a flat settings file containing a literal hash.
+- [39 cron_parser](07_official_libraries/39_cron_parser.znx) — Find the next UTC quarter hour after the first one.
+- [40 markdown_lite](07_official_libraries/40_markdown_lite.znx) — Escape a user-supplied title before rendering HTML.
+- [41 qr_matrix](07_official_libraries/41_qr_matrix.znx) — Encode a short message as a 21 by 21 QR matrix.
+- [42 url_router](07_official_libraries/42_url_router.znx) — Extract a route parameter from an API path.
+- [43 rate_limiter](07_official_libraries/43_rate_limiter.znx) — Apply a one-token quota to simultaneous requests.
+- [44 graph_algo](07_official_libraries/44_graph_algo.znx) — Choose a cheaper two-hop route.
+- [45 cache_lru](07_official_libraries/45_cache_lru.znx) — Count a cache miss at the TTL boundary.
+- [46 semver_kit](07_official_libraries/46_semver_kit.znx) — Constrain updates to compatible major releases.
+- [47 jwt_kit](07_official_libraries/47_jwt_kit_case.znx) — Check a token before its activation time.
+- [48 uuid_kit](07_official_libraries/48_uuid_kit_case.znx) — Reproduce a UUID from a fixture.
+- [49 toml_lite](07_official_libraries/49_toml_lite_case.znx) — Read a feature toggle.
+- [50 cron_parser](07_official_libraries/50_cron_parser_case.znx) — Find midnight on the first Sunday of 1970.
+- [51 markdown_lite](07_official_libraries/51_markdown_lite_case.znx) — Inspect the tag of a block quote.
+- [52 qr_matrix](07_official_libraries/52_qr_matrix_case.znx) — Check the SVG coordinate system.
+- [53 url_router](07_official_libraries/53_url_router_case.znx) — Preserve repeated filters.
+- [54 rate_limiter](07_official_libraries/54_rate_limiter_case.znx) — Limit requests in a sliding window.
+- [55 graph_algo](07_official_libraries/55_graph_algo_case.znx) — Detect a circular dependency.
+- [56 cache_lru](07_official_libraries/56_cache_lru_case.znx) — Evict a stale entry after a cache hit.
+- [57 semver_kit](07_official_libraries/57_semver_kit_case.znx) — Order numbered prereleases.
 
 ## 8. Real-world patterns
 

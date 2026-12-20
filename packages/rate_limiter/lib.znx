@@ -1,0 +1,21 @@
+# Supply a monotonic clock in seconds. Retain the returned state after each attempt.
+def bucket(capacity,rate,now):
+    guard(capacity>=1 and rate>0,"expected capacity and refill rate")
+    return {"capacity":capacity,"tokens":capacity,"rate":rate,"last":now,"ok":False}
+
+def take(b,now):
+    guard(now>=b.last,"clock moved backwards")
+    tokens = min(b.capacity,b.tokens+(now-b.last)*b.rate)
+    allowed = tokens>=1
+    if allowed:
+        tokens = tokens-1
+    return {"capacity":b.capacity,"rate":b.rate,"tokens":tokens,"last":now,"ok":allowed}
+
+def sliding(history,now,window,limit):
+    guard(window>0 and limit>=1,"invalid window or quota")
+    guard(len(history)==0 or now>=history[-1],"clock moved backwards")
+    live = [t for t in history if t>now-window]
+    allowed = len(live)<limit
+    if allowed:
+        append(live,now)
+    return {"ok":allowed,"history":live}

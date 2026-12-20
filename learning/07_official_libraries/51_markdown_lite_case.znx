@@ -1,0 +1,4 @@
+# Inspect the tag of a block quote.
+import markdown_lite
+print(markdown_lite.ast("> notice")[0].tag)
+# Output: blockquote
