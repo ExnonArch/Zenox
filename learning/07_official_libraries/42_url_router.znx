@@ -1,0 +1,5 @@
+# Extract a route parameter from an API path.
+import url_router
+r=url_router.build({"/u/:id":"user"})
+print(url_router.match_route(r,"/u/42")["params"]["id"])
+# Output: 42

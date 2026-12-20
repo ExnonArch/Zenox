@@ -1,0 +1,5 @@
+# Encode a short message as a 21 by 21 QR matrix.
+import qr_matrix
+q=qr_matrix.encode("hello")
+print(len(q),len(q[0]))
+# Output: 21 21

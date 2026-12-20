@@ -1,0 +1,100 @@
+# SemVer precedence with comparator sets, caret, tilde and || alternatives.
+def digits(s):
+    if s=="":
+        return False
+    for c in s:
+        if not (c in "0123456789"):
+            return False
+    return True
+
+def ids(s,strict):
+    parts = std.text.split(s,".")
+    for item in parts:
+        guard(item!="","empty identifier")
+        for c in item:
+            guard(c in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-","invalid identifier")
+        guard(not (strict and digits(item) and len(item)>1 and item[0]=="0"),"leading zero")
+    return parts
+
+def parse(s):
+    full = std.text.split(s,"+")
+    guard(len(full)<=2,"multiple build tags")
+    build = []
+    if len(full)==2:
+        build = ids(full[1],False)
+    base = full[0]
+    pre = []
+    sep = std.text.find(base,"-")
+    if sep>=0:
+        pre = ids(base[sep+1:],True)
+        base = base[:sep]
+    v = ids(base,True)
+    guard(len(v)==3 and digits(v[0]) and digits(v[1]) and digits(v[2]),"expected MAJOR.MINOR.PATCH")
+    return {"major":int(v[0]),"minor":int(v[1]),"patch":int(v[2]),"pre":pre,"build":build}
+
+def compare(a,b):
+    x = parse(a)
+    y = parse(b)
+    for key in ["major","minor","patch"]:
+        if x[key]<y[key]:
+            return -1
+        if x[key]>y[key]:
+            return 1
+    if len(x.pre)==0 and len(y.pre)>0:
+        return 1
+    if len(y.pre)==0 and len(x.pre)>0:
+        return -1
+    for i in range(min(len(x.pre),len(y.pre))):
+        p = x.pre[i]
+        q = y.pre[i]
+        if digits(p)!=digits(q):
+            if digits(p):
+                return -1
+            return 1
+        if digits(p) and len(p)!=len(q):
+            if len(p)<len(q):
+                return -1
+            return 1
+        for j in range(min(len(p),len(q))):
+            if ord(p[j])<ord(q[j]):
+                return -1
+            if ord(p[j])>ord(q[j]):
+                return 1
+        if len(p)<len(q):
+            return -1
+        if len(p)>len(q):
+            return 1
+    if len(x.pre)<len(y.pre):
+        return -1
+    if len(x.pre)>len(y.pre):
+        return 1
+    return 0
+
+def accepts(s,spec):
+    if spec=="*":
+        return True
+    for op in [">=","<=",">","<","=","^","~"]:
+        if std.text.startswith(spec,op):
+            base = spec[len(op):]
+            d = compare(s,base)
+            if op=="^" or op=="~":
+                a = parse(s)
+                b = parse(base)
+                if d<0 or a.major!=b.major:
+                    return False
+                if op=="~":
+                    return a.minor==b.minor
+                return b.major>0 or (a.minor==b.minor and (b.minor>0 or a.patch==b.patch))
+            return (op=="=" and d==0) or (op==">" and d>0) or (op=="<" and d<0) or (op==">=" and d>=0) or (op=="<=" and d<=0)
+    return compare(s,spec)==0
+
+def satisfies(s,spec):
+    parse(s)
+    for part in std.text.split(spec,"||"):
+        ok = trim(part)!=""
+        for cond in std.text.split(trim(part)," "):
+            if cond!="" and not accepts(s,cond):
+                ok = False
+        if ok:
+            return True
+    return False

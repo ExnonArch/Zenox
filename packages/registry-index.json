@@ -50,5 +50,49 @@
   "invoice_kit": {
     "version": "1.5.1",
     "sha3_256": "f3a9c8346f7191577ed362b0650322120386529ec85c9b008d05c1c3c40c686b"
+  },
+  "jwt_kit": {
+    "version": "1.5.1",
+    "sha3_256": "4fcd913fbe34a18e9bfc6c2b16af85efa758c85e6d806f1130a1b75c9d80f2c4"
+  },
+  "markdown_lite": {
+    "version": "1.5.1",
+    "sha3_256": "4a9057b09087c3501fde709d4659061de1caa4156a55654395e4416478699f5c"
+  },
+  "toml_lite": {
+    "version": "1.5.1",
+    "sha3_256": "88fecc6a6d677c286e96041debde631e4ea3dd0d1bc5a9e8b5ec0526897d8229"
+  },
+  "uuid_kit": {
+    "version": "1.5.1",
+    "sha3_256": "8c4385ec76379e2b31c7fc10e890ddccab6c4daafd5e2d189ca1949672919f54"
+  },
+  "cache_lru": {
+    "version": "1.5.1",
+    "sha3_256": "b3216b76e79817ba84fad675739de290d542b5d8df91356722424c8f8317cdd9"
+  },
+  "graph_algo": {
+    "version": "1.5.1",
+    "sha3_256": "1d3a0308721080db4489e2c2a0ea09fe17a59c97358275b10396f8a34310a9ed"
+  },
+  "rate_limiter": {
+    "version": "1.5.1",
+    "sha3_256": "a1c044fc12b0f4be40b6f1ded3c979ec5e7c8a5673f688a4382ac190d78e283c"
+  },
+  "url_router": {
+    "version": "1.5.1",
+    "sha3_256": "1821350d5f8f5ed1f9d5aa315eb928bdd508368d723f192eb1eb40323e4c8ff2"
+  },
+  "cron_parser": {
+    "version": "1.5.1",
+    "sha3_256": "6ae635588336afd231475636286a45415322e12009c44304193596a018cb08f1"
+  },
+  "semver_kit": {
+    "version": "1.5.1",
+    "sha3_256": "21d9d40103eef4951a18ceaa7692b695fd830c28e8e432633da74c0abd247383"
+  },
+  "qr_matrix": {
+    "version": "1.5.1",
+    "sha3_256": "aadb43a7fc63099aff8776d088706b99f3143a0de4fa07bfcba7eedd6c2332ad"
   }
 }

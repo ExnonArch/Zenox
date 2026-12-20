@@ -1,0 +1,4 @@
+# Constrain updates to compatible major releases.
+import semver_kit
+print(semver_kit.satisfies("1.3.0","^1.2.0"),semver_kit.satisfies("2.0.0","^1.2.0"))
+# Output: True False

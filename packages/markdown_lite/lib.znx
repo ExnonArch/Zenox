@@ -1,0 +1,35 @@
+# A small, closed set of HTML tags. No raw HTML, attributes or URLs.
+def escape(text):
+    return replace(replace(replace(text,"&","&amp;"),"<","&lt;"),">","&gt;")
+
+def ast(text):
+    nodes = []
+    code = False
+    lines = []
+    for line in std.text.split(text,"\n"):
+        if std.text.startswith(line,"~~~"):
+            if code:
+                append(nodes,{"tag":"pre","text":std.text.join(lines,"\n")})
+                lines = []
+            code = not code
+        elif code:
+            append(lines,line)
+        elif trim(line)!="":
+            tag = "p"
+            for n in range(1,7):
+                if std.text.startswith(line,"#"*n+" "):
+                    tag = "h"+str(n)
+                    line = line[n+1:]
+                    break
+            if std.text.startswith(line,"> "):
+                tag = "blockquote"
+                line = line[2:]
+            append(nodes,{"tag":tag,"text":line})
+    guard(not code,"unclosed ~~~ block")
+    return nodes
+
+def html(text):
+    lines = []
+    for node in ast(text):
+        append(lines,"<"+node.tag+">"+escape(node.text)+"</"+node.tag+">")
+    return std.text.join(lines,"\n")

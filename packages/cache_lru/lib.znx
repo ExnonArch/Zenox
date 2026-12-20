@@ -1,0 +1,26 @@
+# Immutable state transitions. Time and TTL use the same caller-supplied clock.
+def new(capacity):
+    guard(type(capacity)=="int" and capacity>0,"expected positive capacity")
+    return {"capacity":capacity,"rows":[],"hits":0,"misses":0,"found":False,"value":None}
+
+def put(cache,key,value,now,ttl):
+    guard(ttl>0,"positive TTL required")
+    rows = [r for r in cache.rows if r.expires>now and r.key!=key]
+    append(rows,{"key":key,"value":value,"expires":now+ttl})
+    if len(rows)>cache.capacity:
+        rows = rows[1:]
+    return {"capacity":cache.capacity,"rows":rows,"hits":cache.hits,"misses":cache.misses,"found":False,"value":None}
+
+def get(cache,key,now):
+    rows = []
+    selected = None
+    for r in cache.rows:
+        if r.expires>now:
+            if r.key==key:
+                selected = r
+            else:
+                append(rows,r)
+    if selected!=None:
+        append(rows,selected)
+        return {"capacity":cache.capacity,"rows":rows,"hits":cache.hits+1,"misses":cache.misses,"found":True,"value":selected.value}
+    return {"capacity":cache.capacity,"rows":rows,"hits":cache.hits,"misses":cache.misses+1,"found":False,"value":None}

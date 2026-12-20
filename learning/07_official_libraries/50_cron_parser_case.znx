@@ -1,0 +1,4 @@
+# Find midnight on the first Sunday of 1970.
+import cron_parser
+print(cron_parser.next_run("0 0 * * 0",0))
+# Output: 259200
