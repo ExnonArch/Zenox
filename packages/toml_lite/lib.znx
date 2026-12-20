@@ -1,0 +1,46 @@
+# Flat configuration with JSON-compatible TOML values and bare keys.
+def key_ok(name):
+    guard(len(name)>0,"empty key")
+    for c in name:
+        guard(c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-","expected bare key")
+    return True
+
+def valid_value(x):
+    if type(x)=="list":
+        for item in x:
+            valid_value(item)
+    else:
+        guard(type(x) in ["int","float","bool","str"],"unsupported TOML value")
+    return True
+
+def parse(text):
+    out = {}
+    for line in std.text.split(text,"\n"):
+        quote = False
+        escaped = False
+        value = ""
+        for c in line:
+            if c=="#" and not quote:
+                break
+            if not escaped and c=='"':
+                quote = not quote
+            escaped = c=="\\" and not escaped
+            value = value + c
+        if trim(value) != "":
+            n = std.text.find(value,"=")
+            guard(n>0,"expected key = value")
+            name = trim(value[:n])
+            key_ok(name)
+            guard(not (name in out),"duplicate key")
+            item = std.json.parse(trim(value[n+1:]))
+            valid_value(item)
+            set_item(out,name,item)
+    return out
+
+def dumps(obj):
+    lines = []
+    for k in keys(obj):
+        key_ok(k)
+        valid_value(obj[k])
+        append(lines,k+" = "+std.json.stringify(obj[k]))
+    return std.text.join(lines,"\n")

@@ -1,0 +1,59 @@
+# Unix UTC with five numeric fields. Sundays are 0 or 7.
+def field(spec,lo,hi):
+    out = []
+    for word in std.text.split(spec,","):
+        parts = std.text.split(word,"/")
+        guard(len(parts)<=2,"invalid step")
+        step = 1
+        if len(parts)==2:
+            step = int(parts[1])
+        a = lo
+        b = hi
+        if parts[0]!="*":
+            ends = std.text.split(parts[0],"-")
+            guard(len(ends)<=2,"invalid range")
+            a = int(ends[0])
+            if len(ends)==2:
+                b = int(ends[1])
+            elif len(parts)==1:
+                b = a
+        guard(step>0 and a>=lo and b<=hi and a<=b,"invalid cron field")
+        v = a
+        while v<=b:
+            if not (v in out):
+                append(out,v)
+            v = v+step
+    return out
+
+def parse(spec):
+    f = [x for x in std.text.split(trim(spec)," ") if x!=""]
+    guard(len(f)==5,"expected minute hour day month weekday")
+    return {"minutes":field(f[0],0,59),"hours":field(f[1],0,23),"days":field(f[2],1,31),"months":field(f[3],1,12),"week":field(f[4],0,7),"either":f[2]!="*" and f[4]!="*"}
+
+def calendar(day):
+    z = day+719468
+    era = z//146097
+    d = z-era*146097
+    y = (d-d//1460+d//36524-d//146096)//365
+    doy = d-(365*y+y//4-y//100)
+    mp = (5*doy+2)//153
+    dom = doy-(153*mp+2)//5+1
+    return [(mp+2)%12+1,dom]
+
+def next_run(spec,after):
+    c = parse(spec)
+    day = after//86400
+    for i in range(366*9):
+        date = calendar(day)
+        wd = (day+4)%7
+        week = wd in c.week or (wd==0 and 7 in c.week)
+        dom = date[1] in c.days
+        if date[0] in c.months and ((week and dom) or (c.either and (week or dom))):
+            for h in range(24):
+                if h in c.hours and day*86400+h*3600+3599>after:
+                    for m in range(60):
+                        t = day*86400+h*3600+m*60
+                        if t>after and m in c.minutes:
+                            return t
+        day = day+1
+    guard(False,"no matching date in nine years")

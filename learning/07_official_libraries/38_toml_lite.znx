@@ -1,0 +1,5 @@
+# Round-trip a flat settings file containing a literal hash.
+import toml_lite
+v={"n": 4, "tag":"a#b"}
+print(toml_lite.parse(toml_lite.dumps(v))==v)
+# Output: True

@@ -1,0 +1,4 @@
+# Detect a circular dependency.
+import graph_algo
+print(graph_algo.has_cycle({"a":{"b":1},"b":{"a":1}}))
+# Output: True

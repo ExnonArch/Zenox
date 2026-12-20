@@ -1,0 +1,4 @@
+# Choose a cheaper two-hop route.
+import graph_algo
+print(graph_algo.dijkstra({"a":{"b":9,"c":1},"c":{"b":1},"b":{}},"a")["b"])
+# Output: 2

@@ -1,0 +1,7 @@
+# Evict a stale entry after a cache hit.
+import cache_lru
+c=cache_lru.put(cache_lru.new(2),"A",1,1,10)
+c=cache_lru.put(c,"B",2,1,10)
+c=cache_lru.put(cache_lru.get(c,"A",2),"C",3,2,10)
+print(cache_lru.get(c,"B",3).found)
+# Output: False

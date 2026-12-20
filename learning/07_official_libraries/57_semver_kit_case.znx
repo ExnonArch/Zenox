@@ -1,0 +1,4 @@
+# Order numbered prereleases.
+import semver_kit
+print(semver_kit.compare("1.0.0-rc.9","1.0.0-rc.10"))
+# Output: -1

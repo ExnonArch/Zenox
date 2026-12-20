@@ -1,0 +1,4 @@
+# Limit requests in a sliding window.
+import rate_limiter
+print(rate_limiter.sliding([1,2],3,5,2).ok)
+# Output: False

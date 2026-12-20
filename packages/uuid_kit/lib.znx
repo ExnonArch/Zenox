@@ -1,0 +1,38 @@
+# RFC 9562. Call v7 with a Unix timestamp in milliseconds.
+def digits(n, width):
+    h = "0123456789abcdef"
+    out = ""
+    for i in range(width):
+        out = h[n%16] + out
+        n = n // 16
+    return out
+
+def format_id(raw, ver):
+    nibble = std.text.find("0123456789abcdef",raw[16])
+    return raw[:8]+"-"+raw[8:12]+"-"+ver+raw[13:16]+"-"+"89ab"[nibble%4]+raw[17:20]+"-"+raw[20:]
+
+def v4():
+    return format_id(std.crypto.random_hex(16),"4")
+
+def v7(ms):
+    guard(type(ms)=="int" and ms>=0 and ms<281474976710656,"expected 48-bit Unix milliseconds")
+    return format_id(digits(ms,12)+std.crypto.random_hex(10),"7")
+
+def seeded(seed):
+    return format_id(std.text.hash_sha3(seed)[:32],"4")
+
+def seeded_v7(ms, seed):
+    guard(type(ms)=="int" and ms>=0 and ms<281474976710656,"expected 48-bit Unix milliseconds")
+    return format_id(digits(ms,12)+std.text.hash_sha3(seed)[:20],"7")
+
+def valid(s):
+    if type(s)!="str" or len(s)!=36:
+        return False
+    s = lower(s)
+    for i in range(36):
+        if i in [8,13,18,23]:
+            if s[i]!="-":
+                return False
+        elif not (s[i] in "0123456789abcdef"):
+            return False
+    return s[14] in "47" and s[19] in "89ab"
