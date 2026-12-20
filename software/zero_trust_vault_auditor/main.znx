@@ -1,0 +1,125 @@
+@require(mcp=["attestation"],fs="read_write",net=false,shell=false)
+# Zenox Guard. Audit inert snapshots only. Report findings without source text.
+import audit_report
+import env_guard
+import cli_table
+
+policy Gate:
+    deny when ctx.findings > 0:
+    review when ctx.files == 0:
+    allow when True:
+
+def fingerprint(path):
+    return std.text.hash_sha3(replace(std.fs.read(path),"\r\n","\n"))
+
+def attest():
+    guard(std.fs.exists("project/leakage.fing"),"Missing target vault")
+    guard(trim(std.fs.read("project/audit_probe.znx")) == "# Zenox Guard vault probe","Unexpected probe source")
+    before = fingerprint("project/leakage.fing")
+    server = znx.mcp.connect("attestation")
+    info = std.json.parse(server.read_resource("zenox://vault").contents[0].text)
+    guard(info.verified and not info.solo,"Target signature invalid")
+    guard(before == trim(std.fs.read("approved.sha3")) and before == fingerprint("project/leakage.fing"),"Unapproved or changed vault")
+    return before
+
+def check_packages():
+    pins = std.json.parse(std.fs.read("project/zenox.lock"))
+    names = keys(pins)
+    hits = []
+    dirs = []
+    if std.fs.exists("project/packages"):
+        dirs = std.fs.list_dir("project/packages")
+    for directory in dirs:
+        if not (directory in names):
+            append(hits,{"path":"project/packages/"+directory,"code":"UNLOCKED","line":0})
+    for name in names:
+        guard(not contains(name,"/") and not contains(name,"\\") and name != "." and name != "..","Invalid package name")
+        files = {}
+        path = "project/packages/"+name
+        if name in dirs:
+            for file in std.fs.list_dir(path):
+                if std.text.endswith(file,".znx"):
+                    module_path = path+"/"+file
+                    set_item(files,file,replace(std.fs.read(module_path),"\r\n","\n"))
+        if len(keys(files)) == 0 or std.text.hash_sha3(std.json.stringify(files)) != pins[name].sha3_256:
+            append(hits,{"path":path,"code":"DIGEST","line":0})
+    return hits
+
+def walk(base, depth):
+    guard(depth <= 24,"Snapshot nesting exceeds 24 levels")
+    out = []
+    for child in std.fs.list_dir(base):
+        path = base+"/"+child
+        directory = False
+        try:
+            listing = std.fs.list_dir(path)
+            directory = True
+        except not_directory:
+            directory = False
+        if directory:
+            out = out + walk(path,depth+1)
+        elif child != "audit_probe.znx" and child != "leakage.fing" and child != "zenox-pkg.toml":
+            for extension in [".znx",".json",".toml",".yaml",".yml",".ini",".js",".py",".txt",".cfg",".env"]:
+                if std.text.endswith(lower(child),extension):
+                    append(out,path)
+    return out
+
+def history():
+    with znx.db.open("audit.db") as db:
+        return db.query("SELECT seq,entries,hash FROM postings ORDER BY seq")
+
+def run_scan(book, count):
+    vault_hash = attest()
+    lock_hash = fingerprint("project/zenox.lock")
+    findings = check_packages()
+    paths = walk("project",0)
+    inventory = {}
+    for path in paths:
+        source = std.fs.read(path)
+        set_item(inventory,path,std.text.hash_sha3(source))
+        for hit in env_guard.findings(source):
+            append(findings,{"path":path,"code":hit.code,"line":hit.line})
+    guard(vault_hash == fingerprint("project/leakage.fing") and lock_hash == fingerprint("project/zenox.lock"),"Snapshot changed")
+    decision = upper(Gate({"findings":len(findings),"files":len(paths)}))
+    summary = f"Scan {count} {decision} | {len(paths)} files | {len(findings)} findings"
+    md = audit_report.markdown(findings,summary)
+    page = audit_report.html(findings,summary)
+    event = {"at":std.time.now_ms(),"summary":summary,"vault":vault_hash,"lock":lock_hash,"files":inventory,"findings":findings,"markdown":std.text.hash_sha3(md),"html":std.text.hash_sha3(page)}
+    tip = book.post("scan-"+str(count),[{"account":"audits","debit":1,"event":event},{"account":"completed","credit":1}])
+    std.fs.write("report.md",md)
+    std.fs.write("report.html",page)
+    print(summary)
+    print("Journal head",tip)
+    return decision
+
+def main(args):
+    command = "scan"
+    if len(args) > 0:
+        command = args[0]
+    if command == "help":
+        print("Commands: scan (default), check (CI), history, verify, restore")
+        print("Place a reviewed snapshot under project/ and verify the independent approved.sha3 pin.")
+        return True
+    guard(len(args) <= 1 and command in ["scan","check","history","verify","restore"],"Use scan, check, history, verify or restore")
+    guard(command in ["scan","check"] or std.fs.exists("audit.db"),"No audit journal")
+    book = znx.ledger.open("audit.db")
+    guard(book.verify_chain(),"Audit journal corrupted")
+    rows = history()
+    if command in ["scan","check"]:
+        result = run_scan(book,len(rows)+1)
+        guard(command == "scan" or result == "ALLOW","Guard policy did not pass. Review report.md")
+    elif command == "history":
+        for row in rows:
+            event = std.json.parse(row.entries)[0].event
+            print(cli_table.row([event.at,event.summary,row.hash],[14,52,64]))
+    else:
+        guard(len(rows) > 0,"No previous audit")
+        latest = rows[len(rows)-1]
+        event = std.json.parse(latest.entries)[0].event
+        if command == "restore":
+            std.fs.write("report.md",audit_report.markdown(event.findings,event.summary))
+            std.fs.write("report.html",audit_report.html(event.findings,event.summary))
+        guard(fingerprint("report.md") == event.markdown and fingerprint("report.html") == event.html,"Reports differ from journal")
+        print("Verified",len(rows),"scans",latest.hash)
+
+main(std.sys.args())

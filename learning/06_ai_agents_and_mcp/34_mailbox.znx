@@ -1,0 +1,7 @@
+# Model a running inventory count using messages.
+actor Stock(state,msg):
+    return state+msg
+counter = spawn_actor(Stock,10)
+send(counter,4)
+print(ask(counter,-3))
+# Output: 11

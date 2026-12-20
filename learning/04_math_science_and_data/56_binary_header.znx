@@ -1,0 +1,5 @@
+# Round-trip two unsigned counters in a small packet.
+wire = std.struct.pack("<IH",[12,300])
+parts = std.struct.unpack("<I H",wire)
+print(parts[0],parts[1])
+# Output: 12 300

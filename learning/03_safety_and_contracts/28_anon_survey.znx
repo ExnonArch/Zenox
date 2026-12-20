@@ -1,0 +1,8 @@
+# Disclose only a survey cohort.
+@pii
+identity = "fixture-user"
+@redactor
+def cohort(user: pii str) -> str:
+    return "cohort A"
+print(cohort(identity))
+# Output: cohort A

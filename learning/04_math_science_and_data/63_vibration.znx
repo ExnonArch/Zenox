@@ -1,0 +1,4 @@
+# Check signal energy and detect one dominant peak.
+samples = [0,10,0,0]
+print(int(std.signal.rms(samples)),len(std.signal.peak_detect(samples,6)))
+# Output: 5 1

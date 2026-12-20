@@ -1,0 +1,5 @@
+# Time a calculation without hard-coding a host speed.
+before = std.time.now_ms()
+total = sum(range(100))
+print(total,std.time.elapsed_ms(before)>=0)
+# Output: 4950 True

@@ -1,0 +1,4 @@
+# Add quantities in the same currency before subtracting a fee.
+gross = 30<USD> + 25<USD>
+print(gross-1<USD>)
+# Output: 54

@@ -1,0 +1,4 @@
+# Count packing orders for five distinct items.
+ways = recurse(5,fn(next_step,n)=>1 if n<2 else n*next_step(n-1))
+print(ways)
+# Output: 120

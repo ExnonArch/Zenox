@@ -1,0 +1,4 @@
+# Reject authority changes in a synthesized plugin.
+code = "def f(x):\n    gain_access(net=false)\n    return 7"
+print(znx.synth.verify_candidate(code,[[1,7]]).valid)
+# Output: False

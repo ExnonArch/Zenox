@@ -1,0 +1,6 @@
+# Smooth a sensor reading before applying a bounded controller.
+import control
+estimate = control.low_pass(18,20,0.5)
+pid = control.pid_new(2,0,0,-3,3)
+print(int(control.pid_step(pid,21,estimate,1).output))
+# Output: 3

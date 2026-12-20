@@ -1,0 +1,22 @@
+# Exact integer minor units. Reject invalid external identifiers before posting.
+def identifier(text):
+    guard(len(text) > 0 and len(text) <= 40, "Expected a 1-40 character ID")
+    for c in text:
+        guard(contains("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",c),"Use letters, digits, hyphens and underscores")
+    return text
+
+def positive(text):
+    number = int(text)
+    guard(str(number) == text and number > 0 and number <= 1000000000,"Use a positive integer up to one billion")
+    return number
+
+def amount(qty, cents, currency):
+    guard(currency in ["USD","EUR"], "Use USD or EUR")
+    guard(qty > 0 and cents > 0 and qty <= 1000000000 and cents <= 1000000000,"Invalid quantity or unit price")
+    if currency == "USD":
+        return qty * cents * 1<USD>
+    return qty * cents * 1<EUR>
+
+def posting(left, right, units):
+    guard(units > 0 and left != right,"Expected distinct accounts and positive units")
+    return [{"account":left,"debit":units},{"account":right,"credit":units}]

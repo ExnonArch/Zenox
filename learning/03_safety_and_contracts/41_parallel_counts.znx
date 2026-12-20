@@ -1,0 +1,6 @@
+# Merge independently calculated regional counts.
+parallel:
+    east = sum([2,3])
+    west = sum([1,5])
+print(east+west)
+# Output: 11

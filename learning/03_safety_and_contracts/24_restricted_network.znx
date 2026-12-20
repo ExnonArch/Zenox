@@ -1,0 +1,4 @@
+# Narrow access before processing a customer record.
+with restrict(net=false,shell=false):
+    print(znx.audit.denied('std.net.get("https://example.invalid")'))
+# Output: True

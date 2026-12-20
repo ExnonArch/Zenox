@@ -1,0 +1,8 @@
+# Use a replicated count to construct a mock API response.
+import crdt
+import http_mock
+left = crdt.increment(crdt.g_counter("a"),4)
+right = crdt.increment(crdt.g_counter("b"),5)
+reply = http_mock.ok({"visits":crdt.value(crdt.merge(left,right))})
+print(reply.status,reply.body.visits)
+# Output: 200 9

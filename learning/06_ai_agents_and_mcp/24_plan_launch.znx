@@ -1,0 +1,4 @@
+# Decompose two phases into ordered actions.
+plan = std.plan.htn(["verify","release"],{"verify":[["test"]],"release":["pack","sign"]},0)
+print(join(plan.actions," "))
+# Output: test pack sign

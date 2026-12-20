@@ -1,0 +1,10 @@
+# Merge independent device updates twice without double-counting.
+x = std.crdt.g_counter("north")
+y = std.crdt.g_counter("south")
+x.increment(3)
+y.increment(6)
+y.merge(x)
+x.merge(y)
+x.merge(y)
+print(x.value())
+# Output: 9

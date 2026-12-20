@@ -1,0 +1,5 @@
+# Test a create response without a server.
+import http_mock
+result = http_mock.response(201,{"sku":"A9"})
+print(result.status,result.body.sku)
+# Output: 201 A9

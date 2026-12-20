@@ -1,0 +1,6 @@
+# Split a receipt between revenue and tax accounts.
+import ledger
+rows = [{"account":"cash","amount":110},{"account":"sales","amount":-100},{"account":"tax","amount":-10}]
+log = ledger.post(ledger.empty(),"s1",rows)
+print(ledger.balance(log,"cash"),ledger.balance(log,"tax"))
+# Output: 110 -10

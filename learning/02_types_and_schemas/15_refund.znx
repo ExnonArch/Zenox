@@ -1,0 +1,6 @@
+# Unpack a refund reason before notifying support.
+enum Resolution: Hold, Credit(cents: int)
+choice = Resolution.Credit(125)
+if let Resolution.Credit(amount) = choice:
+    print("credit",amount)
+# Output: credit 125

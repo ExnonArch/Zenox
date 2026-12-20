@@ -1,0 +1,7 @@
+# Check both bounds on a restocking operation.
+def replenish(stock: int,qty: int) -> int:
+    requires stock >= 0 and qty > 0
+    ensures result > stock
+    return stock+qty
+print(replenish(12,7))
+# Output: 19

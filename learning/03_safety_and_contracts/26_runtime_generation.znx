@@ -1,0 +1,4 @@
+# Check that reporting code cannot extend the runtime.
+@require(net=false,fs="none",shell=false)
+print(znx.audit.denied('synthesize_dsl(domain="chart")'),znx.audit.denied('sandbox_compile("task")'))
+# Output: True True

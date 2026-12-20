@@ -1,0 +1,12 @@
+# Join a background conversion before selecting its result.
+def kg(crates):
+    return crates*6
+job = spawn kg(7)
+messages = channel(1)
+messages.send(job.join())
+select:
+    case amount = messages.recv():
+        print(amount)
+    timeout 100:
+        print("timeout")
+# Output: 42

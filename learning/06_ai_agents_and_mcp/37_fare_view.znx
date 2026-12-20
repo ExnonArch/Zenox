@@ -1,0 +1,8 @@
+# Update a computed fare and render an accessible label.
+view Fare(label):
+    return std.ui.text(label,aria_label="Price")
+trips = signal(2)
+total = computed(fn()=>trips.get()*4)
+trips.set(5)
+print(contains(std.ui.html(Fare(str(total.get()))),"20"))
+# Output: True

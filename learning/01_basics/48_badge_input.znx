@@ -1,0 +1,4 @@
+# Enter Ada to personalize a badge and inspect the input type.
+name = trim(input("First name? "))
+std.io.print(upper(name),type(name),type_of(name))
+# Output: First name? ADA str str

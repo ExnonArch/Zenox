@@ -1,0 +1,5 @@
+# Update a sales forecast with a recent demand spike.
+import timeseries
+levels = timeseries.ewma([10,10,20],0.5)
+print(int(levels[2]))
+# Output: 15

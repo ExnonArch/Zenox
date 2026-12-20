@@ -1,0 +1,6 @@
+# Bind a name containing an apostrophe to a query.
+with znx.db.open(":memory:") as db:
+    buyer = "O'Neil"
+    rows = query(db): SELECT :buyer AS buyer, LENGTH(:buyer) AS size
+    print(rows[0].buyer,rows[0].size)
+# Output: O'Neil 6

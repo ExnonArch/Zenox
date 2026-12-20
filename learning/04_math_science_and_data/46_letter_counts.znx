@@ -1,0 +1,4 @@
+# Compare letter fractions on two short classroom strings.
+fractions = [std.bio.gc_content(s) for s in ["GGCC","AATT"]]
+print(fractions[0]>0.5,fractions[1]>0.5)
+# Output: True False

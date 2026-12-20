@@ -1,0 +1,5 @@
+# Check required fields before routing a request.
+import json_schema
+item = {"email":"fixture","id":7}
+print(json_schema.required(item,["id"]),json_schema.required(item,["phone"]))
+# Output: True False

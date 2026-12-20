@@ -1,0 +1,7 @@
+# Remove a tag without discarding a different observation.
+import crdt
+tags = crdt.add(crdt.or_set("tablet"),"fragile",1)
+tags = crdt.add(tags,"rush",2)
+tags = crdt.remove(tags,"fragile")
+print(crdt.contains(tags,"fragile"),crdt.contains(tags,"rush"))
+# Output: False True

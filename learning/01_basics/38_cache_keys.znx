@@ -1,0 +1,7 @@
+# Retire stale entries and overlay new configuration.
+cfg = {"zone":"east","debug":True}
+delete_item(cfg,"debug")
+set_item(cfg,"days",2)
+merged = merge(cfg,{"zone":"west"})
+print(merged.zone,len(keys(merged)),contains(values(merged),2))
+# Output: west 2 True

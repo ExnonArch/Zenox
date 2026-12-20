@@ -1,0 +1,12 @@
+# Use a local agent to select a typed area tool.
+@require(net=false,fs="none")
+schema Area: size: int
+tool surface(width: int,height: int) -> Area:
+    return Area(size=width*height)
+agent Measure(width: int,height: int) -> Area:
+    model = "fast-llm"
+    tools = [surface]
+    retries = 1
+    prompt = "Area of {width} by {height}"
+print(Measure(3,5).size)
+# Output: 15

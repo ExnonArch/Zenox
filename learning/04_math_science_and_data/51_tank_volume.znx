@@ -1,0 +1,4 @@
+# Integrate a changing fill rate over four seconds.
+litres = std.calculus.integrate(fn(t)=>2*t+2,0,4,12)
+print(int(round(litres)))
+# Output: 24

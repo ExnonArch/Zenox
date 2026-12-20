@@ -1,0 +1,6 @@
+# Store structured data in a temporary local database.
+with znx.db.open(":memory:") as db:
+    db.put("parcel",std.json.stringify({"depot":"East","qty":8}))
+    parcel = std.json.parse(db.get("parcel"))
+    print(parcel.depot,parcel.qty)
+# Output: East 8

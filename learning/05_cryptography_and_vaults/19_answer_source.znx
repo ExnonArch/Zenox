@@ -1,0 +1,7 @@
+# Check the exact wording of a support response.
+trace:
+    text = "Collection starts Friday"
+    metric = znx.eval.score_faithfulness(text,[text])
+    proof = why(metric)
+print(int(metric),len(proof)>0)
+# Output: 1 True

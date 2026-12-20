@@ -1,0 +1,5 @@
+# Report two currencies without accidental conversion.
+usd = 50<USD> - 5<USD>
+eur = 20<EUR> + 5<EUR>
+print(usd,eur)
+# Output: 45 25

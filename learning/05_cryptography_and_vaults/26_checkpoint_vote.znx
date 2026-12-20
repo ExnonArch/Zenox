@@ -1,0 +1,5 @@
+# Vote on the result of a short planning simulation.
+best = simulate(branches=2,depth=1):
+    znx.sim.score(branch,"accept")
+print(znx.swarm.weighted_vote([best,"accept","defer"]))
+# Output: accept

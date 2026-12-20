@@ -1,0 +1,4 @@
+# Inspect the public gate instruction in a single-qubit export.
+circuit = std.quantum.x(std.quantum.circuit(1),0)
+print(contains(std.quantum.to_qasm(circuit),"x "))
+# Output: True

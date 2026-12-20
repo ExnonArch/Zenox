@@ -1,0 +1,6 @@
+# Compare candidate pricing formulas against two examples.
+cases = [[3,6],[5,10]]
+ok = znx.synth.verify_candidate("x*2",cases)
+best = znx.synth.evolve(["x+2","x*2"],cases,2)
+print(ok.passed,int(best.score))
+# Output: 2 1

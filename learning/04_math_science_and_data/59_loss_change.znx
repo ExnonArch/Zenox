@@ -1,0 +1,7 @@
+# Check that a second training step reduces squared error.
+x = [[0],[1]]
+y = [[1],[2]]
+first = std.tensor.train_step(std.tensor.zeros([1,1]),std.tensor.zeros([1]),x,y,lr=0.1)
+second = std.tensor.train_step(first.weights,first.bias,x,y,lr=0.1)
+print(second.loss < first.loss)
+# Output: True

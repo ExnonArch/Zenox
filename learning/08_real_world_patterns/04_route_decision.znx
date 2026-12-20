@@ -1,0 +1,9 @@
+# Choose a dispatch queue by zone and declared value.
+import geo
+policy Dispatch:
+    deny when not ctx.inside:
+    review when ctx.amount>500:
+    allow when True:
+inside = geo.point_in_polygon(1,1,[[0,0],[0,3],[3,0]])
+print(Dispatch({"inside":inside,"amount":700}))
+# Output: review

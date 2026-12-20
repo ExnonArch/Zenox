@@ -1,0 +1,15 @@
+# Propagate a failed age check and close the form.
+def age(n: int) -> int throws ValueError:
+    if n < 0:
+        raise ValueError("negative")
+    return n
+def register(n: int) -> int throws ValueError:
+    return age(n)?
+try:
+    print(register(-2))
+catch ValueError:
+    print("invalid age")
+finally:
+    print("closed")
+# Output: invalid age
+# Output: closed

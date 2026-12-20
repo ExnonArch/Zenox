@@ -1,0 +1,6 @@
+# Order enough stock for the next two forecast periods.
+import timeseries
+forecast = timeseries.holt_forecast([2,3,4,5],0.5,0.5,2)
+on_hand = 6
+print(int(max(0,sum(forecast)-on_hand)))
+# Output: 7
