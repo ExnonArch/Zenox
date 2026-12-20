@@ -1,0 +1,5 @@
+# Select the right channel from interleaved samples.
+stream = [1,7,2,11,3,8]
+right = stream[1::2]
+print(min(right),max(right))
+# Output: 7 11

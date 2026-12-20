@@ -1,0 +1,4 @@
+# Identify an inconsistent pair of shift constraints.
+rules = [[1],[-1],[2,3]]
+print(len(std.sat.unsat_core(rules)))
+# Output: 2

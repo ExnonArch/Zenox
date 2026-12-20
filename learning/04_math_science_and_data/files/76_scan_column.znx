@@ -1,0 +1,8 @@
+# Create a local columnar snapshot and filter a single region.
+@require(fs="read_write",net=false)
+if not std.fs.exists("lesson-hubs.parquet"):
+    data = std.df.from_rows([{"hub":"A","n":7},{"hub":"B","n":6}])
+    std.parquet.write("lesson-hubs.parquet",data)
+items = std.parquet.read("lesson-hubs.parquet")
+print(sum([r.n for r in items.rows() if r.hub=="B"]))
+# Output: 6

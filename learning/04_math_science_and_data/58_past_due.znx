@@ -1,0 +1,5 @@
+# Compute an outstanding balance from overdue rows only.
+bills = std.df.from_rows([{"days":5,"usd":24},{"days":0,"usd":9},{"days":4,"usd":18}])
+late = std.df.filter(bills,fn(r)=>r.days>0)
+print(sum([b.usd for b in late.rows()]))
+# Output: 42

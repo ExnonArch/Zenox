@@ -1,0 +1,5 @@
+# Keep long identifiers inside a fixed terminal column.
+import cli_table
+print(cli_table.column("ORDER-7788",5))
+# Output: ORDE~
+# Output:

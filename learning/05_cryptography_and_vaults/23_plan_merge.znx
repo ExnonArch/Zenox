@@ -1,0 +1,10 @@
+# Restore the merged warehouse plan from two checkpoints.
+stock = 8
+cv_cong("opening")
+stock = 9
+cv_cong("receipt")
+snapshot = cv_merge("opening","receipt")
+stock = 0
+cv_load(snapshot)
+print(stock)
+# Output: 9

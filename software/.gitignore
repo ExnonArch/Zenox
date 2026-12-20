@@ -1,0 +1,13 @@
+# Local journals, generated reports and operator credentials
+*.db
+*.db-*
+*.sqlite*
+*.sk
+*.pk
+*.pem
+*.key
+.env
+.env.*
+.zenox/
+zero_trust_vault_auditor/report.md
+zero_trust_vault_auditor/report.html

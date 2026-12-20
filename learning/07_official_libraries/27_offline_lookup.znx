@@ -1,0 +1,8 @@
+# Compare a hit and a miss in a simulated catalog.
+import http_mock
+def lookup(sku):
+    if sku == "A":
+        return http_mock.ok({"stock":1})
+    return http_mock.missing()
+print(lookup("A").status,lookup("B").status)
+# Output: 200 404

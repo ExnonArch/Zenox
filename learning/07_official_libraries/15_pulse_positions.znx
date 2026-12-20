@@ -1,0 +1,4 @@
+# Locate two pulses above the noise floor.
+from signal import peak_detect
+print(join(peak_detect([0,5,1,8,0],4)," "))
+# Output: 1 3

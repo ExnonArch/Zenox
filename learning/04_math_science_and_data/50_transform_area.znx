@@ -1,0 +1,4 @@
+# Measure the area scaling of a linear transform.
+scale = [[3,0],[0,2]]
+print(int(std.linalg.det(scale)),std.linalg.rank(scale))
+# Output: 6 2

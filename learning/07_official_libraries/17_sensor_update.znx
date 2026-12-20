@@ -1,0 +1,6 @@
+# Compare two ways to smooth a noisy reading.
+import control
+a = control.kalman_1d(0,1,10,1,0)
+b = control.low_pass(0,10,0.5)
+print(int(a.estimate),int(b))
+# Output: 5 5

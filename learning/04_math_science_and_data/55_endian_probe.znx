@@ -1,0 +1,5 @@
+# Read a counter with both byte orders.
+buffer = std.bytes.new(8)
+std.bytes.write_u32_be(buffer,4,1)
+print(std.bytes.read_u32_be(buffer,4),std.bytes.read_u32_le(buffer,4))
+# Output: 1 16777216

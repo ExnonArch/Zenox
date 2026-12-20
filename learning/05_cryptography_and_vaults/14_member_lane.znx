@@ -1,0 +1,6 @@
+# Check that a membership proof belongs to the original roster.
+lanes = znx.zk.commitments(["A","B","C"])
+proof = znx.zk.prove_membership("A",lanes)
+other = znx.zk.commitments(["B","C","D"])
+print(znx.zk.verify_membership(proof,lanes),znx.zk.verify_membership(proof,other))
+# Output: True False

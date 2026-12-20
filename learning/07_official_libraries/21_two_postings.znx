@@ -1,0 +1,6 @@
+# Preserve the first journal while settling a partial reversal.
+import ledger
+sale = ledger.post(ledger.empty(),"a",[{"account":"cash","amount":100},{"account":"income","amount":-100}])
+settled = ledger.post(sale,"b",[{"account":"cash","amount":-25},{"account":"income","amount":25}])
+print(ledger.balance(sale,"cash"),ledger.balance(settled,"cash"),ledger.verify_chain(settled))
+# Output: 100 75 True

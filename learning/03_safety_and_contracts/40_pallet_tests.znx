@@ -1,0 +1,10 @@
+# Define a local check and a throughput workload for pallet loading.
+/// Convert packs into individual cartons.
+inline def cartons(n):
+    return n*6
+test "a full row":
+    guard(cartons(4)==24,"quantity")
+bench "row conversion":
+    cartons(120)
+print(cartons(4))
+# Output: 24

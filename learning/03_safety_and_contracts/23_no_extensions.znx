@@ -1,0 +1,5 @@
+# Check four disallowed integration points in an offline build.
+@require(fs="none",net=false,shell=false)
+ops = ['shell("echo x")','mcp("catalog")','znx.wasm.load("addon.wasm")','znx.bridge.python("plugin.py","cost",[])']
+print(all([znx.audit.denied(x) for x in ops]))
+# Output: True

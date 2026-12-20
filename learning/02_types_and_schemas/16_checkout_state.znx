@@ -1,0 +1,9 @@
+# Translate a payment response into a display message.
+enum Payment: Pending, Accepted, Rejected(reason: str)
+payment = Payment.Rejected("later")
+view = match (payment):
+    case Payment.Pending: "wait"
+    case Payment.Accepted: "thanks"
+    case Payment.Rejected(s): "retry "+s
+print(view)
+# Output: retry later

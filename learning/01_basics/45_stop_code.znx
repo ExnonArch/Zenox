@@ -1,0 +1,10 @@
+# Ignore idle samples and stop at the shutdown marker.
+total = 0
+for n in [5,0,7,-1,9]:
+    if n == 0:
+        continue
+    if n < 0:
+        break
+    total = total+n
+print(total)
+# Output: 12

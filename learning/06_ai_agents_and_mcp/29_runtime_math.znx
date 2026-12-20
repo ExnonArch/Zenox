@@ -1,0 +1,5 @@
+# Load a permitted module by name and compute pallet counts.
+@require(py_allow=["math"],net=false)
+maths = znx.py.import_lib("math")
+print(maths.ceil(25/4))
+# Output: 7

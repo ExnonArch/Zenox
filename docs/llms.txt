@@ -3,7 +3,9 @@
 
 ## Run your first workflow
 
-Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+Try [two local applications](https://github.com/ExnonArch/Zenox/tree/main/software/). Zenox Guard checks project signatures and package hashes. TradeLedger records stock movements and settlements in SQLite. Follow the [four-package setup](https://github.com/ExnonArch/Zenox/blob/main/software/README.md), then try the [combined exercises](https://github.com/ExnonArch/Zenox/tree/main/learning/08_real_world_patterns/).
+
+Try [332 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
 
 - [Complete Markdown reference](ZENOX_COMPLETE_GUIDE.md)
 - [Offline color guide](ZENOX_COMPLETE_GUIDE.html)
@@ -318,7 +320,7 @@ Use std.time.elapsed_ms() or std.time.uptime_ms() for elapsed program millisecon
 - [24 • Verified field exercises for Zenox 1.5.1](ZENOX_COMPLETE_GUIDE.html#s31)
 - [25 • Operations checklist](ZENOX_COMPLETE_GUIDE.html#s32)
 - [26 • Quick reference by task](ZENOX_COMPLETE_GUIDE.html#s33)
-- [Why Use Zenox? (5 Reproducible Proofs)](ZENOX_COMPLETE_GUIDE.html#s34)
+- [Why Use Zenox? (6 Reproducible Proofs)](ZENOX_COMPLETE_GUIDE.html#s34)
 - [27 • Working with missing data and typed states](ZENOX_COMPLETE_GUIDE.html#s35)
 - [28 • Check information flow, dimensions and replay](ZENOX_COMPLETE_GUIDE.html#s36)
 - [29 • Zenox 1.5.1 at work](ZENOX_COMPLETE_GUIDE.html#s37)
@@ -729,9 +731,9 @@ The vault sets bounds for net, fs, shell, env, MCP, TEE, bridges, FFI, GPU, RAM,
 
 Use zenox --help to see the current command syntax. Run code with run, start, repl and notebook. Open studio, docs, manager or playground. Manage a project with init, add, install, publish, vault, vendor and sbom. Inspect code with check, fmt, ast-query, test, bench, prove, fuzz, profile, doc, migrate, lsp and dap. Build and move projects with build, snapshot, pack-assets, import-py, import-code and import-c. Use mcp serve, audit-report, report, bug, telemetry, doctor and upgrade for operations.
 
-## Why Use Zenox? (5 Reproducible Proofs)
+## Why Use Zenox? (6 Reproducible Proofs)
 
-Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
+Use the [current proof folder](https://github.com/ExnonArch/Zenox/tree/main/proofs/) including its signed `leakage.fing`. The original 1.5.1 downloads predate proof 6. Start in the directory containing `proofs/`. In a Unix installation look under `share/zenox`. On Windows use the installation directory. Copy the folder into a new project to experiment without changing installed files.
 
 ```console
 zenox --version
@@ -743,13 +745,14 @@ Expect `Zenox 1.5.1`, then `42`. The combined runner checks each answer and stop
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
-| `01_zero_trust_sandbox.znx` | Four denied operations under narrowed permissions, checked without performing them | `PASS sandbox 4/4` |
-| `02_rust_speed_benchmark.znx` | Recursive fast doubling at 24 and a prime count below 10,000 | `PASS results 46368 1229` |
-| `03_exact_finance_decimal.znx` | Exact decimal arithmetic and comparison | `PASS decimal 0.30` |
-| `04_auditable_ai_provenance.znx` | Tracing, temporal checks and answer grounding | `PASS provenance LTL grounding` |
-| `05_local_sqlite_rag_mcp.znx` | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
+| [`01_zero_trust_sandbox.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/01_zero_trust_sandbox.znx) | Four denied operations under narrowed permissions, checked without performing them | `PASS sandbox 4/4` |
+| [`02_rust_speed_benchmark.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/02_rust_speed_benchmark.znx) | Recursive fast doubling at 24 and a prime count through 1,000,000 | `PASS results 46368 78498` |
+| [`03_exact_finance_decimal.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/03_exact_finance_decimal.znx) | Exact decimal arithmetic and comparison | `PASS decimal 0.30` |
+| [`04_auditable_ai_provenance.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/04_auditable_ai_provenance.znx) | Tracing, temporal checks and answer grounding | `PASS provenance LTL grounding` |
+| [`05_local_sqlite_rag_mcp.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/05_local_sqlite_rag_mcp.znx) | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
+| [`06_sandboxed_pyimport.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/06_sandboxed_pyimport.znx) | Allow math and JSON, reject os and subprocess | `PASS math json native 10 denied 2` |
 
-The benchmark separately prints elapsed times and whether each target was met. Millisecond counters can report zero for short work. Compare release builds on the same machine. To expose the last example to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
+Proof 2 times the same odd-divisor trial loop through one million in Zenox and local Python 3. Both must count 78,498 primes. The printed milliseconds exclude Python startup and vary by machine. The tiny Fibonacci check may round to zero. Only run reviewed files in this signed folder. The benchmark permits Python timeit, which executes the fixed Python source supplied by the benchmark. Proof 6 requests only math and json. To expose proof 5 to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
 
 ## 27 • Working with missing data and typed states
 
@@ -1518,7 +1521,7 @@ print(book.balance("bank"), book.balance("sales"), book.verify_chain())
 
 ## Zenox 1.5.1 packages and compiler tools
 
-Use the nine signed Zenox libraries offline. Each ships as a readable `lib.znx` with an ML-DSA-65 signature and a SHA3-256 digest in `zenox-pkg.toml`. Updating a library does not require a compiler rebuild.
+Use 13 signed Zenox libraries offline. The original 1.5.1 installer includes nine. Install the four new libraries once from the checkout as shown in the software guide. Each ships as a readable `lib.znx` with an ML-DSA-65 signature and a SHA3-256 digest in `zenox-pkg.toml`. Updating a library does not require a compiler rebuild.
 
 | Import | Start here |
 | --- | --- |
@@ -1531,6 +1534,10 @@ Use the nine signed Zenox libraries offline. Each ships as a readable `lib.znx` 
 | `json_schema` | Check required keys with `required`. |
 | `csv_kit` | Read simple delimited records with `header` and `row`. |
 | `http_mock` | Create offline responses with `ok` and `missing`. |
+| `audit_report` | Render escaped Markdown and HTML with finding codes, paths and line numbers. |
+| `env_guard` | Flag likely credential literals and sensitive output locally. |
+| `invoice_kit` | Check identifiers and compute exact USD and EUR amounts in cents. |
+| `cli_table` | Align, sanitize and clip fields for fixed-width terminal output. |
 
 Start in a new directory. Save this as `example.znx` and run `zenox run example.znx`.
 

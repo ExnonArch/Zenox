@@ -1,0 +1,5 @@
+# Find the first simultaneous repeat of two schedules.
+first = 9
+second = 12
+print(std.numtheory.lcm(first,second))
+# Output: 36

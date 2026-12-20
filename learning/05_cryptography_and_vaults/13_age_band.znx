@@ -1,0 +1,4 @@
+# Verify a range claim and reject a different interval.
+proof = znx.zk.prove_range(29,18,65,"demo-band")
+print(znx.zk.verify_range(proof,18,65),znx.zk.verify_range(proof,30,60))
+# Output: True False

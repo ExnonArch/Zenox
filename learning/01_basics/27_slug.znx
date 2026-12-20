@@ -1,0 +1,4 @@
+# Normalize a title before building a file name.
+title = strip(" Spring Fair ")
+print(replace(title.lower()," ","-")+".txt")
+# Output: spring-fair.txt

@@ -1,0 +1,9 @@
+# Observe nested cleanup order in a report job.
+defer print("session")
+def report():
+    defer print("page")
+    print("written")
+report()
+# Output: written
+# Output: page
+# Output: session

@@ -1,0 +1,7 @@
+# Keep only the squared error of a temporary sample set.
+error = 0
+arena:
+    residuals = [x-10 for x in [9,10,12]]
+    error = sum([r*r for r in residuals])
+print(error)
+# Output: 5

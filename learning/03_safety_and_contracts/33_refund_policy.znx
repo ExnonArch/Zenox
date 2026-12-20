@@ -1,0 +1,10 @@
+# Apply ordered refund rules and trace the winning outcome.
+policy Refund:
+    deny when ctx.days > 30:
+    review when ctx.usd > 100:
+    allow when True:
+trace:
+    verdict = Refund({"days":31,"usd":300})
+    reasons = why(verdict)
+print(verdict,len(reasons)>0)
+# Output: deny True

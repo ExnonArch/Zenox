@@ -1,0 +1,6 @@
+# Destructure an invoice to compute tax-inclusive totals.
+schema Bill: subtotal: int, tax: int
+bill = Bill(100,5)
+{subtotal,tax} = bill
+print(subtotal+tax)
+# Output: 105

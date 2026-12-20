@@ -1,0 +1,8 @@
+# Group matching origin and destination pairs structurally.
+schema Route deriving(Eq, Repr, Hash):
+    origin: str
+    dest: str
+one = Route("LAX","MEX")
+two = Route("LAX","MEX")
+print(one == two,hash(one) == hash(two),contains(str(two),"MEX"))
+# Output: True True True

@@ -1,0 +1,5 @@
+# Send an encrypted dispatch using the long key names.
+pair = znx.pq.keygen()
+envelope = znx.pq.seal("fixture route",pair.public_key)
+print(znx.pq.open(envelope,pair.secret_key)=="fixture route")
+# Output: True

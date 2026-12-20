@@ -1,0 +1,8 @@
+# Bind an integer minimum to a local balance query.
+with znx.db.open(":memory:") as db:
+    db.exec("CREATE TABLE bills (cents INTEGER)")
+    db.execute("INSERT INTO bills VALUES (?),(?)",[500,45])
+    minimum = 100
+    rows = query(db): SELECT SUM(cents) AS due FROM bills WHERE cents >= :minimum
+    print(rows[0].due)
+# Output: 500

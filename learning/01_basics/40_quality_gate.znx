@@ -1,0 +1,4 @@
+# Require a complete shipment and flag oversized boxes.
+sizes = [3,3,8]
+print(all([x > 0 for x in sizes]),any([x > 6 for x in sizes]),count(sizes,3))
+# Output: True True 2

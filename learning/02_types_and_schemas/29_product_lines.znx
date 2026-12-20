@@ -1,0 +1,6 @@
+# Map product codes to quantities with a typed function.
+schema Line: sku: str, amount: int
+def total(line: Line) -> int:
+    return line.amount*7
+print(total(Line("FOAM",2)))
+# Output: 14

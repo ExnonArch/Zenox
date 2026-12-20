@@ -1,0 +1,7 @@
+# Retain only nonempty lines of a shipping manifest.
+rows = []
+each field in ["A","","B"]:
+    if bool(field):
+        append(rows,field)
+print(join(rows," "))
+# Output: A B

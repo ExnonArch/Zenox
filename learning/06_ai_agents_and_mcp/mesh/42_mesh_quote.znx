@@ -1,0 +1,14 @@
+# Run a local quote by default or serve it from a separate signed workspace.
+@require(net=True)
+@distributed
+def quote(qty: int) -> int:
+    return qty*15
+args = std.sys.args()
+if len(args) == 0:
+    print(quote(4))
+elif args[0] == "serve":
+    with budget(ms=10000):
+        znx.mesh.serve(int(args[1]))
+else:
+    print(znx.mesh.call("127.0.0.1:"+args[1],"quote",[4]))
+# Output: 60

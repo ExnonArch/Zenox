@@ -1,0 +1,7 @@
+# Bind a reservation before printing its seat.
+def seat(info):
+    guard booking = info else:
+        return "standby"
+    return booking.row+str(booking.number)
+print(seat(None),seat({"row":"B","number":12}))
+# Output: standby B12

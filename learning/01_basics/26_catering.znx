@@ -1,0 +1,5 @@
+# Round up trays for a reception and count spare portions.
+guests = 43
+trays = (guests+7)//8
+print(trays,"trays",8*trays-guests,"spare")
+# Output: 6 trays 5 spare

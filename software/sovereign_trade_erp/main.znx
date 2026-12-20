@@ -1,0 +1,149 @@
+@require(fs="read_write",net=False,shell=False)
+# Event-sourced inventory and settlement. Each accepted command is one posting.
+import invoice_kit
+import cli_table
+import geo
+import timeseries
+
+machine OrderFlow:
+    states: [Reserved, Paid, Shipped, Cancelled]
+    initial: Reserved
+    transition Reserved -> Paid:
+    transition Reserved -> Cancelled:
+    transition Paid -> Shipped:
+
+def journal():
+    path = "trade.db"
+    if len(std.sys.args()) == 0:
+        path = "demo.db"
+    with znx.db.open(path) as db:
+        rows = db.query("SELECT seq,entries FROM postings ORDER BY seq")
+        return [std.json.parse(row.entries)[0].event for row in rows]
+
+def commit(book, prior, event, left, right, amount):
+    pair = invoice_kit.posting(left,right,amount)
+    debit = pair[0]
+    set_item(event,"at",std.time.now_ms())
+    set_item(debit,"event",event)
+    # The sequential unique id also rejects a concurrent writer's stale decision.
+    head = book.post("trade-"+str(len(prior)+1),[debit,pair[1]])
+    print("Posted",event.kind,event.ref,head)
+
+def order_view(log, ref):
+    state = OrderFlow()
+    ticket = {}
+    for entry in log:
+        if entry.ref == ref and entry.kind != "stock":
+            if entry.kind == "order":
+                ticket = entry
+            elif entry.kind == "pay":
+                state.transition("Paid")
+            elif entry.kind == "ship":
+                state.transition("Shipped")
+            elif entry.kind == "cancel":
+                state.transition("Cancelled")
+    guard(len(keys(ticket)) > 0,"Unknown order")
+    return {"ticket":ticket,"state":state.state}
+
+def execute(book, cmd):
+    log = journal()
+    action = cmd[0]
+    if action == "stock":
+        guard(len(cmd) == 3,"stock SKU QTY")
+        sku = invoice_kit.identifier(cmd[1])
+        qty = invoice_kit.positive(cmd[2])
+        commit(book,log,{"kind":"stock","ref":sku,"qty":qty},"available:"+sku,"received:"+sku,qty)
+    elif action == "order":
+        guard(len(cmd) == 6,"order ID SKU QTY USD|EUR UNIT_CENTS")
+        ref = invoice_kit.identifier(cmd[1])
+        sku = invoice_kit.identifier(cmd[2])
+        qty = invoice_kit.positive(cmd[3])
+        amount = invoice_kit.amount(qty,invoice_kit.positive(cmd[5]),cmd[4])
+        for entry in log:
+            guard(entry.kind != "order" or entry.ref != ref,"Order ID already used")
+        guard(book.balance("available:"+sku) >= qty,"Insufficient inventory")
+        commit(book,log,{"kind":"order","ref":ref,"sku":sku,"qty":qty,"currency":cmd[4],"amount":amount},"held:"+sku,"available:"+sku,qty)
+    elif action in ["ship","pay","status","cancel"]:
+        guard((action == "ship" and len(cmd) == 4) or (action != "ship" and len(cmd) == 2),"Expected order ID and, for ship, latitude longitude")
+        view = order_view(log,cmd[1])
+        ticket = view.ticket
+        ref = ticket.ref
+        if action == "status":
+            print(ref,view.state,ticket.sku,ticket.qty,ticket.currency,ticket.amount,"cents")
+        elif action == "ship":
+            guard(view.state == "Paid","Only paid orders can ship")
+            lat = float(cmd[2])
+            lon = float(cmd[3])
+            # Example dispatch zone, not a legal customs boundary.
+            zone = [[31,74],[31,75],[32,75],[32,74]]
+            guard(geo.point_in_polygon(lat,lon,zone),"Outside dispatch zone")
+            commit(book,log,{"kind":"ship","ref":ref,"lat":lat,"lon":lon},"shipped:"+ticket.sku,"held:"+ticket.sku,ticket.qty)
+        elif action == "pay":
+            guard(view.state == "Reserved","Only reserved orders can be paid")
+            commit(book,log,{"kind":"pay","ref":ref,"currency":ticket.currency,"amount":ticket.amount},"bank:"+ticket.currency,"sales:"+ticket.currency,ticket.amount)
+        else:
+            guard(view.state == "Reserved","Only unpaid orders can be cancelled")
+            commit(book,log,{"kind":"cancel","ref":ref},"available:"+ticket.sku,"held:"+ticket.sku,ticket.qty)
+    elif action == "balances":
+        print("Balances in cents")
+        for currency in ["USD","EUR"]:
+            cash = book.balance("bank:"+currency)
+            guard(cash + book.balance("sales:"+currency) == 0,"Unbalanced currency")
+            print(currency,cash)
+    elif action == "forecast":
+        guard(len(cmd) == 2,"forecast SKU")
+        sku = invoice_kit.identifier(cmd[1])
+        samples = []
+        for item in log:
+            if item.kind == "order" and item.sku == sku:
+                append(samples,item.qty)
+        forecast = 0
+        if len(samples) > 0:
+            series = timeseries.ewma(samples,0.5)
+            forecast = series[len(series)-1]
+        print(sku,book.balance("available:"+sku),"available","next order estimate",forecast)
+    elif action == "reserve":
+        guard(len(cmd) == 4 and cmd[1] in ["USD","EUR"],"reserve USD|EUR MIN_CENTS MAX_CENTS")
+        low = int(cmd[2])
+        high = int(cmd[3])
+        guard(low >= 0 and high > low,"Invalid reserve interval")
+        balance = book.balance("bank:"+cmd[1])
+        certificate = znx.zk.prove_range(balance,low,high,"cash:"+cmd[1]+":"+str(len(log)))
+        guard(znx.zk.verify_range(certificate,low,high),"Invalid reserve proof")
+        print("Reserve verified",cmd[1],low,high)
+    elif action == "history":
+        for event in log:
+            print(std.json.stringify(event))
+    else:
+        raise ValueError("Use stock, order, status, pay, cancel, ship, balances, forecast, reserve or history")
+
+def demo(book):
+    if len(journal()) == 0:
+        execute(book,["stock","TEE","50"])
+        execute(book,["order","A1","TEE","3","USD","850"])
+        execute(book,["pay","A1"])
+        execute(book,["ship","A1","31.51","74.32"])
+        execute(book,["order","B1","TEE","4","EUR","900"])
+        execute(book,["pay","B1"])
+    print(cli_table.row(["Orders","SKU","Currency"],[10,10,10]))
+    execute(book,["status","A1"])
+    execute(book,["status","B1"])
+    execute(book,["balances"])
+    execute(book,["forecast","TEE"])
+    execute(book,["reserve","USD","2000","3000"])
+
+args = std.sys.args()
+if len(args)>0 and args[0] == "help":
+    print("Commands: stock SKU QTY | order ID SKU QTY USD/EUR UNIT_CENTS")
+    print("pay ID | cancel ID | ship ID LAT LON | status ID | forecast SKU")
+    print("balances | reserve USD/EUR MIN_CENTS MAX_CENTS | history")
+    print("No arguments runs the isolated demo. Each stock command adds another receipt.")
+elif len(args) == 0:
+    # Never seed real inventory.
+    book = znx.ledger.open("demo.db")
+    guard(book.verify_chain(),"Demo journal corrupted")
+    demo(book)
+else:
+    book = znx.ledger.open("trade.db")
+    guard(book.verify_chain(),"Trade journal corrupted")
+    execute(book,args)

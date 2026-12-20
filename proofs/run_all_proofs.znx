@@ -1,4 +1,4 @@
-@require(net=False, fs="read_only", shell=False)
+@require(net=False, fs="read_only", shell=False, py_allow=["math","json","timeit"])
 # These four programs are parsed and checked. None is executed.
 with restrict(net=False,fs="none",shell=False):
     guard(znx.audit.denied('std.fs.read("note.txt")'), "file read accepted")
@@ -8,6 +8,8 @@ with restrict(net=False,fs="none",shell=False):
 # PASS sandbox 4/4
 print("PASS sandbox 4/4")
 
+# Use only the literal below. timeit executes Python, so never accept input here.
+pyimport timeit as reference
 # Time only the work. A slower host reports a miss instead of a false pass.
 # Fast doubling uses one recursive call per bit. Keep the signed project budget.
 def fib_pair(n: int):
@@ -28,14 +30,19 @@ rec_ms = std.time.elapsed_ms(start)
 start = std.time.now_ms()
 # Count 2 directly and skip every even composite.
 prime_count = 1
-for i in range(3,10000,2):
+for i in range(3,1000001,2):
     if std.numtheory.is_prime(i):
         prime_count = prime_count + 1
 loop_ms = std.time.elapsed_ms(start)
-guard(answer == 46368 and prime_count == 1229, "incorrect result")
+guard(answer == 46368 and prime_count == 78498, "incorrect result")
+# Same odd candidates and trial divisors. timeit excludes interpreter startup.
+trial = "def prime(n):\n    k = 3\n    while k*k <= n:\n        if n % k == 0:\n            return False\n        k += 2\n    return True"
+work = "count = 1\nfor i in range(3,1000001,2):\n    if prime(i):\n        count += 1\nif count != 78498:\n    raise ValueError(count)"
+python_ms = 1000 * reference.timeit(work,trial,number=1)
 print("fib ms",rec_ms,"under 1",rec_ms < 1)
-print("loop ms",loop_ms,"under 15",loop_ms < 15)
-# PASS results 46368 1229
+print("Zenox ms",loop_ms)
+print("Python ms",python_ms)
+# PASS results 46368 78498
 print("PASS results",answer,prime_count)
 
 a = std.decimal.new("0.1")
@@ -71,3 +78,15 @@ reply = lookup("delivery")
 guard(reply == "Delivery takes two days.", "wrong result")
 # PASS Delivery takes two days.
 print("PASS",reply)
+
+# Deserialize a route, use Python geometry, and price the route in Zenox.
+pyimport math as geometry
+pyimport json as codec
+point = codec.loads('{"x":3,"y":4}')
+distance = geometry.hypot(point.x,point.y)
+guard(distance * 2 == 10, "distance mismatch")
+# Ask the same verifier used by run. Never start either forbidden module.
+guard(znx.audit.denied('znx.py.import_lib("os")'), "os accepted")
+guard(znx.audit.denied('znx.py.import_lib("subprocess")'), "subprocess accepted")
+# PASS math json native 10 denied 2
+print("PASS math json native", int(distance * 2), "denied 2")

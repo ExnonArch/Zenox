@@ -1,0 +1,6 @@
+# Post a balanced pair of lines to an in-memory book.
+import invoice_kit
+book = znx.ledger.open(":memory:")
+book.post("receipt",invoice_kit.posting("cash","income",120))
+print(book.balance("cash"),book.verify_chain())
+# Output: 120 True

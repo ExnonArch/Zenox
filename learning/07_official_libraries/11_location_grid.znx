@@ -1,0 +1,4 @@
+# Map a receiver into a five-character location cell.
+from geo import geohash_encode, bounding_box
+print(geohash_encode(42.6,-5.6,5),len(bounding_box(42.6,-5.6,2)))
+# Output: ezs42 4

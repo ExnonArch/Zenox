@@ -1,0 +1,42 @@
+# Conservative source review. Only category and line number leave this module.
+def credential(line):
+    s = lower(trim(line))
+    if contains(s,"bearer ") or contains(s,"begin private key"):
+        return True
+    for label in ["password","passwd","api_key","apikey","access_token","private_key","client_secret","secret_key","auth_token"]:
+        if contains(s,label):
+            parts = std.text.split(s,"=")
+            if len(parts) < 2:
+                parts = std.text.split(s,":")
+            if len(parts) > 1:
+                value = trim(parts[1])
+                if len(value) > 0 and not std.text.startswith(value,"std.env.") and not std.text.startswith(value,"$"):
+                    return True
+    return False
+
+def findings(source):
+    hits = []
+    private_names = []
+    decorated = False
+    lines = std.text.split(source,"\n")
+    for i in range(len(lines)):
+        line = trim(lines[i])
+        if len(line) > 0 and not std.text.startswith(line,"#"):
+            if credential(line):
+                append(hits,{"code":"SECRET","line":i+1})
+            tokens = std.text.regex("[A-Za-z_][A-Za-z0-9_]*",line)
+            if decorated and len(tokens)>0:
+                append(private_names,tokens[0])
+            for j in range(len(tokens)):
+                if tokens[j] in ["pii","secret"] and j > 0:
+                    append(private_names,tokens[j-1])
+                if tokens[j]=="sensitive" and j+1 < len(tokens):
+                    append(private_names,tokens[j+1])
+            decorated = line == "@pii" or line == "@secret"
+            flows = any([t in private_names for t in tokens])
+            if flows and contains(line,"=") and len(tokens)>0:
+                append(private_names,tokens[0])
+            compact = replace(line," ","")
+            if flows and (contains(compact,"print(") or contains(compact,"std.log.") or contains(compact,"std.net.") or contains(compact,"std.fs.write(")):
+                append(hits,{"code":"PII","line":i+1})
+    return hits

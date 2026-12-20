@@ -34,5 +34,21 @@
   "timeseries": {
     "version": "1.4.19",
     "sha3_256": "c54a9b8b051fd36fb363d91673db77e5381b7e2a192fbf3a8c37763a861125ee"
+  },
+  "audit_report": {
+    "version": "1.5.1",
+    "sha3_256": "5fc8fcba176592d6939561c5e3ab3ae2b817ade37612256dbd0f8df2a798153d"
+  },
+  "cli_table": {
+    "version": "1.5.1",
+    "sha3_256": "e383b1e39fc1c1b957d467aee2b745e467249fc4a224fa1b971674d548c2798e"
+  },
+  "env_guard": {
+    "version": "1.5.1",
+    "sha3_256": "6e26ee4a23cf2974cf45dbba1910d07cafdd2f9e7590b2a808dd8a32fe811d1f"
+  },
+  "invoice_kit": {
+    "version": "1.5.1",
+    "sha3_256": "f3a9c8346f7191577ed362b0650322120386529ec85c9b008d05c1c3c40c686b"
   }
 }
