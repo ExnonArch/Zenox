@@ -1,0 +1,5 @@
+# Extract an order ID from a normalized JSON field.
+row = std.json.parse('{"order":"  Ref-109 "}')
+key = std.text.lower(std.text.trim(row.order))
+print(std.text.regex("[0-9]+",key)[0])
+# Output: 109

@@ -1,0 +1,13 @@
+# Recompute carton capacity after the number of boxes changes.
+schema Shipment:
+    boxes: int
+        didSet:
+            print(oldValue,newValue)
+    bottles: int
+        get:
+            return self.boxes * 12
+parcel = Shipment(2)
+parcel.boxes = 3
+print(parcel.bottles)
+# Output: 2 3
+# Output: 36

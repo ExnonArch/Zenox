@@ -1,0 +1,7 @@
+# Measure whether an answer is grounded in a supplied source.
+answer = "Delivery takes two days"
+trace:
+    score_value = znx.eval.score_faithfulness(answer,[answer])
+    causes = why(score_value)
+print(len(causes)>0,int(score_value))
+# Output: True 1

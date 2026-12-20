@@ -1,0 +1,12 @@
+# Compare compile-time inspection, inline tests and a timed example.
+/// Double the number of delivery stops.
+inline def legs(stops):
+    return stops * 2
+#check legs
+#eval 2 + 3
+test "two legs per stop":
+    guard(legs(4)==8,"round trip")
+bench "calculate legs":
+    legs(42)
+print(legs(21))
+# Output: 42

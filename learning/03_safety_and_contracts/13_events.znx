@@ -1,0 +1,8 @@
+# Deliver two events in deterministic order under a time limit.
+on event("telemetry"):
+    print(payload)
+with budget(ms=2000):
+    schedule every(1,count=2):
+        emit("telemetry","reading")
+# Output: reading
+# Output: reading

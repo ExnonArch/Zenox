@@ -1,0 +1,11 @@
+# Combine two independent totals and recover from a missing fee.
+parallel:
+    north = sum([5,7])
+    south = sum([6,12])
+try:
+    raise ValueError("unknown fee")
+except problem:
+    print("No extra fee")
+print("Total",north+south)
+# Output: No extra fee
+# Output: Total 30

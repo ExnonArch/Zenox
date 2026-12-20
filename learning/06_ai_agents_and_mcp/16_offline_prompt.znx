@@ -1,0 +1,7 @@
+# Extract a city with the local deterministic provider.
+@require(net=false,fs="none")
+schema Answer: city: str
+model = znx.edge.load("local:default")
+result = prompt "Weather for Oslo" -> Answer(model=model)
+print(result.city)
+# Output: Oslo

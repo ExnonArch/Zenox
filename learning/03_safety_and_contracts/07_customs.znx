@@ -1,0 +1,10 @@
+# Use ordered policy rules and inspect their audit trail.
+policy Customs:
+    deny when ctx.blocked:
+    review when ctx.price > 500:
+    allow when True:
+trace:
+    decision = Customs({"blocked":False,"price":750})
+    evidence = why(decision)
+print(decision,len(evidence)>0)
+# Output: review True

@@ -1,0 +1,12 @@
+# Permit dispatch only after payment.
+machine Order:
+    states: [New,Paid,Sent]
+    initial: New
+    transition New -> Paid:
+        pass
+    transition Paid -> Sent:
+order = Order()
+order.transition("Paid")
+order.transition("Sent")
+print(order.state)
+# Output: Sent

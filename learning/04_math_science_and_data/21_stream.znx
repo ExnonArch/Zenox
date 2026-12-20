@@ -1,0 +1,5 @@
+# Read the first two lines of this lesson without loading the entire file.
+@require(fs="read_only")
+first = std.stream.lines("21_stream.znx").take(2).collect()
+print(len(first))
+# Output: 2

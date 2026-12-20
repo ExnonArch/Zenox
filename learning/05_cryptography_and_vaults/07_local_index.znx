@@ -1,0 +1,8 @@
+# Retrieve a stored policy without network access.
+@require(net=false)
+with znx.db.open(":memory:") as db:
+    znx.rag.index(db,"manual","returns","refund time")
+    znx.rag.index(db,"manual","shipping","postage fees")
+    hits = znx.rag.search(db,"manual","refund",top_k=1)
+    print(hits[0].doc_id)
+# Output: returns

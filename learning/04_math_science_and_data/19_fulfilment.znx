@@ -1,0 +1,5 @@
+# Filter a columnar table and pick the highest quantity.
+orders = std.df.from_rows([{"city":"Sialkot","qty":4},{"city":"Lahore","qty":1}])
+bulk = std.df.filter(orders,fn(r) => r.qty>=2)
+print(bulk.rows()[0].city)
+# Output: Sialkot

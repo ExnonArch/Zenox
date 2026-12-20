@@ -1,0 +1,6 @@
+# Unpack a configuration and normalize its host.
+config = {"host":" lab ", "port":8080}
+{host, port} = config
+short = trim(host)
+print(short.upper(), port, short.len())
+# Output: LAB 8080 3

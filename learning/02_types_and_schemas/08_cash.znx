@@ -1,0 +1,6 @@
+# Add two shipments in USD without mixing in EUR.
+goods = 100<USD>
+fees = 5<USD>
+foreign = 40<EUR>
+print(goods+fees,foreign)
+# Output: 105 40

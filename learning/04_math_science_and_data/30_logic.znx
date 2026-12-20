@@ -1,0 +1,5 @@
+# Simulate an enabled switch and export its gate.
+gate = std.hdl.and_gate("a","b","out")
+switch = std.hdl.circuit("Switch",inputs=["a","b"],gates=[gate],outputs=["out"])
+print(std.hdl.simulate_cycles(switch,[{"a":True,"b":True}])[0]["out"])
+# Output: True

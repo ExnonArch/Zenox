@@ -1,0 +1,26 @@
+@require(net=false, shell=false)
+# Reconcile two independent cash books. No implied exchange rate.
+prove(amount > 0 and balance >= amount):
+    assert balance - amount >= 0
+contract ReleaseTrade:
+    clause "Dispatch only after customs clearance and receipt of funds."
+    require ctx.clear and ctx.paid
+    return ctx.cents
+
+def trade_book(code, cents):
+    book = znx.ledger.open(":memory:")
+    book.post(code, [{"account":"bank","debit":cents},{"account":"sales","credit":cents}])
+    guard(book.verify_chain(), "Broken journal")
+    guard(book.balance("bank") + book.balance("sales") == 0, "Unbalanced entry")
+    return book.balance("bank")
+usd_receipt = 12500<USD>
+eur_receipt = 8000<EUR>
+released = ReleaseTrade({"clear":True,"paid":True,"cents":usd_receipt})
+bank_usd = trade_book("USD-018", released)
+bank_eur = trade_book("EUR-022", eur_receipt)
+# Prove a range on the committed USD balance. This does not attest to bank records.
+deposit_proof = znx.zk.prove_range(bank_usd, 10000, 20000, "USD-018")
+guard(znx.zk.verify_range(deposit_proof, 10000, 20000), "Invalid proof")
+guard(bank_eur == 8000, "Unexpected settlement")
+print("Balanced USD and EUR books. USD reserve proof accepted.")
+# Output: Balanced USD and EUR books. USD reserve proof accepted.

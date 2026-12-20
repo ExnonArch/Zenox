@@ -1,0 +1,6 @@
+# Read a header and store the remaining values in a typed dictionary.
+def quantities(ids: list<str>) -> dict<str, int>:
+    return {sku:6 for sku in ids}
+[header,...rows] = ["sku","A","B"]
+print(rows[1], quantities(rows)["B"])
+# Output: B 6

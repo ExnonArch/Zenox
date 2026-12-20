@@ -1,0 +1,7 @@
+# Calculate distance in an isolated Python worker and use a Zenox response.
+@require(fs="read_only",py_allow=["math"],net=false)
+import http_mock
+pyimport math as py_math
+response = http_mock.ok(int(py_math.hypot(3,4)))
+print(response.status,response.body)
+# Output: 200 5

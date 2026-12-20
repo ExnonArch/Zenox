@@ -1,0 +1,10 @@
+# Require a numeric identifier through two type aliases.
+type DeviceId = int
+type AssetCode = DeviceId
+interface Identified:
+    code: int
+schema Meter(Identified):
+    code: AssetCode
+    label: str
+print(Meter(42,"plant").code)
+# Output: 42

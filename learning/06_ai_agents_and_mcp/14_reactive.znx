@@ -1,0 +1,7 @@
+# Recompute a derived value after updating a signal.
+quantity = signal(2)
+subtotal = computed(fn() => quantity.get()*2)
+before = subtotal.get()
+quantity.set(5)
+print(before,subtotal.get())
+# Output: 4 10

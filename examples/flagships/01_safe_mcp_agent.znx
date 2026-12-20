@@ -1,0 +1,28 @@
+@require(mcp=["desk"], net=false, shell=false)
+# Route a support question using a local MCP tool. Never send the credential.
+@secret
+desk_token = "fixture-only"
+@redactor
+def desk_label(token: secret str) -> str:
+    return "[private]"
+
+schema DeskAnswer: text: str
+tool search_desk(question: str) -> DeskAnswer:
+    desk = znx.mcp.connect("desk")
+    guard("lookup" in [t.name for t in desk.list_tools()], "Missing help desk tool")
+    evidence = desk.call_tool("lookup", {"question":question})
+    return DeskAnswer(text=evidence)
+
+agent DeskAgent(question: str) -> DeskAnswer:
+    model = "fast-llm"
+    tools = [search_desk]
+    retries = 1
+    prompt = "Find evidence for {question}"
+
+trace:
+    reply = DeskAgent("refund")
+    desk_audit = why(reply)
+guard(len(desk_audit) > 0, "No call history")
+guard(contains(reply.text, "seven days"), "Unexpected refund answer")
+print("Desk", desk_label(desk_token), "refund window verified", len(desk_audit) > 0)
+# Output: Desk [private] refund window verified True

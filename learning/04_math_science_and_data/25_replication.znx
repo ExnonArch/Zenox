@@ -1,0 +1,9 @@
+# Combine offline counts and ignore a replayed merge.
+a = std.crdt.g_counter("east")
+b = std.crdt.g_counter("west")
+a.increment(2)
+b.increment(5)
+a.merge(b)
+a.merge(b)
+print(a.value())
+# Output: 7

@@ -1,0 +1,4 @@
+# Find all simulated objects with a mass component.
+world = std.ecs.spawn(std.ecs.world(),{"mass":2})
+print(len(std.ecs.query(world,["mass"])))
+# Output: 1

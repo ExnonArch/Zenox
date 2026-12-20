@@ -1,0 +1,6 @@
+# Inspect the software provider and round-trip a synthetic record.
+@require(tee=True)
+quote = znx.tee.attest("example-only")
+sealed = znx.tee.seal("receipt")
+print(quote.mode,znx.tee.unseal(sealed))
+# Output: software receipt

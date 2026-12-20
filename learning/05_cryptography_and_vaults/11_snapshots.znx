@@ -1,0 +1,10 @@
+# Merge two snapshots of a counter, then restore it.
+x = 7
+cv_cong("lesson-left")
+x = 12
+cv_cong("lesson-right")
+merged = cv_merge("lesson-left","lesson-right")
+x = 0
+cv_load(merged)
+print(x)
+# Output: 12

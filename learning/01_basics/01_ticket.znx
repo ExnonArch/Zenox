@@ -1,0 +1,7 @@
+# Calculate the total for a family train ticket.
+const FARE = 12
+adults = 2
+children = 1
+tickets = adults + children
+print(f"Tickets {tickets} cost {tickets * FARE}")
+# Output: Tickets 3 cost 36

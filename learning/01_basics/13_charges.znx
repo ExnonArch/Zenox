@@ -1,0 +1,6 @@
+# Select billable minutes, double them and total the charge.
+minutes = [0,5,3]
+billable = filter(minutes,fn(m) => m > 0)
+cost = map(billable,fn(m) => 2*m)
+print(reduce(cost,fn(a,b) => a+b,0))
+# Output: 16

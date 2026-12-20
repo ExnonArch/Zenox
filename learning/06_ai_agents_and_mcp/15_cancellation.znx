@@ -1,0 +1,8 @@
+# Stop a batch cooperatively and publish its progress.
+done = atomic_int(3)
+progress = shared_state("start")
+token = cancel_token()
+progress.set("done")
+token.cancel()
+print(done.add(2),progress.get(),token.cancelled())
+# Output: 5 done True

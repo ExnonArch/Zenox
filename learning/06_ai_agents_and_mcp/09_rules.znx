@@ -1,0 +1,8 @@
+# Use a weighted fact and a rule to infer availability.
+concept Warehouse
+fact Reporting("north",confidence=0.95)
+rule available(place):
+    if Reporting(place) -> infer Available(place)
+report = query Available("north")
+print(report > 0.9)
+# Output: True

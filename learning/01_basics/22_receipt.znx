@@ -1,0 +1,8 @@
+# Number item names and pad a shelf label.
+for pair in enumerate(split("tea jam")):
+    i, item = pair
+    print(i,item)
+print(pad_right("A",3,"."))
+# Output: 0 tea
+# Output: 1 jam
+# Output: A..

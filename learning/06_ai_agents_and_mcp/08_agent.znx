@@ -1,0 +1,13 @@
+# Have a deterministic local agent choose a typed billing tool.
+@require(net=false,fs="none")
+schema Receipt: item: str, total: int
+tool charge(rate: int, qty: int, sku: str) -> Receipt:
+    return Receipt(item=sku,total=rate*qty)
+agent Checkout(sku: str, qty: int, rate: int) -> Receipt:
+    model = "fast-llm"
+    tools = [charge]
+    retries = 2
+    prompt = "Bill {sku} for {qty} at {rate}"
+bill = Checkout("Tea",3,4)
+print(bill.item,bill.total)
+# Output: Tea 12

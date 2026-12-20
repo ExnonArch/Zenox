@@ -1,0 +1,6 @@
+# Test the success and missing paths without opening a socket.
+import http_mock
+ok = http_mock.ok({"id":9})
+missing = http_mock.missing()
+print(ok.status,missing.status)
+# Output: 200 404

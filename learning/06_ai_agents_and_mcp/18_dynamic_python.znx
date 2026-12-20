@@ -1,0 +1,5 @@
+# Resolve an approved Python module by name.
+@require(py_allow=["math"],net=false)
+geometry = znx.py.import_lib("math")
+print(int(geometry.hypot(5,12)))
+# Output: 13

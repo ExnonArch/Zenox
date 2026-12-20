@@ -1,6 +1,10 @@
 # Zenox
 > Indentation-sensitive .znx programming with typed agents, scoped capabilities and offline tools.
 
+## Run your first workflow
+
+Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+
 - [Complete Markdown reference](ZENOX_COMPLETE_GUIDE.md)
 - [Offline color guide](ZENOX_COMPLETE_GUIDE.html)
 - [Full text for coding assistants](llms-full.txt)

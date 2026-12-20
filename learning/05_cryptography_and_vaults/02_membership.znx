@@ -1,0 +1,5 @@
+# Check membership against a specific commitment set.
+roster = znx.zk.commitments(["violet","mint","rose"])
+proof = znx.zk.prove_membership("mint",roster)
+print(znx.zk.verify_membership(proof,roster))
+# Output: True
