@@ -1,0 +1,11 @@
+# Score a safe rollout while checking three temporal conditions.
+goal Gain:
+    utility state * 2
+    reward 1
+best = simulate(branches=2, depth=3):
+    always(step < 3)
+    eventually(step == 2)
+    until(step < 2, step == 2)
+    score(Gain(step+branch),step+branch)
+print(best)
+# Output: 3

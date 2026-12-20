@@ -1,0 +1,5 @@
+# Recover quantities from two independent measurements.
+matrix = [[2,0],[0,1]]
+counts = std.linalg.solve_linear(matrix,[6,5])
+print(int(counts[0]),int(counts[1]))
+# Output: 3 5

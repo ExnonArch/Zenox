@@ -1,0 +1,4 @@
+# Check a delivery point against a triangular zone.
+inside = std.geo.point_in_polygon(1,1,[[0,0],[0,3],[3,0]])
+print(inside,int(std.geo.haversine_km(0,0,0,1)))
+# Output: True 111

@@ -1,0 +1,9 @@
+# Close the inner task before the enclosing session.
+defer print("session closed")
+def save():
+    defer print("task closed")
+    print("saved")
+save()
+# Output: saved
+# Output: task closed
+# Output: session closed

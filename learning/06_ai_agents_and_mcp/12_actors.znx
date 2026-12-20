@@ -1,0 +1,7 @@
+# Serialize updates to a shared tally using a local actor.
+actor Counter(state,msg):
+    return state+msg
+tally = spawn_actor(Counter,0)
+send(tally,4)
+print(ask(tally,5))
+# Output: 9

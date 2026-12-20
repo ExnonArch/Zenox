@@ -1,0 +1,8 @@
+# Retry a timeout against a local idempotency key.
+n = 0
+resilient(retries=2,backoff="linear",timeout_ms=1000,idempotency_key="parcel-42"):
+    n = n+1
+    if n < 2:
+        raise TimeoutError("retry")
+print(n)
+# Output: 2

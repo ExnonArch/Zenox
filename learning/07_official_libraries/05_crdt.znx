@@ -1,0 +1,7 @@
+# Combine counts from two stores and tolerate a duplicate message.
+import crdt
+west = crdt.increment(crdt.g_counter("west"),2)
+east = crdt.increment(crdt.g_counter("east"),3)
+combined = crdt.merge(west,east)
+print(crdt.value(crdt.merge(combined,east)))
+# Output: 5

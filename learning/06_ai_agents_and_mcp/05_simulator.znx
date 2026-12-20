@@ -1,0 +1,6 @@
+# Send a simulated production count and read two registers.
+@require(edge=["sim://line"])
+ok = znx.edge.mqtt_publish("sim://line","count",8)
+values = znx.edge.modbus_read("sim://line",0,2)
+print(ok,len(values))
+# Output: True 2

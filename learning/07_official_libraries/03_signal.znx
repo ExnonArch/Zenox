@@ -1,0 +1,5 @@
+# Find a pulse and compare its RMS with a reference signal.
+import signal as dsp
+pulse = [0,4,1]
+print(dsp.peak_detect(pulse,3)[0],int(dsp.rms([3,-3])))
+# Output: 1 3

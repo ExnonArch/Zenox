@@ -1,0 +1,6 @@
+# Move an urgent ticket to the front and close the last ticket.
+tickets = ["normal"]
+tickets.append("new")
+push_front(tickets,"urgent")
+print(pop_front(tickets), pop(tickets), len(tickets))
+# Output: urgent new 1

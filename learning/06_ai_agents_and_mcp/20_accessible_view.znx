@@ -1,0 +1,6 @@
+# Reflect the state of a queue in an accessible interface.
+view Board(label):
+    return std.ui.text(label,aria_label="Queue status")
+card = Board("All clear")
+print(contains(std.ui.html(card),"All clear"))
+# Output: True

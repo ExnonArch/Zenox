@@ -1,0 +1,5 @@
+# Check two scheduling choices and isolate a contradiction.
+chosen = std.sat.solve([[1,2],[-2]])
+conflict = std.sat.unsat_core([[1],[-1],[2]])
+print(chosen["1"],len(conflict))
+# Output: True 2

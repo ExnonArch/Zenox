@@ -1,0 +1,15 @@
+@require(net=false, fs="none", shell=false)
+# Two phones count field inspections. Discard GPS points outside the orchard.
+orchard = [[0,0],[0,3],[3,3],[3,0]]
+phone_a = std.crdt.g_counter("alice")
+phone_b = std.crdt.g_counter("bilal")
+for point in [[1,2],[2,2],[4,1]]:
+    if std.geo.point_in_polygon(point[0], point[1], orchard):
+        phone_a.increment(1)
+phone_b.increment(1)
+phone_a.merge(phone_b)
+phone_a.merge(phone_b)
+phone_b.merge(phone_a)
+guard(phone_a.value() == phone_b.value(), "Replica mismatch")
+print("Inspections in zone", phone_b.value())
+# Output: Inspections in zone 3

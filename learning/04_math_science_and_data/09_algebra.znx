@@ -1,0 +1,4 @@
+# Expand a square and evaluate the expanded polynomial.
+area = std.sym.expand("(x+1)^2")
+print(area=="x^2 + 2*x + 1",int(std.sym.substitute(area,{"x":3})))
+# Output: True 16

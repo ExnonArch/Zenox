@@ -1,0 +1,7 @@
+# Recognize a duplicate delivery by structural equality and hash.
+@deriving(Eq, Repr, Hash)
+schema Parcel: depot: str, number: int
+one = Parcel("A",4)
+two = Parcel("A",4)
+print(one == two, hash(one) == hash(two), contains(str(one),"A"))
+# Output: True True True

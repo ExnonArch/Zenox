@@ -1,0 +1,4 @@
+# Round a diagonal distance and clamp a signed adjustment.
+diagonal = sqrt(pow(3,2)+pow(4,2))
+print(int(round(diagonal)), min(3,abs(-8)))
+# Output: 5 3

@@ -1,0 +1,13 @@
+# Combine a while loop, repeat and each to build a countdown.
+remaining = 3
+parts = []
+while remaining > 0:
+    append(parts,str(remaining))
+    remaining = remaining-1
+repeat 2:
+    append(parts,"!")
+message = ""
+each part in parts:
+    message = message + part
+print(message)
+# Output: 321!!

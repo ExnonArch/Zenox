@@ -1,0 +1,22 @@
+@require(net=false, shell=false)
+# A synthetic purchase. Detached approvals cover the exact function and arguments.
+machine Purchase:
+    states: [Draft, Reviewed, Released]
+    initial: Draft
+    transition Draft -> Reviewed:
+    transition Reviewed -> Released:
+policy ReviewPurchase:
+    deny when ctx.blocked:
+    review when ctx.amount > 500:
+    allow when True:
+@quorum(required=2, signers=["ops","finance"])
+def authorize_purchase(amount: int) -> int:
+    return amount
+purchase = Purchase()
+decision = ReviewPurchase({"blocked":False,"amount":750})
+guard(decision == "review", "Wrong approval route")
+purchase.transition("Reviewed")
+approved_total = authorize_purchase(750)
+purchase.transition("Released")
+print("Purchase", purchase.state, approved_total)
+# Output: Purchase Released 750

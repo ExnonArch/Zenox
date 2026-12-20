@@ -1,0 +1,12 @@
+# Choose a shipping lane in order of urgency.
+def lane(days):
+    if days == 0:
+        return "local"
+    elif days == 1:
+        return "express"
+    else if days < 7:
+        return "regular"
+    else:
+        return "hold"
+print(join(map([0,1,3,9], fn(d) => lane(d)), ","))
+# Output: local,express,regular,hold

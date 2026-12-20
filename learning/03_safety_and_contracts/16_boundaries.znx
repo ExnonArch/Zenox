@@ -1,0 +1,6 @@
+# Verify access denials without executing any of the quoted operations.
+@require(fs="none",net=false,shell=false)
+checks = ['open("private")','read_file("private")','write_file("note","x")','shell("echo test")','mcp("other")','std.net.get("https://example.invalid")','znx.wasm.load("missing.wasm")','znx.bridge.python("foreign.py","f",[])']
+blocked = [test_code for test_code in checks if znx.audit.denied(test_code)]
+print(len(blocked),"blocked")
+# Output: 8 blocked

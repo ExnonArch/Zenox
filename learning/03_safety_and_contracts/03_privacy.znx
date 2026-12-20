@@ -1,0 +1,8 @@
+# Omit identifying data from the public record.
+@pii
+identifier = "demo-001"
+@redactor
+def role(raw: pii str) -> str:
+    return "employee"
+print(role(identifier))
+# Output: employee

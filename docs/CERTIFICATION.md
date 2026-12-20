@@ -1,5 +1,11 @@
 # Zenox enterprise evidence and certification reference
 
+## Run your first workflow
+
+Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+
+The tutorial tests compare CLI output with every annotated result. They also check refusal of unredacted output, unapproved Python access, mixed velocity units and missing quorum signatures. Mesh uses two local processes and temporary signing keys. The medical data and flight readings are synthetic. These runs establish example behaviour only.
+
 This guide shows how to collect evidence from one Zenox project. A report describes an observed configuration and local run history. It does not certify an organization, establish the effectiveness of controls over time, or determine whether a model is safe.
 
 ## Lesson 0 — Decide what evidence to collect

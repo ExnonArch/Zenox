@@ -1,0 +1,4 @@
+# Count possible visit orders for four stops.
+orders = recurse(4,fn(again,n) => 1 if n < 2 else n*again(n-1))
+print(orders)
+# Output: 24

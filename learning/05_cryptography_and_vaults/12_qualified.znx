@@ -1,0 +1,9 @@
+# Combine a scored simulation with votes and a snapshot.
+candidate = simulate(branches=2,depth=1):
+    znx.sim.score(branch,"go")
+ballots = [candidate,"go","wait"]
+reading = znx.ground.observation(candidate,0.9)
+znx.memory.cv_cong("checkpoint")
+znx.memory.cv_load("checkpoint")
+print(sync(reading),consensus(ballots),znx.swarm.weighted_vote(ballots))
+# Output: go go go

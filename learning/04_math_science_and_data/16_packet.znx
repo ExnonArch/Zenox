@@ -1,0 +1,5 @@
+# Encode a four-byte reading in network byte order.
+packet = std.bytes.new(4)
+std.bytes.write_u32_be(packet,0,42)
+print(std.bytes.read_u32_be(packet,0),std.bytes.read_u32_le(packet,0))
+# Output: 42 704643072

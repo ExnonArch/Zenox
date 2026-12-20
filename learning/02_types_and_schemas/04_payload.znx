@@ -1,0 +1,6 @@
+# Bind only the matching progress variant.
+enum State: Idle, Running(pct: int)
+state = State.Running(70)
+if let State.Running(p) = state:
+    print(p)
+# Output: 70

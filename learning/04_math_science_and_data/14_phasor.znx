@@ -1,0 +1,5 @@
+# Compute magnitude and squared magnitude of a phasor.
+z = std.complex.new(3,4)
+energy = std.complex.mul(z,std.complex.conj(z))
+print(int(std.complex.abs(z)),int(energy.re))
+# Output: 5 25

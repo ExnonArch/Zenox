@@ -1,0 +1,5 @@
+# Compare two synthetic input currents against a threshold.
+quiet = std.neuro.lif_step(0.0,0.2,1.0,0.9)
+pulse = std.neuro.lif_step(0.0,2.0,1.0,0.9)
+print(quiet.spike,pulse.spike)
+# Output: False True

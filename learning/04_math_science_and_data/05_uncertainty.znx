@@ -1,0 +1,5 @@
+# Check how an observation changes a prior probability.
+posterior = std.prob.posterior(0.5,0.8,0.2)
+baseline = std.prob.normal(2,0)
+print(abs(posterior-0.8)<0.001,baseline==2)
+# Output: True True

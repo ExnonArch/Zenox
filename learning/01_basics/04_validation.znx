@@ -1,0 +1,7 @@
+# Reject an empty booking before calculating the total.
+def price(request):
+    guard booking = request else:
+        return "empty"
+    return str(booking.seats * 9)
+print(price(None), price({"seats":2}))
+# Output: empty 18

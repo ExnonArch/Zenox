@@ -1,0 +1,11 @@
+@require(fs="read_only", py_allow=["math","json"], net=false, shell=false)
+# Parse a local dispatch payload in Python and build a Zenox mock response.
+import http_mock as dispatch
+pyimport json as py_json
+pyimport math as py_math
+parcel = py_json.loads('{"east": 9, "north": 12}')
+kilometres = int(py_math.hypot(parcel.east, parcel.north))
+receipt = dispatch.ok({"distance":kilometres})
+guard(receipt.status == 200 and kilometres == 15, "Invalid response")
+print("Dispatch", receipt.status, kilometres, "km")
+# Output: Dispatch 200 15 km

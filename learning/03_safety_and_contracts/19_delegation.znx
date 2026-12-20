@@ -1,0 +1,6 @@
+# Ask the verifier whether a library can synthesize or compile unapproved code.
+@require(net=false,fs="none",shell=false)
+generate = znx.audit.denied('synthesize_dsl(domain="graph")')
+compile_result = znx.audit.denied('sandbox_compile("test")')
+print(generate, compile_result)
+# Output: True True

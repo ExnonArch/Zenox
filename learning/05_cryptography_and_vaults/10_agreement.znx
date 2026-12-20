@@ -1,0 +1,6 @@
+# Ask four workers to vote on a common release lane.
+swarm Vote(workers=4):
+    task: "green"
+    consensus: weighted_vote(min_confidence=0.5)
+print(Vote)
+# Output: green

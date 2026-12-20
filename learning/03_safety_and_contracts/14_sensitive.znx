@@ -1,0 +1,5 @@
+# Check that a serialised card omits its sensitive field.
+schema Card: owner: str, sensitive token: str
+recorded = std.json.stringify(Card("Ana","hidden-token"))
+print(contains(recorded,"[REDACTED]") and not contains(recorded,"hidden-token"))
+# Output: True

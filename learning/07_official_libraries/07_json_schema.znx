@@ -1,0 +1,5 @@
+# Reject a shipment with a missing quantity.
+import json_schema
+required_types = {"sku":"str","qty":"int"}
+print(json_schema.validate({"sku":"T","qty":2},required_types),json_schema.validate({"sku":"T"},required_types))
+# Output: True False

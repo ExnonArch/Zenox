@@ -1,0 +1,5 @@
+# Prove a withdrawal cannot create a negative balance.
+prove(take > 0 and stock >= take):
+    assert stock - take >= 0
+print(90-20)
+# Output: 70
