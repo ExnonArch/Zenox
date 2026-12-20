@@ -1,0 +1,6 @@
+# Find a path across two road segments.
+roads = std.graph.new()
+std.graph.add_edge(roads,"A","B")
+std.graph.add_edge(roads,"B","C")
+print(join(std.graph.shortest_path(roads,"A","C"),">"))
+# Output: A>B>C

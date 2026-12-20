@@ -1,0 +1,6 @@
+# Read a quoted delivery address without splitting its internal comma.
+from csv_kit import header, row
+names = header("id, address")
+data = row('9,"Hill, West"')
+print(names[1],data[1])
+# Output: address Hill, West

@@ -1,0 +1,8 @@
+# Write two daily counts once, then read them on every run.
+@require(fs="read_write",net=false)
+if not std.fs.exists("lesson-counts.parquet"):
+    counts = std.df.from_rows([{"day":"Mon","n":3},{"day":"Tue","n":4}])
+    std.parquet.write("lesson-counts.parquet", counts)
+loaded = std.parquet.read("lesson-counts.parquet")
+print("Total",sum([r.n for r in loaded.rows()]))
+# Output: Total 7

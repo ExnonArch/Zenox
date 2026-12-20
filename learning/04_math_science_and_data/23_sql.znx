@@ -1,0 +1,6 @@
+# Bind an apostrophe as data in a static SQL query.
+with znx.db.open(":memory:") as db:
+    hub = "O'Brien"
+    rows = query(db): SELECT :hub AS name, 6*7 AS total
+    print(rows[0].name,rows[0].total)
+# Output: O'Brien 42

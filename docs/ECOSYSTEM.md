@@ -1,5 +1,9 @@
 # Zenox application lab • from a payslip to a signed package
 
+## Run your first workflow
+
+Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+
 ## Lesson 0 • Absolute basics
 
 Open Zenox Studio, choose New, and save the file as `main.znx` in an empty folder. Press F6. You can also run `zenox run main.znx` in that folder. A printed line appears between two dividers. The examples show just the lines between them.

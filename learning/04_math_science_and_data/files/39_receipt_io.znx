@@ -1,0 +1,6 @@
+# Create a small receipt without overwriting an existing file.
+@require(fs="read_write",net=false)
+if not std.fs.exists("lesson-receipt.txt"):
+    write_file("lesson-receipt.txt","sold")
+print(read_file("lesson-receipt.txt"),open("lesson-receipt.txt"))
+# Output: sold sold

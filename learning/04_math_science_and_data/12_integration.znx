@@ -1,0 +1,5 @@
+# Compare numerical area and slope for the square function.
+area = std.calculus.integrate(fn(x) => x*x,0,1,6)
+slope = std.calculus.diff_num(fn(x) => x*x,3,0.001)
+print(abs(area-1/3)<0.0001,abs(slope-6)<0.0001)
+# Output: True True

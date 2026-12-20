@@ -1,0 +1,7 @@
+# Edit a dictionary and overlay a delivery address.
+card = {"name":"Mia","old":1}
+delete_item(card,"old")
+set_item(card,"city","York")
+next_card = merge(card,{"city":"home"})
+print(next_card.city,len(keys(card)),contains(values(card),"York"))
+# Output: home 2 True

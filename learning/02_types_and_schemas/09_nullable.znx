@@ -1,0 +1,6 @@
+# Default the name on an anonymous request.
+def display(name: str?) -> str:
+    return name ?? "guest"
+visitor: str? = None
+print(display(visitor),display("Ana"))
+# Output: guest Ana

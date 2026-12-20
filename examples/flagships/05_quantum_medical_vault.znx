@@ -1,0 +1,13 @@
+@require(net=false, shell=false)
+# Synthetic patient intake. Only a fixed, non-identifying label can be displayed.
+@pii
+patient_code = "SYNTHETIC-492"
+@redactor
+def intake_label(masked_id: pii str) -> str:
+    return "[patient]"
+recipient = znx.pq.keygen()
+record_box = znx.pq.seal(patient_code, recipient.public_key)
+restored_code = znx.pq.open(record_box, recipient.secret_key)
+guard(restored_code == patient_code, "Decryption failed")
+print("Protected intake", intake_label(restored_code))
+# Output: Protected intake [patient]

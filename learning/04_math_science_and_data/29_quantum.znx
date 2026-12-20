@@ -1,0 +1,5 @@
+# Build a two-qubit circuit and inspect its portable export.
+pair = std.quantum.circuit(2)
+pair = std.quantum.cx(std.quantum.h(pair,0),0,1)
+print(contains(std.quantum.to_qasm(pair),"OPENQASM 3.0"))
+# Output: True

@@ -1,0 +1,8 @@
+# Record and inspect a single non-sensitive calculation in this lesson folder.
+@require(fs="read_write",net=false)
+if not std.fs.exists("lesson-count.znxrec"):
+    record("lesson-count.znxrec"):
+        total = 6 * 7
+events = std.debug.replay("lesson-count.znxrec")
+print("Recorded",events[0].state.total)
+# Output: Recorded 42

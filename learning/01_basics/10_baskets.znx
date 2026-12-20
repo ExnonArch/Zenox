@@ -1,0 +1,5 @@
+# Compare two shoppers' baskets without duplicate product IDs.
+a = [1,2,2]
+b = [2,3]
+print(intersect(a,b)[0],difference(a,b)[0],len(union(a,b)))
+# Output: 2 1 3

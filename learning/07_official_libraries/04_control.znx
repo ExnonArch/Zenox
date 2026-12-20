@@ -1,0 +1,6 @@
+# Apply a bounded correction in a simulated temperature loop.
+import control
+pid = control.pid_new(2,0,0,-4,4)
+next_step = control.pid_step(pid,10,2,1)
+print(int(next_step.output))
+# Output: 4

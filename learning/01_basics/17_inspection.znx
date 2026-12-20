@@ -1,0 +1,4 @@
+# Check an ordered list of unique test scores.
+scores = sort(unique([8,3,5,8]))
+print(min(scores),max(scores),len(slice(scores,0,2)),reverse(scores)[0])
+# Output: 3 8 2 8

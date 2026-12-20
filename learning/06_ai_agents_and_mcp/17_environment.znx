@@ -1,0 +1,6 @@
+# Use an optional environment override without revealing its value.
+@require(env=["ZENOX_DEMO_CITY"],net=false)
+present = std.env.has("ZENOX_DEMO_CITY")
+city = std.env.get("ZENOX_DEMO_CITY","Oslo")
+print(present or city == "Oslo")
+# Output: True

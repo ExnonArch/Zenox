@@ -1,0 +1,7 @@
+# Bind a text clause to a settlement condition.
+contract FinalPayment:
+    clause "Pay when the buyer accepts delivery."
+    require ctx.accepted
+    return ctx.amount
+print(FinalPayment({"accepted":True,"amount":45}))
+# Output: 45

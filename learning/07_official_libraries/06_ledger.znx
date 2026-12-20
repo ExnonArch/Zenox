@@ -1,0 +1,6 @@
+# Write a balanced journal entry and verify the hash chain.
+import ledger
+entries = [{"account":"cash","amount":5},{"account":"sales","amount":-5}]
+journal = ledger.post(ledger.empty(),"sale-1",entries)
+print(ledger.verify_chain(journal),ledger.balance(journal,"sales"))
+# Output: True -5

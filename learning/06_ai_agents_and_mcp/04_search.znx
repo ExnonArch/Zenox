@@ -1,0 +1,5 @@
+# Find a short route and select a high-value first move.
+path = std.plan.astar(0,fn(s) => s==3,fn(s) => [s+1],fn(s) => 3-s)
+choice = std.plan.mcts(0,fn(s) => [1,2] if s<1 else [],fn(s,a) => s+a,fn(s) => s,16)
+print(join(path,","),choice)
+# Output: 0,1,2,3 2

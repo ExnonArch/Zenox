@@ -1,5 +1,9 @@
 # Zenox | From first expression to a signed application
 
+## Run your first workflow
+
+Try [137 short lessons](https://github.com/ExnonArch/Zenox/tree/main/learning/) or [eight flagship applications](https://github.com/ExnonArch/Zenox/tree/main/examples/flagships/). From the folder containing both directories, run `zenox run learning/01_basics/01_ticket.znx` to calculate a train fare, then `zenox run examples/flagships/verify_all_flagships.znx` to exercise the signed examples. Each program includes its expected output.
+
 Desktop Suite 1.5.1 · Zenox language v6 · Core 1.5.1 · VS Code extension 1.5.1
 
 Start by predicting the output of each example. Change one input, run it again, then explain the change with a test or a trace. The examples below show the exact program output inside the CLI dividers.

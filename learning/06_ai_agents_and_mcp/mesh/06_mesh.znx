@@ -1,0 +1,14 @@
+# Run locally by default. See the index to try the signed two-process path.
+@require(net=True)
+@distributed
+def boxes(x: int) -> int:
+    return x * 2
+args = std.sys.args()
+if len(args) == 0:
+    print(boxes(21))
+elif args[0] == "serve":
+    with budget(ms=10000):
+        znx.mesh.serve(int(args[1]))
+else:
+    print(znx.mesh.call("127.0.0.1:"+args[1],"boxes",[21]))
+# Output: 42

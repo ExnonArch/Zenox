@@ -1,0 +1,5 @@
+# Compare two tiny proposals against two test cases.
+report = znx.synth.verify_candidate("x*x",[[3,9],[4,16]])
+choice = znx.synth.evolve(["x+1","x*x"],[[3,9]],2)
+print(report.passed,int(choice.score))
+# Output: 2 1

@@ -1,0 +1,5 @@
+# Multiply two fixed-point coordinates using a shared scale.
+length = std.fixed.new("1.5",4)
+factor = std.fixed.new("2",4)
+print(std.fixed.to_float(std.fixed.mul(length,factor)) == 3)
+# Output: True

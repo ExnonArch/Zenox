@@ -1,0 +1,7 @@
+# Recover from a simulated transient read error.
+attempts = 0
+supervisor(strategy="one_for_one",max_restarts=2,backoff_ms=1):
+    attempts = attempts + 1
+    guard(attempts > 1, "temporary fault")
+print(attempts)
+# Output: 2

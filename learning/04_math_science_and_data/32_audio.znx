@@ -1,0 +1,4 @@
+# Synthesize a short alert in memory and inspect its WAV header length.
+tone = std.audio.tone(440,10,8000)
+print(len(tone),len(std.audio.wav(tone,8000)))
+# Output: 80 204

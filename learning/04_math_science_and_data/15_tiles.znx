@@ -1,0 +1,4 @@
+# Find the largest square tile that covers a rectangle evenly.
+side = std.numtheory.gcd(36,60)
+print(side,(36//side)*(60//side))
+# Output: 12 15

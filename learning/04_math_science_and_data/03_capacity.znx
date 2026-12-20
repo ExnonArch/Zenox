@@ -1,0 +1,4 @@
+# Detect a counter overflow and compare a saturating counter.
+ceiling = 9223372036854775807
+print(std.math.checked_add(ceiling,1) == None,std.math.saturating_add(ceiling,1) == ceiling)
+# Output: True True

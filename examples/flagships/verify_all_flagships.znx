@@ -1,0 +1,148 @@
+@require(net=false, shell=false, fs="read_only", mcp=["desk"], py_allow=["math","json"])
+# Combined integration run. The source bodies are compared by the test suite.
+# Route a support question using a local MCP tool. Never send the credential.
+@secret
+desk_token = "fixture-only"
+@redactor
+def desk_label(token: secret str) -> str:
+    return "[private]"
+
+schema DeskAnswer: text: str
+tool search_desk(question: str) -> DeskAnswer:
+    desk = znx.mcp.connect("desk")
+    guard("lookup" in [t.name for t in desk.list_tools()], "Missing help desk tool")
+    evidence = desk.call_tool("lookup", {"question":question})
+    return DeskAnswer(text=evidence)
+
+agent DeskAgent(question: str) -> DeskAnswer:
+    model = "fast-llm"
+    tools = [search_desk]
+    retries = 1
+    prompt = "Find evidence for {question}"
+
+trace:
+    reply = DeskAgent("refund")
+    desk_audit = why(reply)
+guard(len(desk_audit) > 0, "No call history")
+guard(contains(reply.text, "seven days"), "Unexpected refund answer")
+print("Desk", desk_label(desk_token), "refund window verified", len(desk_audit) > 0)
+# Output: Desk [private] refund window verified True
+
+# Reconcile two independent cash books. No implied exchange rate.
+prove(amount > 0 and balance >= amount):
+    assert balance - amount >= 0
+contract ReleaseTrade:
+    clause "Dispatch only after customs clearance and receipt of funds."
+    require ctx.clear and ctx.paid
+    return ctx.cents
+
+def trade_book(code, cents):
+    book = znx.ledger.open(":memory:")
+    book.post(code, [{"account":"bank","debit":cents},{"account":"sales","credit":cents}])
+    guard(book.verify_chain(), "Broken journal")
+    guard(book.balance("bank") + book.balance("sales") == 0, "Unbalanced entry")
+    return book.balance("bank")
+usd_receipt = 12500<USD>
+eur_receipt = 8000<EUR>
+released = ReleaseTrade({"clear":True,"paid":True,"cents":usd_receipt})
+bank_usd = trade_book("USD-018", released)
+bank_eur = trade_book("EUR-022", eur_receipt)
+# Prove a range on the committed USD balance. This does not attest to bank records.
+deposit_proof = znx.zk.prove_range(bank_usd, 10000, 20000, "USD-018")
+guard(znx.zk.verify_range(deposit_proof, 10000, 20000), "Invalid proof")
+guard(bank_eur == 8000, "Unexpected settlement")
+print("Balanced USD and EUR books. USD reserve proof accepted.")
+# Output: Balanced USD and EUR books. USD reserve proof accepted.
+
+# Two phones count field inspections. Discard GPS points outside the orchard.
+orchard = [[0,0],[0,3],[3,3],[3,0]]
+phone_a = std.crdt.g_counter("alice")
+phone_b = std.crdt.g_counter("bilal")
+for point in [[1,2],[2,2],[4,1]]:
+    if std.geo.point_in_polygon(point[0], point[1], orchard):
+        phone_a.increment(1)
+phone_b.increment(1)
+phone_a.merge(phone_b)
+phone_a.merge(phone_b)
+phone_b.merge(phone_a)
+guard(phone_a.value() == phone_b.value(), "Replica mismatch")
+print("Inspections in zone", phone_b.value())
+# Output: Inspections in zone 3
+
+# Parse a local dispatch payload in Python and build a Zenox mock response.
+import http_mock as dispatch
+pyimport json as py_json
+pyimport math as py_math
+parcel = py_json.loads('{"east": 9, "north": 12}')
+kilometres = int(py_math.hypot(parcel.east, parcel.north))
+receipt = dispatch.ok({"distance":kilometres})
+guard(receipt.status == 200 and kilometres == 15, "Invalid response")
+print("Dispatch", receipt.status, kilometres, "km")
+# Output: Dispatch 200 15 km
+
+# Synthetic patient intake. Only a fixed, non-identifying label can be displayed.
+@pii
+patient_code = "SYNTHETIC-492"
+@redactor
+def intake_label(masked_id: pii str) -> str:
+    return "[patient]"
+recipient = znx.pq.keygen()
+record_box = znx.pq.seal(patient_code, recipient.public_key)
+restored_code = znx.pq.open(record_box, recipient.secret_key)
+guard(restored_code == patient_code, "Decryption failed")
+print("Protected intake", intake_label(restored_code))
+# Output: Protected intake [patient]
+
+# Simulated speed channel. Derive km/h and m/s from base units.
+cruise = 90.0<km> / 1.0<h>
+reference = 25.0<m> / 1.0<s>
+guard(cruise / 3.6 == 25.0, "Conversion check failed")
+samples = 0
+estimate = 0.0
+with budget(ms=2000):
+    supervisor(strategy="one_for_one", max_restarts=2, backoff_ms=1):
+        samples = samples + 1
+        guard(samples > 1, "Discard the missing first sample")
+        estimate = std.control.kalman_1d(20,1,24,1,0).estimate
+regulator = std.control.pid_new(2,0,0,-5,5)
+correction = std.control.pid_step(regulator,reference,estimate,1)
+guard(samples == 2 and correction == 5, "Unsafe simulation result")
+print("Simulated speed", int(estimate), "bounded correction", int(correction))
+# Output: Simulated speed 22 bounded correction 5
+
+# A synthetic purchase. Detached approvals cover the exact function and arguments.
+machine Purchase:
+    states: [Draft, Reviewed, Released]
+    initial: Draft
+    transition Draft -> Reviewed:
+    transition Reviewed -> Released:
+policy ReviewPurchase:
+    deny when ctx.blocked:
+    review when ctx.amount > 500:
+    allow when True:
+@quorum(required=2, signers=["ops","finance"])
+def authorize_purchase(amount: int) -> int:
+    return amount
+purchase = Purchase()
+decision = ReviewPurchase({"blocked":False,"amount":750})
+guard(decision == "review", "Wrong approval route")
+purchase.transition("Reviewed")
+approved_total = authorize_purchase(750)
+purchase.transition("Released")
+print("Purchase", purchase.state, approved_total)
+# Output: Purchase Released 750
+
+# Local evidence lookup. The tool is also the MCP endpoint for the desk agent.
+tool lookup(question: str) -> str:
+    with znx.db.open(":memory:") as kb:
+        kb.put("refund","A refund takes seven days.")
+        kb.put("dispatch","Dispatch is on Tuesday.")
+        for key in ["refund","dispatch"]:
+            znx.rag.index(kb,"help",key,kb.get(key))
+        ranked = znx.rag.search(kb,"help",question,top_k=1)
+        return kb.get(ranked[0].doc_id)
+answer = lookup("refund")
+faith = znx.eval.score_faithfulness(answer, ["A refund takes seven days."])
+guard(faith == 1, "Answer missing from evidence")
+print(answer, "Grounded", int(faith))
+# Output: A refund takes seven days. Grounded 1

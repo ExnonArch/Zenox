@@ -1,0 +1,12 @@
+# Collect the first completed job from a bounded channel.
+def work(n):
+    return n+1
+task_handle = spawn work(9)
+inbox = channel(1)
+inbox.send(task_handle.join())
+select:
+    case value = inbox.recv():
+        print(value)
+    timeout 20:
+        print("timeout")
+# Output: 10

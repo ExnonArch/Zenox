@@ -1,0 +1,5 @@
+# Filter parcels and return the labels of the heavy ones.
+parcels = [{"name":"A","kg":1},{"name":"B","kg":4},{"name":"C","kg":6}]
+labels = from p in parcels where p.kg > 3 select p.name
+print(join(labels,","))
+# Output: B,C

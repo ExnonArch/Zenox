@@ -1,0 +1,5 @@
+# Send a single item and check the gate without polling.
+queue = channel(1)
+queue.send("ready")
+print(recv(queue),allow and not deny)
+# Output: ready True

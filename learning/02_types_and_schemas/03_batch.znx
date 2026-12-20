@@ -1,0 +1,9 @@
+# Extract the row count from a finished batch.
+enum Batch: Waiting, Done(rows: int), Failed(reason: str)
+batch = Batch.Done(19)
+message = match batch:
+    case Batch.Waiting: "waiting"
+    case Batch.Done(n): f"done:{n}"
+    case Batch.Failed(reason): reason
+print(message)
+# Output: done:19

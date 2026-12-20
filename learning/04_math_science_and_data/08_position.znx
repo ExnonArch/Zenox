@@ -1,0 +1,5 @@
+# Measure the length of a diagonal in three dimensions.
+origin = [0,0,0]
+destination = [3,4,12]
+print(int(std.spatial.distance_3d(origin,destination)))
+# Output: 13

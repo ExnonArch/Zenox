@@ -1,0 +1,5 @@
+# Check a route against a service zone and print its location code.
+import geo
+zone = [[0,0],[0,3],[3,0]]
+print(geo.geohash_encode(42.6,-5.6,5),int(geo.haversine_km(0,0,0,1)),geo.point_in_polygon(1,1,zone))
+# Output: ezs42 111 True

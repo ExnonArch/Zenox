@@ -1,0 +1,7 @@
+# Return a scalar from temporary scratch work.
+total = 0
+arena:
+    scratch = [x*x for x in range(1,5)]
+    total = sum(scratch)
+print(total)
+# Output: 30

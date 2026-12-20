@@ -1,0 +1,4 @@
+# Normalize a shipping label, then locate its separator.
+code = upper(replace(strip(" pk_ "),"_","-")) + pad_left("7",3,"0")
+print(code,startswith(code,"PK"),endswith(code,"7"),find(code,"-"))
+# Output: PK-007 True True 2

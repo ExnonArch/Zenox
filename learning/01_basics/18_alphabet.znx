@@ -1,0 +1,4 @@
+# Create a two-character shelf marker from character codes.
+letter = chr(ord("a")+1)
+print(upper(lower("A")+letter))
+# Output: AB

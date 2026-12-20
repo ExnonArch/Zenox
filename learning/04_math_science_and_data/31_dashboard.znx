@@ -1,0 +1,5 @@
+# Create a tiny vector indicator and an accessible label.
+bar = std.canvas.rect(std.canvas.new(80,40),2,3,10,10,"red")
+label = std.ui.text("Delayed",aria_label="Delivery status")
+print(contains(std.canvas.svg(bar),"<rect"),contains(std.ui.html(label),"Delayed"))
+# Output: True True

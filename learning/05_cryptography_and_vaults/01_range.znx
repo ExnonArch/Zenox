@@ -1,0 +1,4 @@
+# Prove a synthetic amount falls within the agreed bounds.
+proof = znx.zk.prove_range(42,10,60,"demo-invoice")
+print(znx.zk.verify_range(proof,10,60),znx.zk.verify_range(proof,11,60))
+# Output: True False

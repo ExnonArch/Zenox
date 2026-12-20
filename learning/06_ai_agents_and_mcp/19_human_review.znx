@@ -1,0 +1,6 @@
+# Keep a draft on hold when the reviewer has supplied no authenticated approval.
+workflow publish():
+    approved = await approval("Publish the draft?", approver="owner")
+    return "released" if approved else "pending"
+print(publish())
+# Output: pending
