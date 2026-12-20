@@ -1,0 +1,4 @@
+# Sum four sensor channels in one vector.
+lanes = std.simd.f32x4(1.0,2.0,3.0,4.0)
+print(int(std.simd.sum(lanes)))
+# Output: 10

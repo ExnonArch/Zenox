@@ -1,0 +1,4 @@
+# Find a route through even-numbered stops.
+path = std.plan.astar(0,fn(x)=>x==6,fn(x)=>[x+2],fn(x)=>(6-x)//2)
+print(join(path," "))
+# Output: 0 2 4 6

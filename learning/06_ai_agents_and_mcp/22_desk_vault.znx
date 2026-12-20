@@ -1,0 +1,6 @@
+# Check the signed vault served by the local packing desk.
+@require(mcp=["packing"],net=false)
+server = znx.mcp.connect("packing")
+state = std.json.parse(server.read_resource("zenox://vault").contents[0].text)
+print(state.verified,state.solo)
+# Output: True False

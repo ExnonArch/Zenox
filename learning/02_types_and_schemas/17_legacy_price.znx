@@ -1,0 +1,10 @@
+# Migrate whole currency amounts to integer minor units.
+schema Price: code: str, dollars: int
+schema Quote: code: str, cents: int, currency: str
+migrate Price -> Quote:
+    code = code
+    cents = self.dollars*100
+    currency = "USD"
+q = std.schema.migrate(Price("A",9),Quote)
+print(q.code,q.cents,q.currency)
+# Output: A 900 USD

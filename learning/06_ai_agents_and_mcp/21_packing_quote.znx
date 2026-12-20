@@ -1,0 +1,7 @@
+# Use a typed tool to quote a simple packing service.
+@require(fs="none",net=false,shell=false)
+tool quote(boxes: int) -> int:
+    guard(boxes>=0,"negative boxes")
+    return boxes*150
+print(quote(3))
+# Output: 450

@@ -1,0 +1,5 @@
+# Compare a Python calculation with native Zenox.
+@require(net=false,py_allow=["math"])
+pyimport math as geometry
+print(geometry.sqrt(144)==std.math.sqrt(144))
+# Output: True

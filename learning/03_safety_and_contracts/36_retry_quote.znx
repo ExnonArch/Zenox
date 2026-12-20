@@ -1,0 +1,8 @@
+# Recover from a transient quote timeout.
+calls = 0
+resilient(retries=2,backoff="exp",timeout_ms=2000,idempotency_key="q-7"):
+    calls = calls+1
+    if calls == 1:
+        raise TimeoutError("busy")
+print(calls)
+# Output: 2

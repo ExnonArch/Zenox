@@ -1,0 +1,8 @@
+# Scan a synthetic configuration and verify the report omits values.
+import env_guard
+import audit_report
+sample = 'api_key = "fixture-123"'
+rows = [{"path":"sample.ini","line":h.line,"code":h.code} for h in env_guard.findings(sample)]
+report = audit_report.html(rows,"Demo")
+print(contains(report,"SECRET"),contains(report,"fixture-123"))
+# Output: True False

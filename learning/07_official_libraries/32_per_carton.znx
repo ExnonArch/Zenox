@@ -1,0 +1,6 @@
+# Validate a quantity and compute the exact line amount.
+import invoice_kit
+sku = invoice_kit.identifier("BOX-1")
+qty = invoice_kit.positive("3")
+print(sku,invoice_kit.amount(qty,150,"EUR"))
+# Output: BOX-1 450

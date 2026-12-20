@@ -1,0 +1,6 @@
+# Apply a partial refund in exact minor units.
+book = znx.ledger.open(":memory:")
+book.post_decimal("sale",[{"account":"bank","debit":"10.00"},{"account":"income","credit":"10.00"}])
+book.post("refund",[{"account":"income","debit":125},{"account":"bank","credit":125}])
+print(book.balance("bank"),book.verify_chain())
+# Output: 875 True

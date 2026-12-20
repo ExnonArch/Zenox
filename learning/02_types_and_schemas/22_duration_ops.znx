@@ -1,0 +1,15 @@
+# Combine durations without losing the unit wrapper.
+schema Minutes:
+    n: int
+    def __add__(self,other):
+        return Minutes(self.n+other.n)
+    def __sub__(self,other):
+        return Minutes(self.n-other.n)
+    def __mul__(self,other):
+        return Minutes(self.n*other)
+    def __div__(self,other):
+        return Minutes(self.n//other)
+    def __eq__(self,other):
+        return self.n == other.n
+print(((Minutes(20)+Minutes(4)-Minutes(2))*3)/2 == Minutes(33))
+# Output: True

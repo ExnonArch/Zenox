@@ -1,0 +1,7 @@
+# Publish bounded heartbeat messages.
+on event("monitor"):
+    print(payload)
+schedule every(1,count=2):
+    emit("monitor","pulse")
+# Output: pulse
+# Output: pulse

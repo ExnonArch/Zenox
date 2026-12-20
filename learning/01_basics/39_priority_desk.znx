@@ -1,0 +1,6 @@
+# Prioritize an urgent ticket and cancel the latest request.
+desk = ["green"]
+push(desk,"blue")
+push_front(desk,"red")
+print(pop_front(desk),pop(desk),desk.len())
+# Output: red blue 1

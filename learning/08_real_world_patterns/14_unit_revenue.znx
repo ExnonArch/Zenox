@@ -1,0 +1,9 @@
+# Calculate a per-unit subtotal and compare against a contract.
+contract Invoice:
+    clause "Release only accepted quantities."
+    require ctx.accepted
+    return ctx.qty
+units = Invoice({"accepted":True,"qty":3})
+total = std.decimal.new("2.35")*units
+print(total==std.decimal.new("7.05"))
+# Output: True

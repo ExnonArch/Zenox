@@ -1,0 +1,8 @@
+# Restart an unavailable label printer twice.
+tries = 0
+with budget(ms=3000):
+    supervisor(strategy="one_for_one",max_restarts=3,backoff_ms=1):
+        tries = tries+1
+        guard(tries == 3,"offline")
+print(tries)
+# Output: 3

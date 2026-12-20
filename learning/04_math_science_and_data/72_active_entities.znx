@@ -1,0 +1,5 @@
+# Select simulated vehicles with both position and speed.
+world = std.ecs.spawn(std.ecs.world(),{"x":0})
+world = std.ecs.spawn(world,{"x":1,"speed":2})
+print(len(std.ecs.query(world,["x","speed"])))
+# Output: 1

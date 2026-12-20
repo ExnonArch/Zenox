@@ -1,0 +1,5 @@
+# Check a warehouse pickup against a rectangular boundary.
+import geo
+zone = [[0,0],[0,2],[2,2],[2,0]]
+print(geo.point_in_polygon(1,1,zone),geo.point_in_polygon(3,1,zone))
+# Output: True False

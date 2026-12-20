@@ -1,0 +1,8 @@
+# Validate a transfer and reconcile a pair of accounts.
+import invoice_kit
+prove(amount > 0 and budgeted >= amount):
+    assert budgeted-amount >= 0
+book = znx.ledger.open(":memory:")
+book.post("t1",invoice_kit.posting("fuel","cash",300))
+print(book.verify_chain(),book.balance("fuel"))
+# Output: True 300

@@ -1,0 +1,16 @@
+# Report only categories, line numbers and paths. Never include source text.
+def escape(text):
+    return replace(replace(replace(replace(replace(text,"&","&amp;"),"<","&lt;"),">","&gt;"),'"',"&quot;"),"'","&#39;")
+
+def markdown(rows, summary):
+    out = "# Zenox Guard\n\n"+escape(summary)+"\n\n| Finding | File | Line |\n|---|---|---:|\n"
+    for row in rows:
+        safe = replace(replace(replace(escape(row.path),"|","&#124;"),"[","&#91;"),"\n"," ")
+        out = out+"| "+escape(row.code)+" | "+safe+" | "+str(row.line)+" |\n"
+    return out
+
+def html(rows, summary):
+    out = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Zenox Guard</title><style>body{font:16px system-ui;margin:5vw;color:#143148}table{border-collapse:collapse;width:100%}td,th{padding:.6em;border-bottom:1px solid #a9bcc9;text-align:left}th{background:#def2ee}</style><h1>Zenox Guard</h1><p>'+escape(summary)+'</p><table><thead><tr><th>Finding</th><th>File</th><th>Line</th></tr></thead><tbody>'
+    for row in rows:
+        out = out+"<tr><td>"+escape(row.code)+"</td><td>"+escape(row.path)+"</td><td>"+str(row.line)+"</td></tr>"
+    return out+"</tbody></table></html>"

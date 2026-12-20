@@ -1,0 +1,6 @@
+# Print a numbered packing list with aligned labels.
+for pair in enumerate(["tea","jam"]):
+    i, product = pair
+    print(i+1,pad_right(product,5,"."))
+# Output: 1 tea..
+# Output: 2 jam..

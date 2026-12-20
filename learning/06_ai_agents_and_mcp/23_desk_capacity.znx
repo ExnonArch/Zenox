@@ -1,0 +1,5 @@
+# Compare two packing options using the same local MCP session.
+@require(mcp=["packing"],net=false)
+server = znx.mcp.connect("packing")
+print(server.call_tool("cartons",{"units":16,"capacity":4}),server.call_tool("cartons",{"units":16,"capacity":6}))
+# Output: 4 3

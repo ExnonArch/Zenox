@@ -1,0 +1,6 @@
+# Handle a missing optional schema reference.
+schema Owner: name: str
+def label(owner: Owner?) -> str:
+    return owner?.name ?? "unclaimed"
+print(label(None))
+# Output: unclaimed

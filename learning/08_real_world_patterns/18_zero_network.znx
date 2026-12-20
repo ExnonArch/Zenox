@@ -1,0 +1,5 @@
+# Inspect a capability boundary before calculating a local quote.
+@require(net=false,fs="none",shell=false)
+blocked = znx.audit.denied('std.net.get("https://example.invalid")')
+print(blocked,3*30)
+# Output: True 90

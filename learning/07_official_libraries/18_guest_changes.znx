@@ -1,0 +1,6 @@
+# Record arrivals and departures at two offline gates.
+import crdt
+one = crdt.increment(crdt.pn_counter("gate1"),9)
+two = crdt.decrement(crdt.pn_counter("gate2"),2)
+print(crdt.value(crdt.merge(one,two)))
+# Output: 7

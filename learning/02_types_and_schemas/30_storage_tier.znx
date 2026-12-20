@@ -1,0 +1,9 @@
+# Handle an exhaustive enumeration in statement position.
+enum Tier: Hot, Cold
+tier = Tier.Cold
+match tier:
+    case Tier.Hot:
+        print("fetch")
+    case Tier.Cold:
+        print("restore")
+# Output: restore

@@ -1,0 +1,8 @@
+# Detect a vibration anomaly before raising a maintenance flag.
+import signal as waves
+import timeseries
+peaks = waves.peak_detect([0,1,0,12,0],5)
+outliers = timeseries.zscore_anomalies([0,1,0,12,0],1.5)
+if peaks == outliers and len(peaks) > 0:
+    print("inspect")
+# Output: inspect

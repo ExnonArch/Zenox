@@ -1,0 +1,4 @@
+# Use the ceiling to count partially filled crates.
+boxes = 37
+print(int(std.math.ceil(boxes/8)))
+# Output: 5

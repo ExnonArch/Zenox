@@ -1,0 +1,5 @@
+# Check a Markdown export with a pipe in its file label.
+import audit_report
+report = audit_report.markdown([{"code":"RISK","path":"a|b","line":7}],"review")
+print(contains(report,"RISK"),contains(report,"&#124;"))
+# Output: True True

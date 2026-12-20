@@ -1,0 +1,5 @@
+# Clamp a negative control signal to the lowest permitted output.
+import control
+controller = control.pid_new(3,0,0,-2,2)
+print(int(control.pid_step(controller,0,5,1).output))
+# Output: -2

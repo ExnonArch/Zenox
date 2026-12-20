@@ -1,0 +1,13 @@
+# Observe bin changes and derive free capacity.
+schema Bin:
+    used: int
+        didSet:
+            print(oldValue,newValue)
+    free: int
+        get:
+            return 20-self.used
+bin = Bin(3)
+bin.used = 8
+print(bin.free)
+# Output: 3 8
+# Output: 12

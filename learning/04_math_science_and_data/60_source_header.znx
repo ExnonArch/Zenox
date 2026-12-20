@@ -1,0 +1,5 @@
+# Read only the opening comment of an existing lesson.
+@require(fs="read_only")
+header = std.stream.lines("21_stream.znx").take(1).collect()
+print(std.text.startswith(header[0],"#"))
+# Output: True

@@ -1,0 +1,6 @@
+# Handle an unavailable contact and emit a fallback.
+try:
+    raise ValueError("no contact")
+except err:
+    print("hold")
+# Output: hold

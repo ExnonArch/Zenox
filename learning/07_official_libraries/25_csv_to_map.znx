@@ -1,0 +1,6 @@
+# Pair column names with the values of one CSV record.
+import csv_kit
+fields = csv_kit.header("item,qty")
+record = {k:v for k,v in zip(fields,csv_kit.row("tea,12"))}
+print(record.item,int(record.qty))
+# Output: tea 12

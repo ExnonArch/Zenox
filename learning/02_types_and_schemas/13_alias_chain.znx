@@ -1,0 +1,11 @@
+# Share a numeric ticket ID across service boundaries.
+type Number = int
+type TicketId = Number
+interface Labelled:
+    code: int
+schema Call(Labelled):
+    code: TicketId
+    kind: str
+item = Call(27,"call")
+print(item.code,item.kind)
+# Output: 27 call

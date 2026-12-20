@@ -1,0 +1,6 @@
+# Select regional sales and smooth the trend for a dashboard.
+import timeseries
+data = [{"hub":"A","qty":10},{"hub":"B","qty":3},{"hub":"A","qty":20}]
+sales = from row in data where row.hub=="A" select row.qty
+print(int(timeseries.ewma(sales,0.5)[1]))
+# Output: 15

@@ -1,0 +1,7 @@
+# Index a support record offline and retrieve the best match.
+@require(net=false)
+with znx.db.open(":memory:") as db:
+    znx.rag.index(db,"desk","hours","closing hours weekdays")
+    znx.rag.index(db,"desk","items","apples oranges")
+    print(znx.rag.search(db,"desk","hours",top_k=1)[0].doc_id)
+# Output: hours

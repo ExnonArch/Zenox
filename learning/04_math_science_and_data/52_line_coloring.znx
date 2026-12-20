@@ -1,0 +1,8 @@
+# Check whether a production line can alternate worker teams.
+g = std.graph.new()
+std.graph.add_edge(g,"A","B")
+std.graph.add_edge(g,"B","C")
+first = std.graph.is_bipartite(g)
+std.graph.add_edge(g,"C","A")
+print(first,std.graph.is_bipartite(g))
+# Output: True False

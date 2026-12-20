@@ -1,0 +1,8 @@
+# Replay a synthetic inventory change from a file in this lesson folder.
+@require(fs="read_write",net=false)
+if not std.fs.exists("lesson-stock.znxrec"):
+    record("lesson-stock.znxrec"):
+        available = 20-3
+log = std.debug.replay("lesson-stock.znxrec")
+print(log[0].state.available)
+# Output: 17

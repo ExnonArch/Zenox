@@ -1,0 +1,7 @@
+# Extract a city with the built-in offline prompt model.
+@require(net=false,fs="none")
+schema Destination: city: str
+model = znx.edge.load("local:default")
+result = prompt "Weather for Paris" -> Destination(model=model)
+print(result.city)
+# Output: Paris

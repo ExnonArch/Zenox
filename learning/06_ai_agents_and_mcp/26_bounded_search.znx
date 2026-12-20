@@ -1,0 +1,5 @@
+# Use a finite rollout to prefer the larger reward.
+with budget(tokens=40000):
+    action = std.plan.mcts(0,fn(x)=>[1,5] if x==0 else [],fn(x,a)=>x+a,fn(x)=>x,24)
+print(action)
+# Output: 5

@@ -1,0 +1,6 @@
+# Set an immutable network restriction before totaling expenses.
+immutable policy Desk:
+    enforce memory_ceiling('32MB')
+    deny net
+print(sum([50,75]))
+# Output: 125

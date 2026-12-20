@@ -1,0 +1,4 @@
+# Build a lookup from parallel email and badge lists.
+directory = {badge:user for badge,user in zip([8,9],["Ana","Bia"])}
+print(directory[9],len(values(directory)))
+# Output: Bia 2

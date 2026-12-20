@@ -1,0 +1,5 @@
+# Verify that even a small receipt change alters the audit digest.
+a = std.text.hash_sha3("bill-20")
+b = std.text.hash_sha3("bill-21")
+print(len(a),a!=b)
+# Output: 64 True

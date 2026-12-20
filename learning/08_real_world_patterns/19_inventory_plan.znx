@@ -1,0 +1,7 @@
+# Create a traceable dispatch plan without running the steps.
+trace:
+    tasks = std.plan.htn("fulfil",{"fulfil":["prepare","ship"],"prepare":["pick","pack"]},0)
+    actions = tasks.actions
+    reasons = why(actions)
+print(join(actions," "),len(reasons)>0)
+# Output: pick pack ship True

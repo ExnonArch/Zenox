@@ -1,0 +1,5 @@
+# Select a fallback without revealing the environment value.
+@require(env=["ZENOX_DEMO_CITY"],net=false)
+city = std.env.get("ZENOX_DEMO_CITY","Lima")
+print(std.env.has("ZENOX_DEMO_CITY") or city=="Lima")
+# Output: True

@@ -1,0 +1,7 @@
+# Restore the stock level after a speculative revision.
+stock = 15
+cv_cong("baseline")
+stock = 0
+cv_load("baseline")
+print(stock)
+# Output: 15

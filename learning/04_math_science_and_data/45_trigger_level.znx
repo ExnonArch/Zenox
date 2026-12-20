@@ -1,0 +1,5 @@
+# Find the first input that makes a model neuron spike.
+inputs = [0.1,0.3,1.2,2.4]
+fired = [i for i in range(4) if std.neuro.lif_step(0,inputs[i],1,0.9).spike]
+print(fired[0])
+# Output: 2

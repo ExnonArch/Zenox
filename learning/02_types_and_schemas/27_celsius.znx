@@ -1,0 +1,8 @@
+# Expose a read-only temperature in another scale.
+schema Reading:
+    celsius: int
+    fahrenheit: int
+        get:
+            return self.celsius*9//5+32
+print(Reading(20).fahrenheit)
+# Output: 68

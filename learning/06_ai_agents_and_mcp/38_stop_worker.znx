@@ -1,0 +1,8 @@
+# Save progress before requesting a cooperative stop.
+counted = atomic_int(4)
+status = shared_state("active")
+stop = cancel_token()
+status.set("saved")
+stop.cancel()
+print(counted.add(1),status.get(),stop.cancelled())
+# Output: 5 saved True

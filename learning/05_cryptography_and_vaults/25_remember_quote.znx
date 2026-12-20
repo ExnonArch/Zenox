@@ -1,0 +1,7 @@
+# Restore a local quote via qualified memory operations.
+quote = 55
+znx.memory.cv_cong("quote")
+quote = 90
+znx.memory.cv_load("quote")
+print(quote)
+# Output: 55

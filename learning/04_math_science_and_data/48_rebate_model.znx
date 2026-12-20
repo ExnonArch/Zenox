@@ -1,0 +1,4 @@
+# Evaluate a polynomial price model at three quantities.
+model = std.sym.expand("(x+1)^2")
+print(int(sum([std.sym.substitute(model,{"x":x}) for x in [0,1,2]])))
+# Output: 14

@@ -1,0 +1,8 @@
+# Handle a missing shipping address in a typed order.
+schema Order: sku: str, city: str?
+def destination(item):
+    guard city = item.city else:
+        return "hold"
+    return upper(city)
+print(destination(Order("T",None)))
+# Output: hold

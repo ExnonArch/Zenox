@@ -1,0 +1,5 @@
+# Project taxable totals using a query expression.
+lines = [{"price":4,"tax":True},{"price":3,"tax":False},{"price":8,"tax":True}]
+taxable = from x in lines where x.tax select x.price
+print(sum(taxable))
+# Output: 12

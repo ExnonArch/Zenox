@@ -1,0 +1,5 @@
+# Unpack shipping data and format a tracking label.
+entry = {"hub":"lhr","number":27}
+{hub,number} = entry
+print(f"{upper(hub)}-{number}")
+# Output: LHR-27

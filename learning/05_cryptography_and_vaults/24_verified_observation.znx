@@ -1,0 +1,5 @@
+# Use consensus to validate a local observation.
+votes = ["blue","blue","red"]
+reading = znx.ground.observation("blue",0.95)
+print(sync(reading),consensus(votes))
+# Output: blue blue

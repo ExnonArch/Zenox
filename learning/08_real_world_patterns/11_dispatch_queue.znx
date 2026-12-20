@@ -1,0 +1,14 @@
+# Retry a failed scan before forwarding the result.
+machine Parcel:
+    states: [New,Checked]
+    initial: New
+    transition New -> Checked:
+parcel = Parcel()
+tries = 0
+supervisor(strategy="one_for_one",max_restarts=2,backoff_ms=1):
+    tries = tries+1
+    guard(tries > 1,"offline")
+    parcel.transition("Checked")
+if parcel.state == "Checked":
+    print("sealed")
+# Output: sealed

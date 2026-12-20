@@ -1,0 +1,4 @@
+# Build a round trip without repeating the turnaround.
+stations = ["A","B","C"]
+print(join(stations+stations[:-1][::-1]," "))
+# Output: A B C B A

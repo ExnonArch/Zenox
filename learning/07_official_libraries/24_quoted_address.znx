@@ -1,0 +1,5 @@
+# Read a quoted CSV field containing an embedded comma.
+import csv_kit
+entry = csv_kit.row('"West, Dock",9')
+print(entry[0],entry[1])
+# Output: West, Dock 9
