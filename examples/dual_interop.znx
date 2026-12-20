@@ -1,0 +1,8 @@
+# Set allow_fs = "read_only" and allow_py = ["math", "json"] in the project vault.
+@require(fs="read_only", py_allow=["math","json"])
+import http_mock as mock
+pyimport math as py_math
+pyimport json as py_json
+data = py_json.loads('{"length": 81}')
+print(mock.ok(py_math.sqrt(data.length)).status)
+print(int(py_math.sqrt(data.length)))

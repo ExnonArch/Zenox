@@ -3,9 +3,10 @@
 zenox_setup() (
     set -eu
     case "$(uname -s)-$(uname -m)" in
+        Linux-aarch64|Linux-arm64|Android-aarch64|Android-arm64) platform=termux-arm64;;
         Linux-x86_64) platform=linux-x64;;
         Darwin-arm64|Darwin-x86_64) platform=macos-universal;;
-        *) echo 'Supported systems are Linux x86-64 and macOS on Apple Silicon or Intel.' >&2; exit 1;;
+        *) echo 'Supported systems include Android Termux ARM64, Linux ARM64, Linux x86-64 and macOS on Apple Silicon or Intel.' >&2; exit 1;;
     esac
     repo=ExnonArch/Zenox
     name=zenox-$platform.tar.gz
@@ -13,6 +14,16 @@ zenox_setup() (
     install_suite() {
         payload=$1
         shift
+        if [ "$platform" = termux-arm64 ]; then
+            for path in bin/zenox bin/zenox-stage2 install.sh docs/CERTIFICATION.md proofs/run_all_proofs.znx packages/geo/zenox-pkg.toml; do
+                test -s "$payload/$path" || { echo "Incomplete ARM64 package" >&2; return 1; }
+            done
+            case "${PREFIX:-} $(uname -o 2>/dev/null || :)" in
+                *com.termux*|*Android*) export ZENOX_TERMUX=1;;
+            esac
+            sh "$payload/install.sh" --yes "$@"
+            return
+        fi
         for path in bin/zenox bin/znx bin/rkm bin/zenox-stage2 bin/zenox-uninstall \
                 bin/zenox-shell bin/zenox-studio bin/zenox-notebooks bin/zenox-docs \
                 bin/zenox-manager bin/zenox-playground install.sh \

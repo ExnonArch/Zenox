@@ -1,0 +1,33 @@
+def rms(samples):
+    guard(len(samples)>0, "empty signal")
+    return sqrt(sum([x*x for x in samples])/len(samples))
+
+def peak_detect(samples, min_height):
+    return [i for i in range(1,len(samples)-1) if samples[i]>=min_height and samples[i]>samples[i-1] and samples[i]>samples[i+1]]
+
+def fir_filter(samples, coeffs):
+    out = []
+    for i in range(len(samples)):
+        total = 0.0
+        for j in range(min(i+1,len(coeffs))):
+            total = total + samples[i-j]*coeffs[j]
+        append(out,total)
+    return out
+
+def stft(samples, window_size, hop_size):
+    guard(window_size>0 and hop_size>0,"invalid frame")
+    frames = []
+    i = 0
+    while i+window_size <= len(samples):
+        bins = []
+        for k in range(int(window_size/2)+1):
+            real = 0.0
+            imag = 0.0
+            for j in range(window_size):
+                phase = 6.283185307179586*k*j/window_size
+                real = real + samples[i+j]*std.math.cos(phase)
+                imag = imag - samples[i+j]*std.math.sin(phase)
+            append(bins,sqrt(real*real+imag*imag))
+        append(frames,bins)
+        i = i + hop_size
+    return frames

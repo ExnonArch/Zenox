@@ -1,0 +1,76 @@
+# Replica ids must be unique. Operations return the next replica state.
+def g_counter(node):
+    return {"node":node,"kind":"g","positive":{},"negative":{}}
+
+def pn_counter(node):
+    return {"node":node,"kind":"pn","positive":{},"negative":{}}
+
+def bump(counts, node, amount):
+    n = amount
+    if node in counts:
+        n = counts[node] + amount
+    set_item(counts,node,n)
+    return counts
+
+def increment(state, amount):
+    guard(amount >= 0,"negative increment")
+    set_item(state,"positive",bump(state.positive,state.node,amount))
+    return state
+
+def decrement(state, amount):
+    guard(state.kind=="pn" and amount>=0,"invalid decrement")
+    set_item(state,"negative",bump(state.negative,state.node,amount))
+    return state
+
+def value(state):
+    return sum(values(state.positive))-sum(values(state.negative))
+
+def lww_map(node):
+    return {"node":node,"kind":"map","entries":{}}
+
+def put(state, key, item, tick):
+    entries = state.entries
+    set_item(entries,key,[tick,state.node,item])
+    set_item(state,"entries",entries)
+    return state
+
+def or_set(node):
+    return {"node":node,"kind":"set","adds":{},"removed":{}}
+
+def add(state, item, serial):
+    adds = state.adds
+    set_item(adds,std.json.stringify([state.node,serial]),item)
+    set_item(state,"adds",adds)
+    return state
+
+def remove(state, item):
+    gone = state.removed
+    for tag in keys(state.adds):
+        if state.adds[tag] == item:
+            set_item(gone,tag,True)
+    set_item(state,"removed",gone)
+    return state
+
+def contains(state, item):
+    for tag in keys(state.adds):
+        if state.adds[tag] == item and not (tag in state.removed):
+            return True
+    return False
+
+def merge(a, b):
+    guard(a.kind == b.kind,"incompatible replicas")
+    for field in keys(b):
+        if field != "node" and field != "kind":
+            target = a[field]
+            for key in keys(b[field]):
+                incoming = b[field][key]
+                if not (key in target):
+                    set_item(target,key,incoming)
+                elif field == "entries":
+                    old = target[key]
+                    if incoming[0]>old[0] or (incoming[0]==old[0] and incoming[1]>old[1]):
+                        set_item(target,key,incoming)
+                elif field == "positive" or field == "negative":
+                    set_item(target,key,max(target[key],incoming))
+            set_item(a,field,target)
+    return a
