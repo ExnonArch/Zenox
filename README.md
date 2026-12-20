@@ -364,7 +364,7 @@ Expect `Zenox 1.6.2`, then `42`. The combined runner checks each answer and stop
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
 | [`01_zero_trust_sandbox.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/01_zero_trust_sandbox.znx) | Four denied operations under narrowed permissions, checked without performing them | `PASS sandbox 4/4` |
-| [`02_rust_speed_benchmark.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/02_rust_speed_benchmark.znx) | Recursive fast doubling at 24 and a prime count through 1,000,000 {24x to 40x faster than python}| `PASS results 46368 78498` |
+| [`02_rust_speed_benchmark.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/02_rust_speed_benchmark.znx) | Recursive fast doubling at 24 and a prime count through 1,000,000  | `PASS results 46368 78498` |
 | [`03_exact_finance_decimal.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/03_exact_finance_decimal.znx) | Exact decimal arithmetic and comparison | `PASS decimal 0.30` |
 | [`04_auditable_ai_provenance.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/04_auditable_ai_provenance.znx) | Tracing, temporal checks and answer grounding | `PASS provenance LTL grounding` |
 | [`05_local_sqlite_rag_mcp.znx`](https://github.com/ExnonArch/Zenox/blob/main/proofs/05_local_sqlite_rag_mcp.znx) | A callable tool backed by an in-memory store and document search | `PASS Delivery takes two days.` |
