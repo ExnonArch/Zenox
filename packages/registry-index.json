@@ -1,0 +1,38 @@
+{
+  "control": {
+    "version": "1.4.19",
+    "sha3_256": "1911c3f22f16f852457793a24d487dce77adcfb5ef1ac72e1c02c7c7d0d9d7c8"
+  },
+  "crdt": {
+    "version": "1.4.19",
+    "sha3_256": "dce8615e1983f9ccfe176532ab42f7ec4af1c9110606187177454bffabf630b9"
+  },
+  "csv_kit": {
+    "version": "1.4.19",
+    "sha3_256": "946e8ffec01e93acfd8a13214753684b28c872ee6181d498c2ea76ab204a42e3"
+  },
+  "geo": {
+    "version": "1.4.19",
+    "sha3_256": "42505d3b9290c6faa8a0f56f3b6b9300454d7df81a6dd4bae33f4cba75a0829e"
+  },
+  "http_mock": {
+    "version": "1.4.19",
+    "sha3_256": "2dd1747245f4641f029ad29e59bf7988625edb2f26edd529accfecf47fd2498e"
+  },
+  "json_schema": {
+    "version": "1.4.19",
+    "sha3_256": "7146f13126a5f5433849dd2202e6049598996060c947ff28535a4eea7aa275db"
+  },
+  "ledger": {
+    "version": "1.4.19",
+    "sha3_256": "4114a0970f4e81f54786136a8ad6d227367bf1f9481fd3c0e3861b5acd31d2a1"
+  },
+  "signal": {
+    "version": "1.4.19",
+    "sha3_256": "34a42785e49e3aee538084302ca547ebedbe6785c2eb523cf06954211f4a28ec"
+  },
+  "timeseries": {
+    "version": "1.4.19",
+    "sha3_256": "c54a9b8b051fd36fb363d91673db77e5381b7e2a192fbf3a8c37763a861125ee"
+  }
+}

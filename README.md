@@ -1,4 +1,4 @@
-# Zenox 1.1.5 for Linux x64
+# Zenox 1.4.19 for Linux x64
 
 Zenox is a language and desktop suite for typed agents, local data tools and interactive notebooks.
 
@@ -8,11 +8,11 @@ Sign in to GitHub with an account that has access to this private repository. Cl
 
 | System | Install Zenox | Portable ZIP |
 | --- | --- | --- |
-| Linux x64 | [Debian / Ubuntu / Kali (.deb)](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox_1.1.5_amd64.deb) · [Other Linux (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-linux-x64.tar.gz) | [Linux ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-linux-x64-portable.zip) |
-| Windows x64 | [Windows setup (.exe)](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-setup-windows-x64.exe) | [Windows ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-windows-x64-portable.zip) |
-| macOS · Apple Silicon and Intel | [Mac installer (.pkg)](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-1.1.5-macos-universal.pkg) · [Mac archive (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-macos-universal.tar.gz) | [Mac ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-macos-universal-portable.zip) |
+| Linux x64 | [Debian / Ubuntu / Kali (.deb)](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox_1.4.19_amd64.deb) · [Other Linux (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-linux-x64.tar.gz) | [Linux ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-linux-x64-portable.zip) |
+| Windows x64 | [Windows setup (.exe)](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-setup-windows-x64.exe) | [Windows ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-windows-x64-portable.zip) |
+| macOS · Apple Silicon and Intel | [Mac installer (.pkg)](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-1.4.19-macos-universal.pkg) · [Mac archive (.tar.gz)](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-macos-universal.tar.gz) | [Mac ZIP](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-macos-universal-portable.zip) |
 
-[All platforms](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-complete-bundle.zip) · [Windows CLI](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/zenox-native-windows-x86_64.zip) · [VS Code extension](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/vscode-zenox-1.1.5.vsix) · [SHA3-256 checksums](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/SHA3-256.txt) · [Signature](https://github.com/ExnonArch/Zenox/releases/download/v1.1.5/SHA3-256.sig)
+[All platforms](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-complete-bundle.zip) · [Windows CLI](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/zenox-native-windows-x86_64.zip) · [VS Code extension](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/vscode-zenox-1.4.19.vsix) · [SHA3-256 checksums](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/SHA3-256.txt) · [Signature](https://github.com/ExnonArch/Zenox/releases/download/v1.4.19/SHA3-256.sig)
 
 The macOS app uses ad-hoc signing. Apple has not notarized the package. Check the release digest and follow your organization's software policy.
 
@@ -109,9 +109,9 @@ Keep code, notebooks, databases and owner keys in project folders or `~/.zenox/d
 | Debian package | Install the next .deb with apt or dpkg. | Run `sudo apt remove zenox`. |
 | macOS package | Install the next .pkg. The receipt is `dev.zenox.pkg.suite`. | Run `sudo /usr/local/bin/zenox-uninstall`. |
 
-`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v1.1.5` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
+`zenox --version`, Zenox Shell and Studio use a daily background update check. Offline launches use the last available result. Set `ZENOX_NO_UPDATE_CHECK=1` to disable notifications. Run `zenox upgrade --check` to compare suite versions. Use `zenox upgrade` for the latest release or `zenox upgrade --version v1.4.19` to select a stable tag. For private downloads supply a read-only token through `ZENOX_GITHUB_TOKEN` on the trusted host. Never put it in a script or manifest. Close other Zenox processes first. System packages need administrator rights.
 
-Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v1.1.5 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
+Suite updates authenticate SHA3-256.txt using its ML-DSA-65 signature in SHA3-256.sig before applying a newer version. To verify an offline release, put the inventory, signature and platform asset together and run `zenox upgrade --version v1.4.19 --release-dir DIR --check`. This checks the bytes even for the installed version. A same-version refresh uses the installer. The separate `--manifest-url` option retains the single-binary signed update format.
 
 ## Connect a tool or notebook
 
@@ -148,7 +148,7 @@ Run `zenox report app.znx "Unexpected type error" --out issue.json` to inspect c
 
 After an internal compiler panic, use `zenox bug` to inspect the local crash report and `zenox bug --open` to open a draft. Report vulnerabilities privately. Error counting is off by default. Use `zenox telemetry on`, `zenox telemetry status` and `zenox telemetry off`. Counts stay in `~/.zenox/data/error-counts.json`.
 
-## Numeric and CLI updates in 1.1.5
+## Numeric and CLI updates in 1.4.19
 
 Use decimal strings for prices. An integer quantity can appear on either side of a decimal operator.
 
@@ -181,7 +181,7 @@ Both top-level and `std.text.` forms work for `trim`, `strip`, `upper`, `lower`,
 
 ### Check and build from any folder
 
-`zenox --version` reports `Zenox 1.1.5`. Stage-2 reports `Zenox 1.1.5`. MCP advertises version 1.1.5. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
+`zenox --version` reports `Zenox 1.4.19`. Stage-2 reports `Zenox 1.4.19`. MCP advertises version 1.4.19. Use `zenox upgrade --check --release-dir DIR` to select the highest stable installer version locally and verify its signed inventory and platform checksum. Without a token the private channel message describes the local version only. Set `ZENOX_GITHUB_TOKEN` for an authenticated online check.
 
 `zenox fuzz --differential DIR` needs Stage-2 beside the executable and a Python 3.11+ interpreter with the Zenox wheel or a source checkout. Use `ZENOX_ROOT` for the checkout and `ZENOX_PYTHON` to select the interpreter. The command runs the generated cases in a temporary sandbox.
 
@@ -205,13 +205,13 @@ The result is `standard`. Replace `else if` with `elif` for exactly the same beh
 
 Top-level `defer` runs at script exit. Function-scoped `defer` runs on function exit. Each scope runs cleanups last-in, first-out, including on a cooperative Ctrl+C interrupt. Scripts and notebooks accept UTF-8, UTF-8 BOM and Windows-1252.
 
-## Zenox 1.1.5
+## Zenox 1.4.19
 
-Run `zenox --version` for the clean Zenox 1.1.5 banner. The terminal (`zenox start`), Zenox Shell and notebook kernel show `Tokens: Unlimited | RAM: Unlimited` by default, including in local workspaces with only file or network rules. Each explicit budget still applies independently. Signed vault ceilings, project permissions and operating system limits remain in force. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
+Run `zenox --version` for the clean Zenox 1.4.19 banner. The terminal (`zenox start`), Zenox Shell and notebook kernel show `Tokens: Unlimited | RAM: Unlimited` by default, including in local workspaces with only file or network rules. Each explicit budget still applies independently. Signed vault ceilings, project permissions and operating system limits remain in force. Windows UTF-8 manifests may begin with a BOM. Local MCP workers can print a startup notice before their first JSON response.
 
 Open [verified examples and the module index](docs/ZENOX_COMPLETE_GUIDE.md) at sections 24–26. Follow the ID alias through a schema, compare named and quoted goals, then try flat and alternative std.plan.htn delivery plans. The examples cover std.fixed.new with both scales, std.prob.normal, std.neuro.lif_step, std.bio.gc_content and std.spatial.distance_3d. [Certification checks](docs/CERTIFICATION.md) distinguish a local Debian guest from the separate Mac runner.
 
-## Local tools in 1.1.5
+## Local tools in 1.4.19
 
 **Check the installation.** Run `zenox doctor` from the project you want to inspect. It checks PATH, all six launchers, the Stage-2 host and its SHA3-256 payload, the handbook, the offline Playground, the active vault and its dependencies, the default HTTPS browser, editor associations and the GitHub release channel. It never starts the inspected compiler or opens a URL in a browser.
 
@@ -242,7 +242,7 @@ zenox run -e "print(6 * 7)"
 zenox run proofs/run_all_proofs.znx
 ```
 
-Expect `Zenox 1.1.5`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
+Expect `Zenox 1.4.19`, then `42`. The combined runner checks each answer and stops on a failed assertion. These are reproducible examples, not performance guarantees or independent security certification.
 
 | Run a file under `proofs/` | What it checks | Expected line |
 |---|---|---|
@@ -254,7 +254,7 @@ Expect `Zenox 1.1.5`, then `42`. The combined runner checks each answer and stop
 
 The benchmark separately prints elapsed times and whether each target was met. Millisecond counters can report zero for short work. Compare release builds on the same machine. To expose the last example to a local MCP client, start `zenox mcp serve proofs/05_local_sqlite_rag_mcp.znx` and call `lookup` with `{"question":"delivery"}`.
 
-## New in Zenox 1.1.5
+## New in Zenox 1.4.19
 
 Check a state machine and its invariants before running it. Use a policy to explain a decision, require signed approval for settlement and reconcile postings in integer minor units. Run `zenox explain trade.znx` to review an agreement without executing it.
 
@@ -274,7 +274,7 @@ Paid
 
 [Handbook sections 29–31](docs/ZENOX_COMPLETE_GUIDE.md#29--zenox-112-at-work) include runnable examples for masking, workflow events, bounded retries, arenas, streams, edge simulation, quorum approval, contracts, proof checks, replicated data, encryption, journal integrity, geofencing, control, forecasting and signal analysis. The new cryptographic integrations have no independent Zenox certification.
 
-## 32 • Migration fields, optional values and SQLite in Zenox 1.1.5
+## 32 • Migration fields, optional values and SQLite in Zenox 1.4.19
 
 When you add a column or change a record shape, each right-hand side in `migrate` reads from the original record. Use a short field name or `self.field`. Earlier programs using `old.field` still work. The left side names the destination. Define each destination field exactly once. These names stay local to the migration.
 
@@ -383,11 +383,11 @@ Start `zenox start` in an empty folder, enter `a=9`, then enter `.budget`. The r
 Tokens: Unlimited | RAM: Unlimited
 ```
 
-Zenox Shell displays `DESKTOP / 1.1.5` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
+Zenox Shell displays `DESKTOP / 1.4.19` and starts with Solo limits off. The kernel confirms the active policy before the Shell reports `Solo Mode: Unlimited`. An inherited vault can restrict files and networking while leaving both resource limits unlimited. An explicit token or RAM cap still applies independently. Use `.exit` to leave the terminal session.
 
 See sections 27 through 32 of the [handbook](docs/ZENOX_COMPLETE_GUIDE.md) for the language examples, authenticated calls, mobile builds and governance workflows.
 
-## Zenox 1.1.5 examples
+## Zenox 1.4.19 examples
 
 Write a transition with an optional hook, return a custom decision from a policy or keep a scalar computed inside `arena:`. Use `items.append(x)` on a list, `public_key` and `secret_key` for the `pk` and `sk` aliases, and `book.post_decimal` for exact payments in major units.
 
@@ -411,3 +411,103 @@ print(total, label, ok, ratio)
 ```
 
 See section 33 of the [handbook](docs/ZENOX_COMPLETE_GUIDE.md) for all six examples.
+
+## Zenox 1.4.19 packages and compiler tools
+
+Use the nine signed Zenox libraries offline. Each ships as a readable `lib.znx` with an ML-DSA-65 signature and a SHA3-256 digest in `zenox-pkg.toml`. Updating a library does not require a compiler rebuild.
+
+| Import | Start here |
+| --- | --- |
+| `geo` | Encode coordinates with `geohash_encode` and measure distance with `haversine_km`. |
+| `timeseries` | Smooth measurements with `ewma` and flag unusual values with `zscore_anomalies`. |
+| `signal` | Use `rms`, `peak_detect` and `stft` to examine samples. |
+| `control` | Pass the state from `pid_new` to `pid_step`. Keep its returned PID state for the next sample. |
+| `crdt` | Merge replicas with distinct node names. Keep the value returned by each update. |
+| `ledger` | Post signed integer amounts that sum to zero. Retain the returned journal and call `verify_chain`. |
+| `json_schema` | Check required keys with `required`. |
+| `csv_kit` | Read simple delimited records with `header` and `row`. |
+| `http_mock` | Create offline responses with `ok` and `missing`. |
+
+Start in a new directory. Save this as `example.znx` and run `zenox run example.znx`.
+
+```zenox
+import geo as g
+from http_mock import ok, missing
+print(int(g.haversine_km(0,0,0,0)), ok("ok").status, missing().status)
+```
+
+```output
+0 200 404
+```
+
+### Choose the publisher
+
+Run `zenox pkg install zenox:geo` for the official library from ExnonArch/Zenox. Use `zenox pkg install community:name` for a reviewed submission in ExnonArch/zenox-packages. Replace `name` with a published package. A bare name checks a local signed project package first, then the official collection, then the community repository. For a separate Git repository, run `zenox pkg install https://github.com/owner/project.git@v1.0.0` with the actual owner, project and tag. A `git:` prefix is also accepted. Use a full commit ID for reproducible installs. Private repositories require Git credentials.
+
+Inspect `zenox pkg list` and `zenox pkg info geo`. Review and commit `zenox.lock`, which records the source, version, SHA3-256 digest and publisher fingerprint. Verify a new community or Git publisher independently before first use. To fetch changes, run `zenox pkg update geo` or `zenox pkg update`. Each name has one cache location under `~/.zenox/packages/`. Import checks the lock and any project dependency pin before executing. Conflicting pins fail closed. Imports do not fetch remote code. Package signatures grant no extra access to files, networks, shell commands, Python or MCP.
+
+### Publish a library
+
+1. Run `zenox pkg init greetings`. Edit `greetings/lib.znx` and set the version and description in `greetings/zenox-pkg.toml`.
+2. Create a dedicated publisher key with `zenox vault keygen` in a private directory outside your repository. Keep the secret key offline between releases.
+3. Run `zenox pkg publish greetings --key /private/path/vault_owner.sk`. This signs the manifest locally. Review the files and test with `zenox test greetings`. Repeat signing after any module edit.
+4. Share the signed package at your Git repository root or submit it under `packages/greetings/` in [ExnonArch/zenox-packages](https://github.com/ExnonArch/zenox-packages). Include a license, examples and tests. Only core maintainers publish official packages.
+
+### Use Python alongside Zenox
+
+Install Python on the host. In a separate project, grant `allow_py = ["math", "json"]` and `allow_fs = "read_only"` under `[vault]`, then sign the project vault. Declare the same access in your program. The example in `examples/dual_interop.znx` uses both runtimes.
+
+```zenox
+@require(fs="read_only", py_allow=["math","json"])
+import http_mock as mock
+pyimport math as py_math
+pyimport json as py_json
+data = py_json.loads('{"length": 81}')
+print(mock.ok(py_math.sqrt(data.length)).status)
+print(int(py_math.sqrt(data.length)))
+```
+
+```output
+200
+9
+```
+
+Use `znx.py.import_lib("math")` for a module handle. Pass strings, booleans, finite numbers, lists and dictionaries with string keys. A Python worker has the host user's privileges. Only grant modules you trust. The Playground cannot launch Python. A signature authenticates a grant without making third-party code safe.
+
+### Inspect a function and measure its cost
+
+```zenox
+/// Double a positive integer.
+def twice(x: int) -> int:
+    requires x > 0
+    ensures result == x * 2
+    return x * 2
+
+#check twice
+#eval 2 + 3
+print([1, 2].len(), "ok".upper(), twice(3))
+test "double two":
+    assert twice(2) == 4
+bench "double":
+    twice(2)
+```
+
+`zenox run` prints `2 OK 6`. Run `zenox check` to see the function signature and the constant result `5`. Use pure constant expressions in `#eval`. Run `zenox test` for isolated tests and `zenox bench` for median milliseconds per operation. Supply the source path to each command. `zenox doc example.znx --format html` extracts triple-slash comments, signatures and contracts. Use `md` for Markdown.
+
+Write `schema Point deriving(Eq, Repr, Hash): x: int` or put `@deriving(Eq, Repr, Hash)` above a schema or enum for structural comparison, readable formatting and deterministic hashing. A direct method takes precedence over calling a free function with the receiver as its first argument. Keep array reads inside a simple `for i in range(0, len(arr)):` loop when the array stays unchanged. The evaluator can reuse buffers for owned updates and avoid redundant indexing in eligible loops.
+
+For tooling, use `zenox ast example.znx --json`, `zenox check example.znx --json` or `--error-format=json` with check, run and build. `zenox build example.znx --target native --release -o app` omits test and benchmark code and strips development contracts. Always enforce security decisions through the vault and normal program logic.
+
+## Mobile & Termux (Android ARM64)
+
+On an ARM64 device run `uname -m` and look for `aarch64` or `arm64`. Download `zenox-termux-arm64.tar.gz` and the signed checksum files from the matching release. Verify provenance and the SHA3-256 digest before extracting. From a writable directory in your home folder run the following commands.
+
+```sh
+tar -xzf zenox-termux-arm64.tar.gz
+sh install.sh
+zenox --version
+cd "$PREFIX/share/zenox"
+zenox run proofs/01_zero_trust_sandbox.znx
+```
+
+The installer recognizes Termux from its prefix or Android platform and installs both command-line binaries under `$PREFIX/bin`. On ARM64 Linux use `~/.local/bin` on PATH and `~/.local/share/zenox` for the examples. Both layouts include the compiler, handbook, proofs and packages without desktop launchers. The same archive is selected by `get_zenox.sh`. Testing under an emulated Linux kernel does not establish compatibility with every Android device or OS policy.
