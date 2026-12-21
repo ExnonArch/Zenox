@@ -60,8 +60,8 @@
     "sha3_256": "4a9057b09087c3501fde709d4659061de1caa4156a55654395e4416478699f5c"
   },
   "toml_lite": {
-    "version": "1.6.2",
-    "sha3_256": "15d42f0c203bbc3ab5caa21f4df2dcaa479ae7ab4a3e8bc4cbb0810fcdb95a73"
+    "version": "1.6.3",
+    "sha3_256": "85f5362ffdd46ac60acad023a71202ddd34033504ca4e577fc948ace31b2548d"
   },
   "uuid_kit": {
     "version": "1.5.1",
