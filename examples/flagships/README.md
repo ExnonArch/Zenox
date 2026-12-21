@@ -1,6 +1,6 @@
 # Eight runnable Zenox applications
 
-Use Zenox 1.6.2 on PATH. Keep the signed demo manifest, `.zenox/approvals/` and all eight scripts together. The Python bridge also needs a local Python 3 installation. Start at the repository or complete bundle root.
+Use Zenox 1.6.3 on PATH. Keep the signed demo manifest, `.zenox/approvals/` and all eight scripts together. The Python bridge also needs a local Python 3 installation. Start at the repository or complete bundle root.
 
 ~~~sh
 zenox run examples/flagships/verify_all_flagships.znx
@@ -25,13 +25,13 @@ The runner executes the application bodies together in numerical order. Run any 
 
 Work in a disposable copy. Change the desk output to `print(desk_token)` and run `zenox check` on that script. Expect `Sensitive value at output boundary`. A direct print of the synthetic patient code fails the same check. Requesting `pyimport os` with `@require(py_allow=["os"])` conflicts with the supplied vault and yields a security violation.
 
-Zenox 1.6.2 expresses km/h as `90.0<km> / 1.0<h>` and m/s as `25.0<m> / 1.0<s>`. Adding these two expressions directly produces `UnitMismatchError`. Convert the magnitudes explicitly before comparing them. The trade proof checks a committed range. It cannot verify the source of the funds. The two purchase approvals bind the example program and the argument 750. Never reuse demonstration identities for real approvals.
+Zenox 1.6.3 expresses km/h as `90.0<km> / 1.0<h>` and m/s as `25.0<m> / 1.0<s>`. Adding these two expressions directly produces `UnitMismatchError`. Convert the magnitudes explicitly before comparing them. The trade proof checks a committed range. It cannot verify the source of the funds. The two purchase approvals bind the example program and the argument 750. Never reuse demonstration identities for real approvals.
 
 ## One task, four approaches
 
 For a receipt, add 0.10 and 0.20 exactly. In each version the check must pass before the receipt is released.
 
-| Task | Zenox 1.6.2 | Python / Node.js | C | Nim |
+| Task | Zenox 1.6.3 | Python / Node.js | C | Nim |
 | --- | --- | --- | --- | --- |
 | Limit a tool to local data | Narrow the signed vault with `@require(net=false)` | Isolate the process or configure runtime permissions | Apply an OS sandbox or broker | Restrict the host process or use a broker |
 | Keep a credential out of output | `@secret` plus a checked redactor | Use a wrapper, logging filter or static analysis | Track buffers and audit output functions | Use distinct types and output hooks |

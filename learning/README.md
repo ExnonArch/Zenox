@@ -1,4 +1,4 @@
-# Learn Zenox 1.6.2 in 362 programs
+# Learn Zenox 1.6.3 in 362 programs
 
 Start in the folder containing `learning/`. Read the opening comment, predict the result, run the file and compare the lines marked `# Output:`. Change one input and run it again. For the visitor and badge input lessons, enter **Ada**.
 
@@ -14,7 +14,7 @@ Try changing the fare from 12 to 15. Which part of the formula changes? When you
 
 ### What you need
 
-- Put Zenox 1.6.2 on PATH. Keep each chapter together, including its signed `leakage.fing` and hidden `.zenox/approvals` files. Start with an unmodified copy. Review the granted capabilities before you run a signed project. No private signing key is included.
+- Put Zenox 1.6.3 on PATH. Keep each chapter together, including its signed `leakage.fing` and hidden `.zenox/approvals` files. Start with an unmodified copy. Review the granted capabilities before you run a signed project. No private signing key is included.
 - The five lessons in `04_math_science_and_data/files/` create a receipt, recording and Parquet file if absent. Use a fresh exercise folder to repeat them from scratch. The other chapters do not need those files.
 - The MCP client starts the neighbouring packing tool over stdio. The Python examples use a local Python 3 installation. Chapters 7 and 8 use all 13 official libraries. Follow the [local package setup](../software/README.md) for the four new modules before running these chapters.
 - The simulator uses no industrial equipment. The services and boundaries lessons check denial through `znx.audit.denied`. They do not start a VM, load foreign code or connect to the internet. The human review lesson leaves an unsigned request pending.

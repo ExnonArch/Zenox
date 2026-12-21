@@ -91,9 +91,74 @@ def store_at(obj,path,value,mode):
     set_item(obj,key,child)
     return obj
 
+# TOML allows a sign and digit separators in decimal numbers, and
+# unsigned hexadecimal, octal and binary integers.
+def number(raw):
+    alphabet = "0123456789abcdef"
+    radix = 10
+    digits = raw
+    if raw[:2] in ["0b","0o","0x"]:
+        radix = {"0b":2,"0o":8,"0x":16}[raw[:2]]
+        digits = lower(raw[2:])
+    valid = alphabet[:radix]
+    guard(len(digits)>0,"missing digits")
+    plain = ""
+    for i in range(len(digits)):
+        c = digits[i]
+        if c=="_":
+            guard(i>0 and i+1<len(digits),"misplaced digit separator")
+            guard(digits[i-1] in valid and digits[i+1] in valid,"misplaced digit separator")
+        else:
+            plain = plain+c
+    if radix==10:
+        if plain[:1]=="+":
+            plain = plain[1:]
+            guard(len(plain)>0 and plain[0] in valid,"missing digits")
+        n = std.json.parse(plain)
+        guard(type(n) in ["int","float"],"invalid TOML number")
+        return n
+    n = 0
+    for c in plain:
+        guard(c in valid,"invalid digit for base")
+        n = n*radix+std.text.find(valid,c)
+    return n
+
+def multiline(content):
+    # Escape unquoted delimiters and normalize TOML line continuations
+    # before decoding the ordinary backslash escapes.
+    text = ""
+    i = 0
+    while i<len(content):
+        c = content[i]
+        i = i+1
+        if c=="\\":
+            j = i
+            while j<len(content) and content[j] in " \t":
+                j = j+1
+            if j<len(content) and content[j]=="\n":
+                i = j+1
+                while i<len(content) and content[i] in " \t\n":
+                    i = i+1
+                continue
+            guard(i<len(content),"unfinished escape")
+            text = text+c+content[i]
+            i = i+1
+        elif c=='"':
+            text = text+'\\"'
+        elif c=="\n":
+            text = text+"\\n"
+        elif c=="\t":
+            text = text+"\\t"
+        else:
+            text = text+c
+    return std.json.parse('"'+text+'"')
+
 def parse_item(raw):
     guard(len(raw)>0,"expected TOML value")
+    if raw[0] in "+-0123456789":
+        return number(raw)
     if raw[0]=="[":
+        guard(raw[-1]=="]","unclosed array")
         return [parse_item(x) for x in pieces(raw[1:-1],",")]
     if raw[0]=="{":
         item = {}
@@ -108,7 +173,7 @@ def parse_item(raw):
             content = content[1:]
         if raw[0]=="'":
             return content
-        return std.json.parse('"'+std.text.join(std.text.split(content,"\n"),"\\n")+'"')
+        return multiline(content)
     if raw[0]=="'":
         return raw[1:-1]
     result = std.json.parse(raw)
@@ -118,7 +183,7 @@ def parse_item(raw):
 def parse(text):
     out = {}
     section = []
-    for line in pieces(text,"\n"):
+    for line in pieces(std.text.join(std.text.split(text,"\r\n"),"\n"),"\n"):
         if line=="":
             continue
         if line[:2]=="[[":

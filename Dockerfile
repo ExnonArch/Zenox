@@ -18,8 +18,8 @@ github() {
     curl -qfsSL --proto '=https' --proto-redir '=https' "$@"
   fi
 }
-github https://api.github.com/repos/ExnonArch/Zenox/releases/tags/v1.6.2 -o release.json
-for file in "$archive" vscode-zenox-1.6.2.vsix; do
+github https://api.github.com/repos/ExnonArch/Zenox/releases/tags/v1.6.3 -o release.json
+for file in "$archive" vscode-zenox-1.6.3.vsix; do
   asset="$(jq -er --arg file "$file" '.assets[] | select(.name==$file) | .id | numbers' release.json)"
   github -H "Accept: application/octet-stream" "https://api.github.com/repos/ExnonArch/Zenox/releases/assets/$asset" -o "$file"
   expected="$(awk -v f="$file" '$2==f {print $1}' checksums)"
@@ -31,7 +31,7 @@ SH
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libgcc-s1 libstdc++6 && rm -rf /var/lib/apt/lists/* && useradd -m -u 10001 zenox
 COPY --from=download /stage/zenox /usr/local/bin/zenox
-COPY --from=download /stage/vscode-zenox-1.6.2.vsix /opt/zenox/vscode-zenox.vsix
+COPY --from=download /stage/vscode-zenox-1.6.3.vsix /opt/zenox/vscode-zenox.vsix
 WORKDIR /opt/zenox
 COPY packages/ packages/
 COPY proofs/ proofs/
@@ -40,5 +40,5 @@ COPY examples/flagships/ examples/flagships/
 COPY --chown=zenox:zenox software/ software/
 RUN mkdir -p /usr/local/share && ln -s /opt/zenox /usr/local/share/zenox
 USER zenox
-RUN test "$(zenox --version)" = 'Zenox 1.6.2' && test "$(find packages -name zenox-pkg.toml | wc -l)" -eq 24 && test "$(find learning -name '*.znx' | wc -l)" -ge 354 && zenox run software/sovereign_trade_erp/main.znx -- help
+RUN test "$(zenox --version)" = 'Zenox 1.6.3' && test "$(find packages -name zenox-pkg.toml | wc -l)" -eq 24 && test "$(find learning -name '*.znx' | wc -l)" -ge 354 && zenox run software/sovereign_trade_erp/main.znx -- help
 CMD ["zenox","start"]
